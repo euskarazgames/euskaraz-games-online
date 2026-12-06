@@ -91,7 +91,17 @@ try{
   console.log('Verified cover and hover preview: '+key);
  }
 
- await page.setViewportSize({width:390,height:844});await page.locator('.feature-tile.pilota .preview-toggle').click();await page.locator('.feature-tile.pilota .card-media.is-playing').waitFor({timeout:10000});await page.locator('.feature-tile.pilota .preview-toggle').click();await page.locator('.feature-tile.pilota .card-media.is-playing').waitFor({state:'detached',timeout:10000});await page.screenshot({path:'reports/media/portal-mobile.png',fullPage:true});
+ const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:"eu-ES"});
+ const mobilePage=await mobile.newPage();mobilePage.on("pageerror",e=>pageErrors.push(e.message));
+ await mobilePage.goto(origin+'/',{waitUntil:"domcontentloaded"});
+ await mobilePage.locator('#splash').waitFor({state:"hidden",timeout:10000});
+ const mobileCard=mobilePage.locator('.feature-tile.pilota');
+ await mobileCard.locator('.preview-toggle').tap();
+ await mobileCard.locator('.card-media.is-playing').waitFor({timeout:10000});
+ await mobileCard.locator('.preview-toggle').tap();
+ await mobileCard.locator('.card-media.is-playing').waitFor({state:'detached',timeout:10000});
+ await mobilePage.screenshot({path:'reports/media/portal-mobile.png',fullPage:true});
+ await mobile.close();
  if(pageErrors.length)throw Error(pageErrors.join('; '));
  console.log('Portal smoke test passed; media errors:',errors);
  if(errors.length)process.exitCode=1;

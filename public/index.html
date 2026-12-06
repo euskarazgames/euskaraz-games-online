@@ -225,7 +225,9 @@ function previewCard(game,card){
  const button=element("button","preview-toggle","▶ "+word("preview"));button.type="button";button.setAttribute("aria-pressed","false");media.append(button);
  let attached=false;
  function attach(){if(attached)return;attached=true;
-  const formats=[["webm",'video/webm; codecs="vp9"'],["mp4",'video/mp4; codecs="avc1.42E01E"']];
+  const webm=["webm",'video/webm; codecs="vp9"'],mp4=["mp4","video/mp4"];
+  const appleMobile=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const formats=appleMobile?[mp4,webm]:[webm,mp4];
   for(const [ext,type] of formats){const source=element("source");source.src="/media/"+game.legacy+"."+ext;source.type=type;video.append(source)}
   video.load();
  }
