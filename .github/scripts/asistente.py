@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import time
 import urllib.error
 import urllib.request
 
@@ -28,7 +29,6 @@ def answer(messages):
     if os.getenv("OPENROUTER_API_KEY"):
         candidates.append(("https://openrouter.ai/api/v1/chat/completions", "openrouter/free",
                            os.environ["OPENROUTER_API_KEY"]))
-    failures = []
     for endpoint, model, key in candidates:
         payload = json.dumps(dict(model=model, messages=messages, max_tokens=1500)).encode()
         request = urllib.request.Request(endpoint, data=payload, headers={
@@ -44,9 +44,32 @@ def answer(messages):
             reason = f"HTTP {error.code}"
         except (OSError, KeyError, ValueError, IndexError, TypeError) as error:
             reason = type(error).__name__
-        failures.append(f"{model} ({reason})")
         print(f"Modelo no disponible: {model} ({reason}).", flush=True)
-    raise RuntimeError("Sin respuesta de los modelos disponibles: " + ", ".join(failures))
+    print("Iniciando Qwen en el runner tras los fallos de los proveedores.", flush=True)
+    subprocess.run(["docker", "run", "--rm", "-d", "--name", "asistente-ollama",
+                    "-p", "127.0.0.1:11434:11434", "ollama/ollama:0.11.10"], check=True)
+    try:
+        for attempt in range(30):
+            try:
+                with urllib.request.urlopen("http://127.0.0.1:11434/api/version", timeout=2):
+                    break
+            except OSError:
+                time.sleep(1)
+        local_model = "qwen2.5-coder:1.5b"
+        subprocess.run(["docker", "exec", "asistente-ollama", "ollama", "pull", local_model],
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True, timeout=300)
+        payload = json.dumps(dict(model=local_model, messages=messages, stream=False,
+                                  options=dict(num_ctx=8192, num_predict=1200))).encode()
+        request = urllib.request.Request("http://127.0.0.1:11434/api/chat", data=payload,
+                                         headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(request, timeout=420) as response:
+            result = json.load(response)["message"]["content"].strip()
+        if not result:
+            raise RuntimeError("Qwen devolvió una respuesta vacía.")
+        print("Respuesta recibida de " + local_model, flush=True)
+        return local_model, result
+    finally:
+        subprocess.run(["docker", "stop", "asistente-ollama"], check=False)
 
 
 def make_patch(source, shown, result, filename):
