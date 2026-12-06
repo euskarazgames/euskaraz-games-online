@@ -73,15 +73,25 @@ try{
  const page=await browser.newPage({viewport:{width:1280,height:800}});
  const pageErrors=[];page.on('pageerror',e=>pageErrors.push(e.message));
  await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
- await page.locator('#splash').waitFor({state:'hidden',timeout:10000});
+ await page.locator('#splash').waitFor({state:'hidden',timeout:10000}).catch(e=>{throw Error('Intro stuck: '+pageErrors.join('; ')+' '+e.message)});
  if(await page.locator('.feature-tile').count()!==5)throw Error('Five original cards expected');
  if(!(await page.locator('#heroTitle').textContent()).includes('Gau Beltza'))throw Error('Upcoming release missing');
  for(const [lang,heading] of [['es','PRÓXIMO LANZAMIENTO'],['en','NEXT RELEASE'],['eu','HURRENGO KALERATZEA']]){
   await page.selectOption('#lang',lang);if(await page.locator('[data-t="coming"]').textContent()!==heading)throw Error('Locale '+lang);
  }
  await page.locator('.feature-tile.pilota .go').click();if(await page.locator('#frame').getAttribute('src')!=='/pilota/')throw Error('Original launch route changed');await page.locator('#close').click();
- for(const key of ['pilota','zesta','artzain','basoa','itsas']){if(!existsSync('public/media/'+key+'.webm'))continue;const card=page.locator('.feature-tile.'+key);await card.hover();await card.locator('.card-media.is-playing').waitFor({timeout:10000});await page.locator('header').hover();await card.locator('.card-media.is-playing').waitFor({state:'detached',timeout:10000});}
- await page.setViewportSize({width:390,height:844});await page.screenshot({path:'reports/media/portal-mobile.png',fullPage:true});
+ for(const key of ['pilota','zesta','artzain','basoa','itsas']){
+  const card=page.locator('.feature-tile.'+key);
+  for(const ext of ['mp4','webm'])if(!existsSync('public/media/'+key+'.'+ext))throw Error('Missing media '+key+'.'+ext);
+  await card.locator('.card-media img').scrollIntoViewIfNeeded();
+  await page.waitForFunction(k=>{const i=document.querySelector('.feature-tile.'+k+' img');return i?.complete&&i.naturalWidth>0},key,{timeout:15000});
+  await card.hover();await card.locator('.card-media.is-playing').waitFor({timeout:15000});
+  await page.waitForFunction(k=>document.querySelector('.feature-tile.'+k+' video')?.currentTime>0.15,key,{timeout:10000});
+  await page.locator('header').hover();await card.locator('.card-media.is-playing').waitFor({state:'detached',timeout:10000});
+  console.log('Verified cover and hover preview: '+key);
+ }
+
+ await page.setViewportSize({width:390,height:844});await page.locator('.feature-tile.pilota .preview-toggle').click();await page.locator('.feature-tile.pilota .card-media.is-playing').waitFor({timeout:10000});await page.locator('.feature-tile.pilota .preview-toggle').click();await page.locator('.feature-tile.pilota .card-media.is-playing').waitFor({state:'detached',timeout:10000});await page.screenshot({path:'reports/media/portal-mobile.png',fullPage:true});
  if(pageErrors.length)throw Error(pageErrors.join('; '));
  console.log('Portal smoke test passed; media errors:',errors);
  if(errors.length)process.exitCode=1;
