@@ -21,7 +21,7 @@ AVISO A QUIEN CONTINÚE EL DESARROLLO:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#0b0d0f"><meta name="eg-pilota-release" content="career-pro-4.1-correct-uv">
+<meta name="theme-color" content="#0b0d0f"><meta name="eg-pilota-release" content="career-pro-4.7-long-stride">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Euskaraz Games · Herri Pilota · Pilotari Karrera</title>
 <style>
@@ -1391,9 +1391,9 @@ const Rig=(()=>{
    this.prevX=st.x;this.prevZ=st.z;
    const speed=dt>0&&travel<.9?travel/dt:0;
    this.moveSpeed=lerp(this.moveSpeed||0,speed,dampK(12,dt));
-   const stepLength=1.20+.90*clamp(this.moveSpeed/8,0,1);
+   const stepLength=1.28+1.02*clamp(this.moveSpeed/8,0,1);
    if(travel<.9&&dt>0&&st.dive<=0)st.ph+=travel*TAU/stepLength;
-   if(travel>=.9)this.feet=null;
+   if(travel>=.9){this.feet=null;this.stepCycle=0;}
    const J=this.J,run=clamp(this.moveSpeed/8,0,1),rd=1-run*.7,A=this.A;
    const sn=Math.sin(st.ph),sR=Math.sin(st.ph+Math.PI),cs=Math.cos(st.ph);
     // The player's neck follows the pelota without instant or unnatural head snaps.
@@ -1401,13 +1401,13 @@ const Rig=(()=>{
     this.gaze+=(gazeTarget-this.gaze)*(1-Math.exp(-Math.max(0,Math.min(dt,.05))*9));
    const set=(k,x,y,z)=>{const a=A[k];a[0]=x;a[1]=y;a[2]=z;};
    /* prest jarrera + korrika */
-   set('pelvis',.045*rd+.10*run,sn*.035*run,0);
-   set('spine',.07*rd+.16*run,-sn*.07*run,0);
+   set('pelvis',.045*rd+.10*run,sn*.018*run,0);
+   set('spine',.07*rd+.16*run,-sn*.045*run,0);
    set('head',-.11*rd-.22*run,this.gaze*.52,0);
-   set('hipL',-.13*rd+sn*.78*run,0,.065*rd+.014);set('hipR',-.13*rd+sR*.78*run,0,-.065*rd-.014);
-   set('knL',.17*rd+.07+clamp(-cs,0,1)*1.15*run,0,0);set('knR',.17*rd+.07+clamp(cs,0,1)*1.15*run,0,0);
+   set('hipL',-.13*rd+sn*.24*run,0,.065*rd+.014);set('hipR',-.13*rd+sR*.24*run,0,-.065*rd-.014);
+   set('knL',.17*rd+.07+clamp(-cs,0,1)*.24*run,0,0);set('knR',.17*rd+.07+clamp(cs,0,1)*.24*run,0,0);
    set('anL',-.10*rd-.05*run,0,-.03*rd);set('anR',-.10*rd-.05*run,0,.03*rd);
-   set('shL',-.22*rd-sn*.68*run,0,.34*rd+.08);set('shR',-.22*rd-sR*.68*run,0,-.34*rd-.08);
+   set('shL',-.22*rd-sn*.42*run,0,.34*rd+.08);set('shR',-.22*rd-sR*.42*run,0,-.34*rd-.08);
    set('elL',-.72*rd-.75*run,0,-.55*rd);set('elR',-.72*rd-.75*run,0,.55*rd);
    set('haL',-.2,0,0);set('haR',-.2,0,0);
    const mix=(k,t,w)=>{const a=A[k];for(let i=0;i<3;i++)a[i]=lerp(a[i],t[i],w);};
@@ -1540,12 +1540,13 @@ const Rig=(()=>{
    r.update(null);
    // The upper body can celebrate or react while the legs still carry
    // the player back to the service position. Keep the same planted feet.
-   const walking=st.dive<=0&&!st.contactTarget&&travel<.9;
+   const walking=st.dive<=0&&!st.contactTarget&&st.swing<=0&&travel<.9;
    if(walking){
     this.placeFeet(dt,dx,dz,stepLength);
    }else if(!walking){this.feet=null;}
    const minY=this.lowestSupport(d>0);
-   J.pelvis.p[1]+=air-minY;
+   // Smooth ground correction during locomotion; never allow penetration.
+   if(walking){const correction=-minY;this.groundOffset=lerp(this.groundOffset??correction,correction,dampK(14,dt));J.pelvis.p[1]+=correction;}else{this.groundOffset=null;J.pelvis.p[1]+=air-minY;}
    r.update(null);
    // IK: drive the striking palm to the actual incoming ball centre during
    // the short contact window; right shoulder + elbow remain articulated.
@@ -1646,8 +1647,8 @@ const Rig=(()=>{
     const bend=Math.acos(clamp((x*x+y*y+z*z-a*a-b*b)/(2*a*b),-.94,.997));
     const reach=a+b*Math.cos(bend),roll=Math.asin(clamp(x/reach,-.88,.88));
     const pitch=Math.atan2(-z,-y)-Math.atan2(b*Math.sin(bend),Math.cos(roll)*reach);
-    hip.r[0]=pitch;hip.r[1]=0;hip.r[2]=roll;
-    knee.r[0]=bend;knee.r[1]=knee.r[2]=0;
+    hip.r[0]=clamp(pitch,-.85,.65);hip.r[1]=0;hip.r[2]=clamp(roll,-.24,.24);
+    knee.r[0]=clamp(bend,.06,1.15);knee.r[1]=knee.r[2]=0;
     refresh();
     M4.invert(inverse,knee.world);M4.mul(local,inverse,desired);
     ankle.r[1]=Math.asin(clamp(local[8],-1,1));
@@ -1657,59 +1658,37 @@ const Rig=(()=>{
    }
   }
   placeFeet(dt,dx,dz,stride){
-   const st=this.st,J=this.J,travel=Math.hypot(dx,dz),active=travel>.00015;
-   const run=clamp(this.moveSpeed/8,0,1);
-   J.pelvis.p[1]=.972-.11*run-(st.ready&&!st.serve?.025:0);
+   // Distance-driven stance/swing cycle, with bounded local foot IK.
+   const J=this.J,st=this.st,v=Math.hypot(dx,dz),yaw=st.yaw;
+   const speed=dt>0?v/dt:0, moving=speed>.12;
+   const w=dampK(12,dt), sy=Math.sin(yaw),cy=Math.cos(yaw);
+   const f=moving?(dx*sy+dz*cy)/v:0,l=moving?(dx*cy-dz*sy)/v:0;
+   this.gaitF=lerp(this.gaitF||0,f,w);this.gaitL=lerp(this.gaitL||0,l,w);
+   this.gaitWeight=lerp(this.gaitWeight||0,moving?1:0,w);
+   const g=this.gaitWeight, length=stride;
+   this.stepCycle=((this.stepCycle||0)+v/length)%1;
+   J.pelvis.p[1]=.94-.045*g*clamp((length-1.28)/1.02,0,1);
    this.root.update(null);
-   if(!this.feet){
-    this.feet={};
-    for(const side of ['L','R']){
-     const p=this.shoePoint(side);
-     this.feet[side]={x:p[0],z:p[2],yaw:st.yaw,stance:true,lift:0,phase:0};
-    }
-   }
-   const feet=this.feet;
-   const lateral=active?Math.abs(dx*Math.cos(st.yaw)-dz*Math.sin(st.yaw))/travel:0;
-   const strideScale=1-.46*lateral;
    for(const [side,sign] of [['L',1],['R',-1]]){
-    const foot=feet[side],other=feet[side==='L'?'R':'L'];
-    const nominalX=st.x+Math.cos(st.yaw)*sign*.11+Math.sin(st.yaw)*.035;
-    const nominalZ=st.z-Math.sin(st.yaw)*sign*.11+Math.cos(st.yaw)*.035;
-    const error=Math.hypot(foot.x-nominalX,foot.z-nominalZ);
-    const yawError=Math.abs(Math.atan2(Math.sin(st.yaw-foot.yaw),Math.cos(st.yaw-foot.yaw)));
-    // Begin a step only after the other foot has taken the body weight.
-    // Stopping and pivoting therefore use a visible recovery step.
-    if(foot.stance&&(other.stance||other.phase>.72||error>.44*strideScale)&&
-       (error>(active?(.20+.11*run)*strideScale:.10)||yawError>.45)){
-     const direction=active?[dx/travel,dz/travel]:[0,0];
-     const velocity=travel/Math.max(.001,dt);
-     const duration=active?Math.min(.21,.50/Math.max(1,velocity))*strideScale:.19;
-     const ahead=active?velocity*duration+.13*strideScale:0;
-     foot.fromX=foot.x;foot.fromZ=foot.z;foot.fromYaw=foot.yaw;
-     foot.toX=nominalX+direction[0]*ahead;
-     foot.toZ=nominalZ+direction[1]*ahead;foot.toYaw=st.yaw;
-     foot.phase=0;foot.stance=false;
-     foot.duration=duration;
+    const t=(this.stepCycle+(sign<0?.5:0))%1, stance=.55;
+    const u=clamp((t-stance)/(1-stance),0,1);
+    const smooth=u*u*(3-2*u);
+    const reach=Math.min(.49,length*stance*.5)*g;
+    const offset=t<stance?reach*(1-2*t/stance):reach*(2*smooth-1);
+    const lift=t<stance?0:Math.sin(Math.PI*u)**2*(.085+.045*clamp(speed/8,0,1))*g;
+    const hip=J['hip'+side];
+    const x=hip.p[0]+clamp(offset*this.gaitL,-.26,.26),z=.035+offset*this.gaitF;
+    const target=[st.x+x*cy+z*sy,.025+lift,st.z-x*sy+z*cy];
+    this.feet=this.feet||{};
+    const prev=this.feet[side], planted=t<stance;
+    if(planted&&prev&&prev.planted&&moving){
+     const drift=Math.hypot(prev.target[0]-target[0],prev.target[2]-target[2]);
+     const hold=1-sstep(.025,.10,drift);
+     target[0]=lerp(target[0],prev.target[0],hold);
+     target[2]=lerp(target[2],prev.target[2],hold);
     }
-    if(!foot.stance){
-     // Before touchdown, redirect the free foot when the player changes course.
-     if(active&&foot.phase<.65){
-      const remaining=(1-foot.phase)*foot.duration;
-      const velocity=travel/Math.max(.001,dt),ahead=velocity*remaining+.13*strideScale;
-      const weight=dampK(24,dt);
-      foot.toX=lerp(foot.toX,nominalX+dx/travel*ahead,weight);
-      foot.toZ=lerp(foot.toZ,nominalZ+dz/travel*ahead,weight);
-      foot.toYaw=angLerp(foot.toYaw,st.yaw,weight);
-     }
-     foot.phase=clamp(foot.phase+dt/foot.duration,0,1);
-     const u=foot.phase,w=sstep(0,1,u);
-     // Swing destination is set at toe-off, keeping a stable arc at direction changes.
-     foot.x=lerp(foot.fromX,foot.toX,w);foot.z=lerp(foot.fromZ,foot.toZ,w);
-     foot.yaw=angLerp(foot.fromYaw,foot.toYaw,w);
-     foot.lift=Math.sin(Math.PI*u)*(.055+.085*run)*(1-.2*lateral);
-     if(u>=1){foot.stance=true;foot.lift=0;}
-    }
-    this.solveFoot(side,[foot.x,.016+foot.lift,foot.z],foot.yaw);
+    this.feet[side]={planted,target:target.slice()};
+    this.solveFoot(side,target,yaw);
    }
    this.root.update(null);
   }
