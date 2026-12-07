@@ -4,30 +4,48 @@
     "Gau Beltza"
   ],
   "sourceIntegration": "pending source audit and extraction",
+  "activeFlagship": "Leizeen Deia",
+  "technologyFoundation": [
+    "Gau Beltza",
+    "Leizeen Deia"
+  ],
   "policy": {
     "preserveOriginals": true,
     "modifyPublicGames": false,
-    "otherPrototypes": "parked",
-    "newGames": "shared engine first"
+    "otherPrototypes": "parked unless explicitly reactivated",
+    "newGames": "shared engine first",
+    "publicRelease": "manual approval"
   },
   "modules": [
-    "rendering",
-    "character controller",
+    "rendering and post-processing",
+    "character controller and input buffering",
     "collision and physics",
-    "camera",
-    "animation",
-    "world streaming",
-    "NPC behavior",
-    "dialogue and cinematics",
-    "audio",
-    "touch and keyboard input",
-    "save system"
+    "camera and cinematic camera",
+    "skeletal animation and animation state machine",
+    "combat and enemy AI",
+    "world streaming and level transitions",
+    "NPC behavior and dialogue",
+    "quest and inventory systems",
+    "audio and adaptive music",
+    "save system and checkpoints",
+    "accessibility and localization",
+    "mobile and desktop input profiles",
+    "profiling and automated regression tests"
   ],
+  "qualityTargets": {
+    "target": "exceptional indie quality with AAA production discipline",
+    "reference": "Hollow Knight as a craft benchmark only",
+    "minimumGate": 90,
+    "verticalSliceFirst": true,
+    "handcraftedContentPreferred": true
+  },
   "acceptance": [
     "No solid penetration in regression scenarios",
-    "Mobile and desktop playtests",
-    "Independent reusable modules",
-    "Original game assets",
-    "Manual release approval"
+    "No softlocks or progression blockers",
+    "Input response and animation transitions playtested",
+    "Stable frame pacing on target mobile and desktop devices",
+    "Original or properly licensed assets",
+    "Basque language and cultural review",
+    "Human approval before public release"
   ]
 }
