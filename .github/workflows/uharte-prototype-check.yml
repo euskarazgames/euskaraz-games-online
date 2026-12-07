@@ -5,6 +5,11 @@ on:
     paths:
       - "ai-studio/prototypes/uharte/**"
       - ".github/workflows/uharte-prototype-check.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "ai-studio/prototypes/uharte/**"
+      - ".github/workflows/uharte-prototype-check.yml"
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ai-studio
+          ref: ${{ github.event.pull_request.head.ref || 'ai-studio' }}
           path: workspace
       - uses: actions/setup-node@v4
         with:
