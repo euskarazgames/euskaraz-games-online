@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "policy": {
+    "preserveOriginal": true,
+    "publicRelease": "manual approval",
+    "isolatedDevelopment": true
+  },
+  "acceptedInputs": [
+    "html",
+    "zip",
+    "source",
+    "3d models",
+    "design documents",
+    "reference videos"
+  ],
+  "stages": [
+    "intake",
+    "source audit",
+    "baseline playtest",
+    "prioritized backlog",
+    "implementation",
+    "regression tests",
+    "human approval"
+  ],
+  "projectFields": [
+    "id",
+    "title",
+    "sourceRef",
+    "baselineVersion",
+    "knownBugs",
+    "targetDevices",
+    "gameplayGoals",
+    "licenseNotes",
+    "status"
+  ],
+  "projects": []
+}
