@@ -2,6 +2,11 @@ from pathlib import Path
 import subprocess
 root=Path(__file__).parent
 html=(root/'index.html').read_text()
+js=(root/'game.js').read_text()
+assert 'forward.multiplyScalar(iz)' in js, 'movement must follow camera-forward direction'
+assert 'blockers.some' in js, 'solid obstacle collision is missing'
+assert 'dodgeCooldown' in js, 'dodge cooldown is missing'
+assert 'enemy.position.set(0,0,-13)' in js, 'first enemy must align with initial spell direction'
 assert '<title>UHARTE' in html
 assert 'three@0.128.0' in html and './game.js' in html
 assert 'SORGINKERIA' in html and 'HITZ EGIN' in html and 'SAIHESTU' in html and 'JAUZIA' in html
