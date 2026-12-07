@@ -5,7 +5,8 @@
     "publicRelease": "manual approval",
     "isolatedDevelopment": true,
     "sourceTruth": "A registered attachment is not integrated until its actual source is in the repository and passes audit.",
-    "oldPrototypes": "reference archive only; not active projects"
+    "oldPrototypes": "reference archive only; not active projects",
+    "sorginHarriSeparation": "UHARTE is Sorgin's game. Harri remains a separate project."
   },
   "engines": [
     {
@@ -23,11 +24,36 @@
   ],
   "activeGames": [
     {
+      "id": "uharte-sorgin",
+      "title": "UHARTE — Sorgin eta Ekaitzaren Uhartea",
+      "priority": 1,
+      "status": "active development; playable vertical slice first",
+      "sourceRef": "Sorgin original source not yet located in this repository; do not fabricate or replace her canonical design",
+      "targetDevices": [
+        "mobile",
+        "desktop"
+      ],
+      "gameplayGoals": "3D third-person island mystery adventure. Single timeline. Storm-stranded survivors, hidden scientific station, settlement, caves, cliffs, reactive island, ensemble narrative, original magic and combat.",
+      "firstVerticalSlice": [
+        "Beach arrival and playable Sorgin controller",
+        "Stable third-person camera and mobile touch controls",
+        "First survivor dialogue scene",
+        "First combat encounter",
+        "Collision and mobile performance regression tests"
+      ],
+      "constraints": [
+        "No time travel or past/future switching",
+        "Harri is a separate game",
+        "Use Leizeen Deia systems as technical base only; do not reuse its story",
+        "No public release without human approval"
+      ]
+    },
+    {
       "id": "argizaiola-oihan",
       "title": "ARGIZAIOLA: Oihan — Txakurraren Oroimena",
       "formerTitle": "Leizeen Deia",
       "sourceRef": "LEIZEEN_DEIA-19-cinematicas-1(1)-1.html",
-      "priority": 1,
+      "priority": 2,
       "status": "finish existing game; preserve story and content; new title",
       "targetDevices": [
         "mobile",
@@ -38,7 +64,7 @@
     {
       "id": "artzain",
       "title": "Artzain — Haizearen Bidea",
-      "priority": 2,
+      "priority": 3,
       "status": "new game; build on Euskal Engine",
       "targetDevices": [
         "mobile",
@@ -49,7 +75,7 @@
     {
       "id": "galtzagorriak",
       "title": "Galtzagorriak",
-      "priority": 3,
+      "priority": 4,
       "status": "new game; build on Euskal Engine",
       "targetDevices": [
         "mobile",
@@ -60,7 +86,7 @@
     {
       "id": "euskal-kart",
       "title": "Euskal Kart",
-      "priority": 4,
+      "priority": 5,
       "status": "new game; build on Euskal Engine",
       "targetDevices": [
         "mobile",
