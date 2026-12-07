@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "title": "HARRI · Harrizko bihotza",
+  "engine": "three.js r170 (ES modules, no build)",
+  "brief": "Bukatu HARRI joko profesional gisa (estudio baten moduan): Gemini bideoa jokagarritasun eta itxura erreferentzia; 02 lamina Harriren identitatea; BIBLIA mekanikak. Mugikorra lehenik, euskaraz.",
+  "references": [
+    {
+      "id": "ref-001",
+      "kind": "image",
+      "priority": 1,
+      "role": "gameplay-video-frame",
+      "authority": [
+        "style",
+        "motion",
+        "ui"
+      ],
+      "notes": "Bideoa 0.5 s: kamera Harriren atzean, sorbalda-altueran (~3.5 m atzean, apur bat goian); bide lurtsua belar argitsuan, margaritak, harri goroldiotsuak, hondakin-arkuak eta labarrak lainotan. HUDa: bihotza + barra gorria, barra urdina, kristal-kontagailua, minimapa biribila goian eskuinean, gaitasun-eraztuna behean erdian.",
+      "source": "bideo_00s5_bidea.jpg",
+      "path": "references/ref-001-bideo-00s5-bidea.jpg",
+      "sha256": "70e895aedb57034b7f4f9a88f1fa2281c61d941c05a03a1661be3759dce7e37f",
+      "inspection": "inspected"
+    },
+    {
+      "id": "ref-002",
+      "kind": "image",
+      "priority": 2,
+      "role": "gameplay-video-frame",
+      "authority": [
+        "mechanics",
+        "motion"
+      ],
+      "notes": "4.5 s: Harrik eskuak altxatzen ditu eta harri-blokeak eskailera/pasabide bihurtzen dira urrezko distirarekin (ERAIKI).",
+      "source": "bideo_04s5_eraiki.jpg",
+      "path": "references/ref-002-bideo-04s5-eraiki.jpg",
+      "sha256": "4f07a2de5bb374ce4a3e5144d9deb52bf66aaeedd70fb6c5b889ce975d097dc5",
+      "inspection": "inspected"
+    },
+    {
+      "id": "ref-003",
+      "kind": "image",
+      "priority": 3,
+      "role": "gameplay-video-frame",
+      "authority": [
+        "mechanics",
+        "ui",
+        "motion"
+      ],
+      "notes": "8.5 s: basurde nagusia hondakin-ate batean; buruzagiaren barra goian erdian; harri-jaurtiketak txinparta horiekin eta hautsarekin.",
+      "source": "bideo_08s5_basurde_nagusia.jpg",
+      "path": "references/ref-003-bideo-08s5-basurde-nagusia.jpg",
+      "sha256": "3c0130af0351420a5b627cc67b3a5e472a57ff2fd2223ca16571c874097b8425",
+      "inspection": "inspected"
+    },
+    {
+      "id": "ref-004",
+      "kind": "image",
+      "priority": 4,
+      "role": "gameplay-video-frame",
+      "authority": [
+        "ui",
+        "motion"
+      ],
+      "notes": "10 s: \"maila osatuta\" zinta urrezkoa, 3 izar + kristala; partikula urdin/horiak. Testua gazteleraz dago bideoan: jokoan euskaraz.",
+      "source": "bideo_10s_maila_osatuta.jpg",
+      "path": "references/ref-004-bideo-10s-maila-osatuta.jpg",
+      "sha256": "16d767c0e57b6077f28d495b550c810c334ef8cd89b80f76d019367e1c3d4d06",
+      "inspection": "inspected"
+    },
+    {
+      "id": "ref-005",
+      "kind": "image",
+      "priority": 5,
+      "role": "gameplay-video-frame",
+      "authority": [
+        "style",
+        "mechanics",
+        "ui"
+      ],
+      "notes": "14 s: 2. maila laba-arroila; LOTU HARRIAK ekintza-oharra behean eskuinean; maila-izena eskuinean. Harri-harlauzak eta laba distiratsua.",
+      "source": "bideo_14s_lotu_harriak.jpg",
+      "path": "references/ref-005-bideo-14s-lotu-harriak.jpg",
+      "sha256": "d365de924ed21492431d4999da50099ddee0c4cb398e70e2fd074b0eee0e426c",
+      "inspection": "inspected"
+    },
+    {
+      "id": "ref-006",
+      "kind": "image",
+      "priority": 6,
+      "role": "gameplay-video-frame",
+      "authority": [
+        "style",
+        "identity",
+        "ui"
+      ],
+      "notes": "16.5 s: laba-golema (basalto beltza, arrakala laranjak, su-adarrak) tenplu baten aurrean; jomuga-gurutzea.",
+      "source": "bideo_16s5_laba_golema.jpg",
+      "path": "references/ref-006-bideo-16s5-laba-golema.jpg",
+      "sha256": "3a0d4923b440fb2c487211ee24bca18d6435095296c90f3741de702076271057",
+      "inspection": "inspected"
+    },
+    {
+      "id": "ref-007",
+      "kind": "image",
+      "priority": 7,
+      "role": "master-identity-plate",
+      "authority": [
+        "identity",
+        "style"
+      ],
+      "notes": "02 lamina: Harriren identitatea. Bularra harri leuna, ikurrik gabe. Lehentasun gorena identitatean.",
+      "source": "02_eredu_nagusia_harri_ikurrik_gabe.jpg",
+      "path": "references/ref-007-02-eredu-nagusia-harri-ikurrik-gabe.jpg",
+      "sha256": "2f24cba8a895f91d94874b454722386f5d230296bc87fbd50cd78f6bffb0841a",
+      "inspection": "inspected"
+    },
+    {
+      "id": "ref-008",
+      "kind": "image",
+      "priority": 8,
+      "role": "mechanics-plate",
+      "authority": [
+        "mechanics"
+      ],
+      "notes": "03 lamina: hartu, jaurti, apuntatu etengailuei, lotu, zubiak, eskailerak/zutabeak, ezkutua, igo/bultzatu.",
+      "source": "03_mekanikak_harria_tresna.jpg",
+      "path": "references/ref-008-03-mekanikak-harria-tresna.jpg",
+      "sha256": "b50b897e1e4f605dfd4b53c0be1a74470ffd32fe5430a4b2ed4744899e23c7ac",
+      "inspection": "inspected"
+    },
+    {
+      "id": "ref-009",
+      "kind": "image",
+      "priority": 9,
+      "role": "world-plate",
+      "authority": [
+        "mechanics",
+        "style",
+        "historical"
+      ],
+      "notes": "05 lamina: 1. mundua kastroa — ibilbidea: herria → jaurtiketa-tutoriala → zubia → kobazuloa → zigilua → santutegia. Laminako ikurrak (lauburuak) ez dira kopiatzen.",
+      "source": "05_mundua_1_burdin_aroko_kastroa.jpg",
+      "path": "references/ref-009-05-mundua-1-burdin-aroko-kastroa.jpg",
+      "sha256": "5810514de15c8f59f8428197232e47bcab9092e7a38c850686f941823d6986fa",
+      "inspection": "inspected"
+    },
+    {
+      "id": "ref-010",
+      "kind": "image",
+      "priority": 10,
+      "role": "cast-plate",
+      "authority": [
+        "identity",
+        "ui"
+      ],
+      "notes": "07 lamina: basurdea, neska, bildumagarriak (kristala, talla, lorea), HUD proposamena.",
+      "source": "07_etsaiak_aliatuak_bildumagarriak.jpg",
+      "path": "references/ref-010-07-etsaiak-aliatuak-bildumagarriak.jpg",
+      "sha256": "6f1caf3e3fc070522d9f4f60de0bf3f3f14c52675848b17c69c13a88ca470129",
+      "inspection": "inspected"
+    }
+  ],
+  "generation": {
+    "enabled": true,
+    "budget_usd": 12,
+    "provider": "fal (queue.fal.run, proxy-injected key)",
+    "notes": "Lehen aktiboak: 12 eskaera (tools/harri/ai). Estudio-agenteak: aktoreak ≤8, audio ≤9, paisaia ≤8."
+  },
+  "notes": [
+    "Bideo osoak (Gemini 20 s, TikTok 29 s) ez dira errepositorioan gordetzen: Gemini bideoaren 6 fotograma bakarrik. TikTok bideoak Claude Code Game Studios agente-estudioa erakusten du (.claude/agents/): lan-metodo gisa erabilia, ez itxura-erreferentzia gisa.",
+    "Agintea dimentsioka: identitatea = ref-007 (02 lamina) > ref-010; itxura eta kamera = ref-001/005/006 (bideoa); mekanikak = BIBLIA + ref-008/009 + bideoa (ref-002/003/005); UI = bideoaren antolaketa (ref-001/003/004) euskaraz eta mugikorrerako egokitua.",
+    "Sorkuntza-bideoaren akatsak ez dira arau: Harriren gorputz-aldaketak, hegan dauden harri magikoak eta HUDeko gaztelaniazko testuak ez dira kopiatzen."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+ "concept": {
+  "model": "fal-ai/flux-pro/kontext",
+  "prompt": "Show the exact same young girl from the image, alone, full body from head to feet, front view facing the camera, standing straight in a relaxed A-pose with both arms held slightly away from the body so there is clear space between the arms and the torso, legs slightly apart and visible. Keep her friendly smiling face, big brown eyes, brown hair in a long braid hanging down her back, and the yellow headband. Simple Iron Age clothes: a plain undyed natural wool tunic ending above the knees, a red scarf around the neck, a plain leather belt and simple leather sandals. No symbols, no letters, no emblems, no patterns on the clothing. Plain pure white background, soft even studio lighting, no shadow, no text, single character only.",
+  "seed": 42,
+  "aspect_ratio": "3:4",
+  "guidance_scale": 3.5,
+  "url": "https://v3b.fal.media/files/b/0ab2d328/0wFQcnl8cEIP2uQmXu63S_fbb3a271b174458f9b52b9ac1730a1cc.png",
+  "request_id": "01a1e958-4ff3-7773-a59a-a58255821366",
+  "file": "concept_blokeatua_nsfw.png",
+  "input": "ref_crop.png (07_etsaiak_aliatuak_bildumagarriak.jpg, (268, 350, 414, 452))",
+  "has_nsfw_concepts": [
+   true
+  ],
+  "oharra": "Segurtasun-iragazkiak (has_nsfw_concepts=True, positibo faltsua) irudi beltza itzuli du; prompt garbiagoarekin errepikatuta (concept_r1)."
+ },
+ "concept_r1": {
+  "model": "fal-ai/flux-pro/kontext",
+  "prompt": "Turn this cartoon character into a full-body character design: the same character with the same face, big brown eyes, friendly smile, brown hair in a long braid hanging down the back and the yellow headband, shown from head to toe in a front view facing the camera, standing straight in a neutral A-pose with both arms held a little away from the sides of the body, feet a little apart. Simple Iron Age village clothing: an undyed natural wool tunic down to the knees, loose brown wool trousers, a red scarf around the neck, a plain leather belt and leather sandals. No symbols, no letters, no emblems on the clothing. Plain pure white background, soft even studio lighting, no shadow, no text, single character only.",
+  "seed": 52,
+  "aspect_ratio": "3:4",
+  "guidance_scale": 3.5,
+  "url": "https://v3b.fal.media/files/b/0ab2d341/tLh0DgbYk_xtBH7xeJHsF_ac155b6f6e654094831ac3cfea08bbd4.png",
+  "request_id": "01a1e95c-2871-70e0-bcce-273a891b5c25",
+  "file": "concept_r1.png",
+  "input": "ref_crop.png (07_etsaiak_aliatuak_bildumagarriak.jpg, (268, 350, 414, 452))",
+  "has_nsfw_concepts": [
+   false
+  ]
+ },
+ "tripo": {
+  "model": "tripo3d/tripo/v2.5/image-to-3d",
+  "seed": 42,
+  "face_limit": 9000,
+  "texture": "standard",
+  "pbr": false,
+  "input": "concept_r1.png (https://v3b.fal.media/files/b/0ab2d341/tLh0DgbYk_xtBH7xeJHsF_ac155b6f6e654094831ac3cfea08bbd4.png)",
+  "task_id": "873a5a6c-1d31-438f-8dd3-9b4a5da174e1",
+  "request_id": "01a1e95c-7e27-7912-8eef-e4e6f3243a76",
+  "url": "https://v3b.fal.media/files/b/0ab2d349/s-PoBQnJ_T8_Plo9mb0Xl_tripo_model_873a5a6c-1d31-438f-8dd3-9b4a5da174e1.glb"
+ }
+}

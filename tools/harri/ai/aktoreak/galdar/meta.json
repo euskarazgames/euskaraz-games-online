@@ -1,0 +1,27 @@
+{
+ "concept": {
+  "model": "fal-ai/flux-pro/kontext",
+  "prompt": "Show the exact same magma golem from the image, alone, full body from head to feet, front view facing the camera, symmetrical, standing in an A-pose with both huge arms held away from the body so there is clear space between the arms and the torso, legs apart with space between them. Keep the same dark basalt rock body covered in glowing orange and yellow lava cracks, the two curved flame horns on the head, the sharp grey rock spikes on the head, shoulders and arms, the glowing yellow eyes and mouth. Remove the white crosshair and the small green mossy character in the lower left corner. Plain pure white background, soft even studio lighting, no shadow, no fire sparks, no text, no letters, no symbols, single character only.",
+  "seed": 43,
+  "aspect_ratio": "1:1",
+  "guidance_scale": 3.5,
+  "url": "https://v3b.fal.media/files/b/0ab2d329/A497vuvp7Iho32vCl3Tcb_e2412b18336d4d84a1217c266f046ae8.png",
+  "request_id": "01a1e958-5092-73c0-b6c1-adba6004c6b2",
+  "file": "concept.png",
+  "input": "ref_crop.png (g_16.5.jpg, (500, 115, 810, 395))",
+  "has_nsfw_concepts": [
+   false
+  ]
+ },
+ "tripo": {
+  "model": "tripo3d/tripo/v2.5/image-to-3d",
+  "seed": 43,
+  "face_limit": 9000,
+  "texture": "standard",
+  "pbr": false,
+  "input": "concept.png (https://v3b.fal.media/files/b/0ab2d329/A497vuvp7Iho32vCl3Tcb_e2412b18336d4d84a1217c266f046ae8.png)",
+  "task_id": "1f17d2e0-baed-4195-bd63-164083307189",
+  "request_id": "01a1e95b-8843-77c1-a37c-6292aeb364a7",
+  "url": "https://v3b.fal.media/files/b/0ab2d343/fQvPvsW9a7njfzXYPdI1W_tripo_model_1f17d2e0-baed-4195-bd63-164083307189.glb"
+ }
+}

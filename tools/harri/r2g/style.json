@@ -1,0 +1,120 @@
+{
+  "status": "locked-v1",
+  "anchors": [
+    {
+      "ref": "ref-007",
+      "why": "Harriren silueta, proportzioak (buru handia, esku handiak, hanka motzak), goroldioa eta margaritak buruan/sorbaldetan, begi anbarrak, bular leuna"
+    },
+    {
+      "ref": "ref-001",
+      "why": "Kamera, argia (eguzki epel goizekoa, itzal leunak), landaredi oparoa, lainoa sakoneran, HUDaren antolaketa"
+    },
+    {
+      "ref": "ref-005",
+      "why": "2. mailaren paleta: basalto iluna + laba laranja distiratsua + harlauza epelak"
+    }
+  ],
+  "palette": [
+    {
+      "role": "belar argitua",
+      "hex": "#b4b575",
+      "source": "ref-001 (0.62,0.66)",
+      "coverage": "~35% lurra 1. mailan",
+      "relation": "Harriren gorputza baino argiagoa eta berdeagoa; Harri beti irakurgarri"
+    },
+    {
+      "role": "belar itzala",
+      "hex": "#979154",
+      "source": "ref-001 (0.20,0.60)"
+    },
+    {
+      "role": "bidea (lur zapaldua)",
+      "hex": "#d0b38b",
+      "source": "ref-001 (0.60,0.85)",
+      "relation": "bide nagusia argiena: ibilbidea gidatzen du"
+    },
+    {
+      "role": "Harriren gorputza",
+      "hex": "#948567",
+      "source": "ref-001 (0.51,0.58)",
+      "relation": "gris-beige epela, belarra baino ilunagoa"
+    },
+    {
+      "role": "goroldioa",
+      "hex": "#7a9d3f",
+      "source": "autorea / ref-007"
+    },
+    {
+      "role": "harlauzak",
+      "hex": "#c3b298",
+      "source": "ref-003 (0.55,0.85)"
+    },
+    {
+      "role": "labar urruna",
+      "hex": "#525450",
+      "source": "ref-001 (0.47,0.47)",
+      "relation": "lainoarekin urdintzen da"
+    },
+    {
+      "role": "zerua / lainoa",
+      "hex": "#d5dee4 / #b0bac2",
+      "source": "ref-001"
+    },
+    {
+      "role": "azentu magikoa (urrea)",
+      "hex": "#ffcf5a",
+      "source": "ref-002/003 distirak",
+      "coverage": "<3% — ekintza-feedback-a bakarrik"
+    },
+    {
+      "role": "laba",
+      "hex": "#ff7a1a → #ffd27a",
+      "source": "ref-005/006, autorea"
+    },
+    {
+      "role": "basaltoa",
+      "hex": "#3b332c",
+      "source": "ref-006, autorea"
+    },
+    {
+      "role": "HUD bizia / energia",
+      "hex": "#ca4b44 / #379bb6",
+      "source": "ref-001 (HUD)"
+    }
+  ],
+  "identity": [
+    "Harri: 1 pertsonaia; ~1,3 m jokoan; buruak gorputzaren ~40%; esku handiak; bularra harri leun pitzatua IKURRIK GABE; margaritak eta goroldioa buruan eta sorbaldetan; begi anbarrak (modeloaren testura).",
+    "Basurdea: marroi iletsua, haginak zuriak; nagusia (Hagin Zaharra) 1,8× handiagoa eta ilunagoa.",
+    "Galdar (laba-golema): basalto beltza + arrakala laranja distiratsuak + bi su-adar; Harri baino 2,5× altuagoa.",
+    "Neska: Burdin Aroko herriko neskatoa, ile marroia txirikordan, buru-zinta horia, lepoko gorria."
+  ],
+  "materials": [
+    "Pintura-itxurako testura leunak (fal tileable), roughness altua, metalness 0",
+    "Harria: arrakala eta goroldio orbanak; ertz leunak",
+    "Laba: emissive testura animatua + distira gehigarria (additive)",
+    "Ura: gardentasun apala + mugimendua"
+  ],
+  "lighting": "Eguzki epela goizekoa (key ~ #fff1d6, ezker-goitik), hemisfera-argi urdin/berde betegarria, itzal leunak (PCFSoft, Harriren inguruan), laino lineal epela sakoneran; 2. mailan laba-argi laranja behetik eta ke-lainoa.",
+  "camera": "Hirugarren pertsona Harriren atzean: distantzia ~5.2 m, altuera ~2.2 m, Harri pantailaren erdi-behean (~55-60% altueran), FOV 55 (zabalagoa mugikorrean bertikalean). Kamera-talka labarren eta egituren aurka; birak sagu/ukimen/gamepad-ekin.",
+  "ui": "Bideoaren antolaketa: goian ezkerrean bihotza + barra gorria eta barra urdina (energia), azpian bildumagarri-kontagailua; goian eskuinean minimapa biribila (iparra), eguzki-ikonoa; behean erdian gaitasun-eraztuna (energia/eraiki); behean eskuinean ekintza-oharra (LOTU HARRIAK [E]); buruzagi-barra goian erdian; MAILA OSATUTA zinta urrezkoa izarrekin. Testua euskaraz, letra serif epela izenburuetan.",
+  "motion": "Harri astuna baina atsegina: urrats bakoitzean squash txikia eta hautsa, jauziaren aurreko makurtzea, lurreratzean kamera-astindua, jaurtiketak anticipation + follow-through; urrezko txinpartak eta hauts-hodeiak feedback gisa.",
+  "nonnegotiables": [
+    "Harriren bularrean inoiz ikurrik ez",
+    "Testu guztia euskaraz",
+    "Bide nagusia argia eta irakurgarria",
+    "Iphone-n jokagarria (ukimen-kontrolak, ?gfx=0)",
+    "Eraikinak benetako talkadunak eta desmuntagarriak"
+  ],
+  "avoid": [
+    "Lauburuak eta beste ikurrak Harriren gorputzean",
+    "Gaztelaniazko testua jokoan",
+    "Gaztelu, kupula edo Erdi Aroko eraikinak (Burdin Aroa da)",
+    "Neska IA akatsengatik harrapatuta",
+    "Bideoaren gorputz-morfing akatsak"
+  ],
+  "deliberate_changes": [
+    "HUDeko testuak euskaraz (MAILA OSATUTA!, LOTU HARRIAK...)",
+    "Bideoko jauregi kupuladunen ordez Burdin Aroko kastroa eta hondakin megalitikoak",
+    "Mugikorrerako botoi handiak eta joystick flotatzaileak (bideoan gamepad HUD)"
+  ]
+}

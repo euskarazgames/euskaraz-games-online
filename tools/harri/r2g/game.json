@@ -1,0 +1,161 @@
+{
+  "status": "locked-v1",
+  "premise": "HARRI: harrizko golem txiki eta atsegina Burdin Aroko Euskal Herrian. Hirugarren pertsonako 3D plataformak: harriak hartu, jaurti, lotu eta eraiki, neska bati kastrora eta santutegira iristen laguntzeko; 2. mailan laba-arroila eta laba-golema.",
+  "actions": [
+    {
+      "id": "mugitu",
+      "input": "WASD / ezkerreko joystick / gamepad ezkerra",
+      "notes": "kamerarekiko; ibili/korrika abiadura joystickaren indarraren arabera"
+    },
+    {
+      "id": "jauzi",
+      "input": "Zuriunea / JAUZI",
+      "notes": "jauzi aldakorra (askatzean moztu), coyote 0.12 s, input buffer 0.14 s"
+    },
+    {
+      "id": "bultzada",
+      "input": "Shift / BULTZ.",
+      "notes": "aire-bultzada: jauzi bakoitzeko behin, 25 energia; 1. maila amaitzean desblokeatzen da"
+    },
+    {
+      "id": "hartu",
+      "input": "E / HARTU",
+      "notes": "harri txikia inbentariora (gehienez 3) edo blokea eraman; eramatean berriz sakatuz jarri (mamua); egitura bateko blokea hartzea = desmuntatu"
+    },
+    {
+      "id": "jaurti",
+      "input": "F / klik ezkerra / JAURTI (eutsi apuntatzeko, askatu jaurtitzeko)",
+      "notes": "arku-aurreikuspena; apuntatze-laguntza 12°-ko konoan; fisika benetakoa"
+    },
+    {
+      "id": "lotu",
+      "input": "R / LOTU",
+      "notes": "ondoko bloke jarriak lotzen ditu → egitura (grafoa); lotu gabeko bloke zintzilikatuak 3 s-ren buruan erortzen dira eta hasierara itzultzen"
+    },
+    {
+      "id": "eraiki",
+      "input": "Q / ERAIKI",
+      "notes": "eraikuntza-lekuan: mamua erakutsi (zubia/eskailera/zutabea), berriro sakatu baieztatzeko: inguruko blokeak hegan doaz; 20 energia"
+    },
+    {
+      "id": "kamera",
+      "input": "sagua arrastatu / pointer lock / eskuineko ukimena / gamepad eskuina"
+    },
+    {
+      "id": "gelditu",
+      "input": "Esc / P / II"
+    }
+  ],
+  "loop": {
+    "goal": "Maila bakoitzaren amaierara iritsi (1: santutegiaren zigilua aktibatu; 2: Galdar garaitu eta tenplua ireki)",
+    "success": "MAILA OSATUTA! izarrekin: ★ amaitu, ★ 3 talla, ★ kristalen %80",
+    "failure_or_pressure": "Basurdeak, buruzagiak, amildegiak, laba; bizia 100 (kolpe bakoitzak 25), erortzeak 20 eta azken menhirrera itzuli",
+    "restart": "Bizia 0 → azken menhirretik berriz, bilketak gordeta (id egonkorrak); pausa-menuan 'Berriz hasi' maila osoa berrezartzen du"
+  },
+  "mechanics": [
+    {
+      "id": "harri-txikia",
+      "input": "hartu",
+      "precondition": "harri librea < 1.6 m eta inbentarioa < 3",
+      "mutation": "harria munduan ezkutatu, inbentariora id-arekin behin",
+      "feedback": "'pick' soinua, HUD zirrikitua betetzen da",
+      "rejection": "inbentarioa beteta → 'fail' soinua + mezua"
+    },
+    {
+      "id": "jaurtiketa",
+      "input": "jaurti",
+      "precondition": "inbentarioan harri ≥ 1",
+      "mutation": "harri bat proiektil fisiko bihurtu (id bera); lurreratzean berriz hartzeko moduan geratzen da",
+      "feedback": "arkua, whoosh, talkan hautsa/txinpartak, itua → ding",
+      "rejection": "inbentarioa hutsik → mezua 'Ez daukazu harririk'"
+    },
+    {
+      "id": "bloke-eraman",
+      "input": "hartu (blokearen ondoan)",
+      "precondition": "ez da ezer eramaten; blokearen gainean inor ez",
+      "mutation": "blokea 'eramana'; egitura-grafotik kendu; euskarririk gabeko blokeak erori eta jatorrira itzuli",
+      "feedback": "Harrik besoak altxatzen ditu, mamua berdea/gorria",
+      "rejection": "blokearen gainean Harri bada → ez"
+    },
+    {
+      "id": "bloke-jarri",
+      "input": "hartu (eramaten ari dela)",
+      "precondition": "mamua baliozkoa: sareta 1×0.5×1 m, gainjartzerik ez, euskarria (lurra/blokea) edo bloke jarri baten ondoan",
+      "mutation": "blokea 'jarria', AABB solidoa, euskarri-egoera kalkulatu",
+      "feedback": "'thud', hautsa, kamera-astindu txikia",
+      "rejection": "mamu gorria → blokea Harriren oinetan uzten da"
+    },
+    {
+      "id": "lotu",
+      "input": "lotu",
+      "precondition": "2 bloke jarri elkar ukitzen 2.5 m-ko barruan",
+      "mutation": "ertz bat egitura-grafoan; egitura osoaren euskarria berriz kalkulatu",
+      "feedback": "urrezko josturak, 'tok-tok-KRAK'",
+      "rejection": "bikoterik ez → mezua"
+    },
+    {
+      "id": "eraiki",
+      "input": "eraiki",
+      "precondition": "eraikuntza-lekuan; behar adina bloke libre 14 m-ko barruan; energia ≥ 20",
+      "mutation": "blokeak egitura-zirrikituetara (id-ak gordeta), egitura lotuta sortzen da",
+      "feedback": "Harrik eskuak altxatu, blokeak hegan urrezko arrastoekin",
+      "rejection": "bloke gutxiegi → 'x/4 bloke' mamuan gorriz"
+    },
+    {
+      "id": "basurdea",
+      "input": "—",
+      "precondition": "Harri 12 m-ko barruan ikusmenean",
+      "mutation": "patruila → zirkinak (0.8 s) → lerro zuzeneko erasoa → hormaren aurka: zorabiatuta 2.5 s",
+      "feedback": "hautsa, oinkada, izarrak buruaren gainean",
+      "rejection": "—"
+    },
+    {
+      "id": "buruzagiak",
+      "input": "jaurti",
+      "precondition": "Hagin Zaharra zorabiatuta (bloke/hormaren aurka) edo Galdarren nukleoa irekita (kolpe ondoren)",
+      "mutation": "bizia −1; faseak azkartzen",
+      "feedback": "buruzagi-barra, distira, kamera-astindua",
+      "rejection": "zorabiatu gabe → harria errebotatu 'tink'"
+    }
+  ],
+  "invariants": [
+    "Harri bakoitzak id egonkorra; inbentarioan gehienez 3 eta id bera ez bitan",
+    "Bloke-kopurua kontserbatzen da: libre + eramana + jarria + erortzen = hasierakoa",
+    "Desmuntatzeak beti blokea itzultzen du; amildegira erorritako blokeak bere jatorrira itzultzen dira (softlock-ik ez)",
+    "Bildumagarri bakoitza behin (id), berrabiarazteak ez ditu bikoizten",
+    "Itua behin aktibatzen da; mekanismoa ez da itxi berriz",
+    "Bizia eta energia [0, max]",
+    "Pausa eta fokua galtzean sarrerak garbitu",
+    "Neska ez da inoiz harrapatuta geratzen: urrun badago, Harriren atzean agertzen da ikusmenetik kanpo"
+  ],
+  "levels": [
+    {
+      "id": "L1",
+      "name": "Kastroko bidea",
+      "sections": [
+        "A Esnatzea eta bidea",
+        "B Lehen harria: itua → zubi altxagarria",
+        "C Lehen zubia: 3 bloke + LOTU amildegian",
+        "D Basurdeak eta Hagin Zaharra hondakin-atean",
+        "E Santutegia: ERAIKI eskailera + zigilua"
+      ],
+      "unlock": "bultzada"
+    },
+    {
+      "id": "L2",
+      "name": "Laba-arroila",
+      "sections": [
+        "A Laba-ibaia",
+        "B Bultzada-jauziak",
+        "C LOTU HARRIAK laba-kanalean",
+        "D Harri ahulak",
+        "E Galdar laba-golema tenpluaren aurrean"
+      ]
+    }
+  ],
+  "assumptions": [
+    "Bideoa sorkuntza-bideoa da: jokagarritasun-erritmoa eta HUD-antolaketa hartzen dira, ez fisika zehatza",
+    "Harriren benetako altuera ~1.3 m (BIBLIA ≈1 m; kamerako irakurgarritasunagatik apur bat handiagoa)",
+    "Testu guztiak euskaraz; giza berrikuspena behar da argitaratu aurretik"
+  ]
+}

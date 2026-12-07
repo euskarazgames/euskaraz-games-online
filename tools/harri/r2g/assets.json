@@ -1,0 +1,110 @@
+{
+  "items": [
+    {
+      "id": "harri",
+      "refs": [
+        "ref-007"
+      ],
+      "representation": "Tripo mesh + 15 hezurreko armadura, animazio prozedurala",
+      "runtime": "public/harri/assets/harri_ia.glb",
+      "status": "accepted",
+      "provenance": "tools/harri/ai/harri/meta.json (kontext + tripo v2.5), rig_harri.py"
+    },
+    {
+      "id": "testurak-1",
+      "refs": [
+        "ref-001"
+      ],
+      "representation": "7 testura tileable 512",
+      "runtime": "public/harri/assets/tex/{rock,moss,grass,dirt,block,thatch,wood}.jpg",
+      "status": "accepted",
+      "provenance": "tools/harri/ai/tex/meta.json"
+    },
+    {
+      "id": "azala",
+      "refs": [
+        "ref-007"
+      ],
+      "representation": "atariko azala 960x540",
+      "runtime": "public/harri/assets/azala.jpg",
+      "status": "accepted"
+    },
+    {
+      "id": "basurdea",
+      "refs": [
+        "ref-010",
+        "ref-003"
+      ],
+      "representation": "Tripo mesh + hanka-hezurrak; nagusia 1.8× eskalatua",
+      "runtime": "public/harri/assets/models/basurdea.glb",
+      "status": "in-production (aktoreak agentea)"
+    },
+    {
+      "id": "neska",
+      "refs": [
+        "ref-010"
+      ],
+      "representation": "Tripo mesh + giza armadura",
+      "runtime": "public/harri/assets/models/neska.glb",
+      "status": "in-production"
+    },
+    {
+      "id": "galdar",
+      "refs": [
+        "ref-006"
+      ],
+      "representation": "Tripo mesh + giza armadura + emissive",
+      "runtime": "public/harri/assets/models/galdar.glb",
+      "status": "in-production"
+    },
+    {
+      "id": "musika",
+      "refs": [],
+      "representation": "fal musika-begiztak + giro-soinuak",
+      "runtime": "public/harri/assets/audio/*.mp3",
+      "status": "in-production (audio agentea)"
+    },
+    {
+      "id": "backdrops",
+      "refs": [
+        "ref-001",
+        "ref-005",
+        "ref-009"
+      ],
+      "representation": "panoramika zilindrikoak",
+      "runtime": "public/harri/assets/backdrop_{kastroa,laba}.jpg",
+      "status": "in-production (paisaia agentea)"
+    },
+    {
+      "id": "testurak-2",
+      "refs": [
+        "ref-003",
+        "ref-005"
+      ],
+      "representation": "lava, cliff, basalt, paving tileable",
+      "runtime": "public/harri/assets/tex/",
+      "status": "in-production"
+    },
+    {
+      "id": "ingurunea",
+      "refs": [
+        "ref-001",
+        "ref-009"
+      ],
+      "representation": "prozedurala: lur-eremua (malda araberako testura-nahasketa), belar instantziatua haizearekin, zuhaitz estilizatuak, harkaitzak, hondakin megalitikoak, etxolak, palisada, ura, laba",
+      "runtime": "public/harri/src/world.js",
+      "status": "in-production (lead)"
+    },
+    {
+      "id": "ui",
+      "refs": [
+        "ref-001",
+        "ref-003",
+        "ref-004"
+      ],
+      "representation": "DOM HUD + SVG ikonoak + minimapa canvas",
+      "runtime": "public/harri/index.html, src/hud.js",
+      "status": "in-production (lead)"
+    }
+  ]
+}

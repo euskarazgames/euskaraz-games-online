@@ -1,0 +1,27 @@
+{
+ "concept": {
+  "model": "fal-ai/flux-pro/kontext",
+  "prompt": "Show the exact same stylized cartoon wild boar from the image, alone, full body, standing still on all four legs in a side three-quarter view facing right, all four legs clearly visible, straight and separated from each other with clear space between them, hooves flat on the ground. Keep the same chunky body with brown bristly fur, the spiky dark brown mane of bristles along the back, the big curved ivory tusks, the pink snout, the angry eyebrows, the pointed ears and the small tufted tail. Mouth closed. Plain pure white background, soft even studio lighting, no shadow, no grass, no ground, no text, no letters, no symbols, single animal only.",
+  "seed": 41,
+  "aspect_ratio": "1:1",
+  "guidance_scale": 3.5,
+  "url": "https://v3b.fal.media/files/b/0ab2d329/D1fkGUMAX0vMVDkJ7zBHf_a4432fa885eb4e2e941f53d08ff17f82.png",
+  "request_id": "01a1e958-4fdb-70b2-b5f1-b6868122183b",
+  "file": "concept.png",
+  "input": "ref_crop.png (07_etsaiak_aliatuak_bildumagarriak.jpg, (280, 115, 452, 222))",
+  "has_nsfw_concepts": [
+   false
+  ]
+ },
+ "tripo": {
+  "model": "tripo3d/tripo/v2.5/image-to-3d",
+  "seed": 41,
+  "face_limit": 9000,
+  "texture": "standard",
+  "pbr": false,
+  "input": "concept.png (https://v3b.fal.media/files/b/0ab2d329/D1fkGUMAX0vMVDkJ7zBHf_a4432fa885eb4e2e941f53d08ff17f82.png)",
+  "task_id": "19d0ff28-9677-40cd-accf-103d7f79b7b8",
+  "request_id": "01a1e95b-885a-7393-9372-b4dc04bac6dd",
+  "url": "https://v3b.fal.media/files/b/0ab2d343/iBv_2aQqYWdk4gHFUr5On_tripo_model_19d0ff28-9677-40cd-accf-103d7f79b7b8.glb"
+ }
+}

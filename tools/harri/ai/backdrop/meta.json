@@ -1,0 +1,22 @@
+{
+ "kastroa": {
+  "model": "fal-ai/flux/dev",
+  "prompt": "Ultra-wide panoramic landscape painting seen from very far away: distant green Basque mountains with rounded grassy ridges and pale limestone crags, deep green valleys filled with layers of soft white morning mist, the ridges fading into pale blue-green haze in the distance, a few thin white waterfalls far away on green cliffs, on two distant hilltops tiny Iron Age villages of round stone huts with conical golden straw roofs surrounded by wooden palisades, warm golden morning sunlight. The upper quarter of the image is plain clear sky with a smooth gradient from light blue at the top to pale warm cream near the horizon, with no clouds. The bottom of the image fades into a soft pale bank of morning mist. Stylized hand-painted video game background, painterly brushwork with soft edges, lush warm colors, atmospheric perspective, no text, no letters, no symbols.",
+  "seed": 51,
+  "image_size": {
+   "width": 2048,
+   "height": 512
+  },
+  "url": "https://v3b.fal.media/files/b/0ab2d353/C7b-1MEoZC6nydkOdI3JC.png"
+ },
+ "laba": {
+  "model": "fal-ai/flux/dev",
+  "prompt": "Ultra-wide panoramic landscape painting seen from very far away: a distant volcanic canyon with towering dark basalt cliffs and tall jagged basalt rock spires standing in layered silhouettes that recede into smoky haze, two far away volcanoes on the horizon with a faint orange glow in their craters and thin plumes of smoke, faint glints of orange lava deep in the canyon, warm smoky amber light. The upper quarter of the image is plain hazy sky with a smooth gradient from dusky amber-brown at the top to bright warm amber near the horizon, with no clouds. The bottom of the image fades into a soft bank of smoky amber haze. Stylized hand-painted video game background, painterly brushwork with soft edges, lush warm colors, atmospheric perspective, no text, no letters, no symbols.",
+  "seed": 52,
+  "image_size": {
+   "width": 2048,
+   "height": 512
+  },
+  "url": "https://v3b.fal.media/files/b/0ab2d353/X48OEOAq77BQMEOZDpPc2.png"
+ }
+}

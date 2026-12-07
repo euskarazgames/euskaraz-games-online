@@ -1,0 +1,197 @@
+{
+ "hips": {
+  "head_blender": [
+   0.0,
+   -0.0037,
+   0.7962
+  ],
+  "tail_blender": [
+   0.0,
+   -0.0037,
+   1.1022
+  ],
+  "parent": null
+ },
+ "torso": {
+  "head_blender": [
+   0.0,
+   -0.0037,
+   1.1022
+  ],
+  "tail_blender": [
+   0.0,
+   -0.1731,
+   2.3874
+  ],
+  "parent": "hips"
+ },
+ "head": {
+  "head_blender": [
+   0.0,
+   -0.1731,
+   2.3874
+  ],
+  "tail_blender": [
+   0.0,
+   -0.3185,
+   3.298
+  ],
+  "parent": "torso"
+ },
+ "upperarm_L": {
+  "head_blender": [
+   0.9006,
+   -0.2802,
+   2.2954
+  ],
+  "tail_blender": [
+   1.2884,
+   0.1154,
+   1.3969
+  ],
+  "parent": "torso"
+ },
+ "forearm_L": {
+  "head_blender": [
+   1.2884,
+   0.1154,
+   1.3969
+  ],
+  "tail_blender": [
+   1.2955,
+   0.0705,
+   0.8547
+  ],
+  "parent": "upperarm_L"
+ },
+ "hand_L": {
+  "head_blender": [
+   1.2955,
+   0.0705,
+   0.8547
+  ],
+  "tail_blender": [
+   1.129,
+   0.0353,
+   0.4236
+  ],
+  "parent": "forearm_L"
+ },
+ "thigh_L": {
+  "head_blender": [
+   0.4809,
+   -0.1772,
+   0.8982
+  ],
+  "tail_blender": [
+   0.4632,
+   -0.0855,
+   0.5851
+  ],
+  "parent": "hips"
+ },
+ "shin_L": {
+  "head_blender": [
+   0.4632,
+   -0.0855,
+   0.5851
+  ],
+  "tail_blender": [
+   0.4632,
+   0.1804,
+   0.272
+  ],
+  "parent": "thigh_L"
+ },
+ "foot_L": {
+  "head_blender": [
+   0.4632,
+   0.1804,
+   0.272
+  ],
+  "tail_blender": [
+   0.4632,
+   -0.4677,
+   0.068
+  ],
+  "parent": "shin_L"
+ },
+ "upperarm_R": {
+  "head_blender": [
+   -0.9305,
+   -0.2681,
+   2.2755
+  ],
+  "tail_blender": [
+   -1.2935,
+   0.116,
+   1.3958
+  ],
+  "parent": "torso"
+ },
+ "forearm_R": {
+  "head_blender": [
+   -1.2935,
+   0.116,
+   1.3958
+  ],
+  "tail_blender": [
+   -1.3009,
+   0.0703,
+   0.8649
+  ],
+  "parent": "upperarm_R"
+ },
+ "hand_R": {
+  "head_blender": [
+   -1.3009,
+   0.0703,
+   0.8649
+  ],
+  "tail_blender": [
+   -1.1872,
+   0.0242,
+   0.4307
+  ],
+  "parent": "forearm_R"
+ },
+ "thigh_R": {
+  "head_blender": [
+   -0.5002,
+   -0.1574,
+   0.8982
+  ],
+  "tail_blender": [
+   -0.4825,
+   -0.1071,
+   0.5851
+  ],
+  "parent": "hips"
+ },
+ "shin_R": {
+  "head_blender": [
+   -0.4825,
+   -0.1071,
+   0.5851
+  ],
+  "tail_blender": [
+   -0.4825,
+   0.1861,
+   0.272
+  ],
+  "parent": "thigh_R"
+ },
+ "foot_R": {
+  "head_blender": [
+   -0.4825,
+   0.1861,
+   0.272
+  ],
+  "tail_blender": [
+   -0.4825,
+   -0.4581,
+   0.068
+  ],
+  "parent": "shin_R"
+ }
+}

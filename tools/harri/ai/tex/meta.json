@@ -40,5 +40,29 @@
   "prompt": "weathered grey-brown oak wooden planks running horizontally, visible grain and a few knots. uniform close-up material surface texture, the entire image is evenly covered with the same material, repeating pattern with no focal point and no empty area, orthographic view straight down, stylized hand-painted game texture, flat even diffuse lighting, no cast shadows, no vignette, warm natural colors, no text, no letters, no symbols",
   "seed": 17,
   "url": "https://v3b.fal.media/files/b/0ab2d294/_nMe8XsXZY4RGX6aT-dmp.jpg"
+ },
+ "lava": {
+  "model": "fal-ai/flux/dev",
+  "prompt": "stylized molten lava seen from directly above: a network of glowing bright orange and yellow molten lava rivers flowing between many irregular dark charcoal-grey cooled crust plates with slightly lighter cracked edges, thin glowing cracks across the crust. uniform close-up material surface texture, the entire image is evenly covered with the same material, repeating pattern with no focal point and no empty area, orthographic view straight down, stylized hand-painted game texture, flat even diffuse lighting, no cast shadows, no vignette, warm natural colors, no text, no letters, no symbols",
+  "seed": 41,
+  "url": "https://v3b.fal.media/files/b/0ab2d330/Hj5VBkKi6rD8mNIrx2dLf.jpg"
+ },
+ "cliff": {
+  "model": "fal-ai/flux/dev",
+  "prompt": "vertical rock cliff face seen straight from the front, horizontal stratified layers of warm grey and tan sedimentary rock of varied thickness, small ledges, vertical fractures, a few thin streaks of green moss running down the rock. uniform close-up material surface texture, the entire image is filled edge to edge with the same rock wall, repeating pattern with no focal point, orthographic front view, stylized hand-painted game texture, flat even diffuse lighting, no cast shadows, no vignette, warm natural colors, no text, no letters, no symbols",
+  "seed": 42,
+  "url": "https://v3b.fal.media/files/b/0ab2d331/6K0toXswnPa_0RdileJWX.jpg"
+ },
+ "basalt": {
+  "model": "fal-ai/flux/dev",
+  "prompt": "dark grey volcanic basalt rock surface with a warm brownish undertone, fine porous grain, small vesicle pits and subtle thin cracks. uniform close-up material surface texture, the entire image is evenly covered with the same material, repeating pattern with no focal point and no empty area, orthographic view straight down, stylized hand-painted game texture, flat even diffuse lighting, no cast shadows, no vignette, warm natural colors, no text, no letters, no symbols",
+  "seed": 43,
+  "url": "https://v3b.fal.media/files/b/0ab2d331/UJAugQfAfeXWmmiJMqbWZ.jpg"
+ },
+ "paving": {
+  "model": "fal-ai/flux/dev",
+  "prompt": "old stone paved path seen from directly above, irregular roughly rectangular flat flagstones of varied sizes with worn rounded edges, warm light grey stone with subtle beige tones, thin lines of green grass and moss growing in the narrow joints between the stones. uniform close-up material surface texture, the entire image is evenly covered with the same material, repeating pattern with no focal point and no empty area, orthographic view straight down, stylized hand-painted game texture, flat even diffuse lighting, no cast shadows, no vignette, warm natural colors, no text, no letters, no symbols",
+  "seed": 44,
+  "url": "https://v3b.fal.media/files/b/0ab2d332/tFTbyiKoz68i-qpxNRXiL.jpg"
  }
 }

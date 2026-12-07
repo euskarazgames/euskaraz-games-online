@@ -1,6 +1,7 @@
 // Testura prozeduralak (canvas) eta aukerako fal.ai testurak (assets/tex/*.jpg).
 // ?gfx=0 → kolore lauak bakarrik. Testurarik gabe ere jokoak funtzionatu behar du.
 import * as THREE from 'three';
+import { asset } from './util.js';
 
 function hash(x, y, s = 0) { let h = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263) ^ Math.imul(s | 0, 2147483647 >>> 1); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967295; }
 function smooth(t) { return t * t * (3 - 2 * t); }
@@ -48,16 +49,18 @@ export function makeTextures(gfx) {
   T.water = canvasTex(S, (u, v) => { const n = fbm(u * 5, v * 5, 81, 4), m = fbm(u * 11 + 3, v * 11, 91, 3); return [128 + (n - .5) * 90, 128 + (m - .5) * 90, 230]; }, { repeat: [6, 6], srgb: false });
   // Harrizko blokea: ertz landuak
   T.block = canvasTex(S, (u, v, x, y) => { const e = Math.min(u, 1 - u, v, 1 - v); const edge = e < .06 ? .72 : 1; const n = fbm(u * 5, v * 5, 101, 4); const l = (135 + n * 70 + (hash(x, y, 23) - .5) * 16) * edge; return [clamp(l * 1.04), clamp(l * .94), clamp(l * .8)]; }, { repeat: [1, 1] });
-  // Aukerako fal.ai testurak: badaude, prozeduralen gainean kargatzen dira (errorerik gabe bestela).
+  // Laba (emissive), labar-horma, basaltoa eta harlauzak
+  T.lava = canvasTex(S, (u, v, x, y) => { const n = fbm(u * 6, v * 6, 111, 5), c = Math.pow(Math.abs(noise(u * 8, v * 8, 113) - .5) * 2, .5); const hot = clamp((1 - c) * 255 * 1.2 + n * 60); return [clamp(hot * 1.1 + 40), clamp(hot * .55), clamp(hot * .12)]; }, { repeat: [4, 4] });
+  T.cliff = canvasTex(S, (u, v, x, y) => { const strata = Math.sin((v * 9 + fbm(u * 3, v * 3, 121, 3) * 1.5) * Math.PI * 2) * .5 + .5; const n = fbm(u * 6, v * 6, 123, 5); const l = 105 + n * 80 + strata * 30 + (hash(x, y, 29) - .5) * 14; const m = fbm(u * 5, v * 5, 127, 3) > .64 ? 1 : 0; return [clamp(l * 1.02 - m * 30), clamp(l * .95 + m * 12), clamp(l * .82 - m * 40)]; }, { repeat: [1, 1] });
+  T.basalt = canvasTex(S, (u, v, x, y) => { const n = fbm(u * 7, v * 7, 131, 5), c = Math.pow(Math.abs(noise(u * 10, v * 10, 133) - .5) * 2, .3); const l = 52 + n * 50 - (1 - c) * 26 + (hash(x, y, 31) - .5) * 10; return [clamp(l * 1.05), clamp(l * .95), clamp(l * .9)]; }, { repeat: [1, 1] });
+  T.paving = canvasTex(S, (u, v, x, y) => { const cu = u * 4 + fbm(u * 3, v * 3, 141, 2) * .6, cv = v * 4 + fbm(u * 3 + 5, v * 3, 143, 2) * .6; const fu = cu - Math.floor(cu), fv = cv - Math.floor(cv); const e = Math.min(fu, 1 - fu, fv, 1 - fv); const id = hash(Math.floor(cu), Math.floor(cv), 147); const n = fbm(u * 9, v * 9, 149, 4); const l = (150 + id * 35 + n * 40) * (e < .05 ? .55 : 1); const g = e < .05 && hash(x, y, 151) > .5 ? 1 : 0; return [clamp(l * 1.0 - g * 60), clamp(l * .95 + g * 10), clamp(l * .84 - g * 70)]; }, { repeat: [1, 1] });
+  // fal.ai testurak (aukerakoak): irudia lekuan bertan ordezkatzen da → material eta uniform guztiek automatikoki erabiltzen dute
   if (gfx !== 'proc') {
-    const loader = new THREE.TextureLoader();
-    for (const name of ['rock', 'moss', 'grass', 'dirt', 'block', 'thatch', 'wood']) {
-      loader.load(`./assets/tex/${name}.jpg`, tex => {
-        const old = T[name]; if (!old) return;
-        tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.copy(old.repeat); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
-        for (const m of T.users?.[name] || []) { m.map = tex; m.needsUpdate = true; }
-        T[name] = tex;
-      }, undefined, () => { /* ez dago: prozedurala mantendu */ });
+    for (const name of ['rock', 'moss', 'grass', 'dirt', 'block', 'thatch', 'wood', 'lava', 'cliff', 'basalt', 'paving']) {
+      const img = new Image();
+      img.onload = () => { const t = T[name]; if (!t) return; t.image = img; t.needsUpdate = true; T.loaded = (T.loaded || 0) + 1; };
+      img.onerror = () => { /* ez dago: prozedurala mantendu */ };
+      img.src = asset(`./assets/tex/${name}.jpg`);
     }
   }
   T.users = {};
