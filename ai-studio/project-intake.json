@@ -1,0 +1,136 @@
+{
+  "version": 3,
+  "policy": {
+    "preserveOriginal": true,
+    "publicRelease": "manual approval",
+    "isolatedDevelopment": true,
+    "sourceTruth": "A registered attachment is not integrated until its actual source is in the repository and passes audit.",
+    "oldPrototypes": "reference archive only; not active projects",
+    "sorginHarriSeparation": "UHARTE is Sorgin's game. Harri remains a separate project."
+  },
+  "engines": [
+    {
+      "id": "leizeen-engine",
+      "name": "Leizeen Deia engine",
+      "role": "adventure, cinematics, exploration, narrative progression and dog companion",
+      "status": "finish and stabilize"
+    },
+    {
+      "id": "gau-beltza-engine",
+      "name": "Gau Beltza engine",
+      "role": "open world, movement, physics, interactions, atmosphere and world simulation",
+      "status": "finish and stabilize"
+    }
+  ],
+  "activeGames": [
+    {
+      "id": "uharte-sorgin",
+      "title": "UHARTE — Sorgin eta Ekaitzaren Uhartea",
+      "priority": 1,
+      "status": "active development; playable vertical slice first",
+      "sourceRef": "Sorgin original source not yet located in this repository; do not fabricate or replace her canonical design",
+      "targetDevices": [
+        "mobile",
+        "desktop"
+      ],
+      "gameplayGoals": "3D third-person island mystery adventure. Single timeline. Storm-stranded survivors, hidden scientific station, settlement, caves, cliffs, reactive island, ensemble narrative, original magic and combat.",
+      "firstVerticalSlice": [
+        "Beach arrival and playable Sorgin controller",
+        "Stable third-person camera and mobile touch controls",
+        "First survivor dialogue scene",
+        "First combat encounter",
+        "Collision and mobile performance regression tests"
+      ],
+      "constraints": [
+        "No time travel or past/future switching",
+        "Harri is a separate game",
+        "Use Leizeen Deia systems as technical base only; do not reuse its story",
+        "No public release without human approval"
+      ]
+    },
+    {
+      "id": "argizaiola-oihan",
+      "title": "ARGIZAIOLA: Oihan — Txakurraren Oroimena",
+      "formerTitle": "Leizeen Deia",
+      "sourceRef": "LEIZEEN_DEIA-19-cinematicas-1(1)-1.html",
+      "priority": 2,
+      "status": "finish existing game; preserve story and content; new title",
+      "targetDevices": [
+        "mobile",
+        "desktop"
+      ],
+      "gameplayGoals": "Complete and polish existing 3D open-world adventure with dog companion, ARGIZAIOLA AI and metanarrative"
+    },
+    {
+      "id": "artzain",
+      "title": "Artzain — Haizearen Bidea",
+      "priority": 3,
+      "status": "new game; build on Euskal Engine",
+      "targetDevices": [
+        "mobile",
+        "desktop"
+      ],
+      "gameplayGoals": "Shepherd adventure with dog, intelligent flocks, tracking, climbing, rescues, weather and animal trust"
+    },
+    {
+      "id": "galtzagorriak",
+      "title": "Galtzagorriak",
+      "priority": 4,
+      "status": "new game; build on Euskal Engine",
+      "targetDevices": [
+        "mobile",
+        "desktop"
+      ],
+      "gameplayGoals": "Basque mythological adventure with creatures, combinable abilities, physical puzzles and original story"
+    },
+    {
+      "id": "euskal-kart",
+      "title": "Euskal Kart",
+      "priority": 5,
+      "status": "new game; build on Euskal Engine",
+      "targetDevices": [
+        "mobile",
+        "desktop"
+      ],
+      "gameplayGoals": "Arcade racing, drift, shortcuts, surface physics, boosts and original tracks"
+    }
+  ],
+  "archivedPrototypes": [
+    {
+      "id": "kirol",
+      "title": "Kirol Challenge — Txapeldunaren bidaia",
+      "status": "archived reference; not active unless explicitly requested"
+    },
+    {
+      "id": "bilbao",
+      "title": "Bilbao: Itzalen Sarea",
+      "status": "archived reference; not active unless explicitly requested"
+    },
+    {
+      "id": "sheep",
+      "title": "Metal Sheep Solid III",
+      "status": "archived reference; not active unless explicitly requested"
+    },
+    {
+      "id": "paradoxa",
+      "title": "EH Stories: Paradoxa",
+      "status": "archived reference; not active unless explicitly requested"
+    },
+    {
+      "id": "ocarina",
+      "title": "Ocarina of Time · Euskaraz",
+      "status": "separate archived reference; rights review required before any distribution"
+    }
+  ],
+  "stages": [
+    "source verification",
+    "license review",
+    "baseline playtest",
+    "engine audit",
+    "shared-system extraction",
+    "vertical slice",
+    "regression tests",
+    "human playtest",
+    "human approval"
+  ]
+}

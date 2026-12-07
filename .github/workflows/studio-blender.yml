@@ -1,0 +1,25 @@
+name: Studio Blender asset pipeline
+on:
+  workflow_dispatch:
+  push:
+    branches: [ai-studio]
+    paths: ['ai-studio/blender/**', '.github/workflows/studio-blender.yml']
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: ai-studio
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y blender
+      - run: blender -b --python-exit-code 1 --python blender/generate.py
+      - run: test -s generated/sheep.glb && test -s generated/sheep.blend
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studio-3d-assets
+          path: ai-studio/generated/
+          retention-days: 7

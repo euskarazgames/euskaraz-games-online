@@ -1,0 +1,125 @@
+{
+  "studio": "Euskaraz Games",
+  "sharedEngineName": "Euskal Engine",
+  "engineFoundations": [
+    {
+      "name": "Leizeen Deia engine",
+      "role": "adventure framework: cinematics, exploration, world progression, narrative systems and dog companion",
+      "status": "finish and stabilize"
+    },
+    {
+      "name": "Gau Beltza engine",
+      "role": "open-world framework: movement, physics, interactions, atmosphere, world simulation and collision systems",
+      "status": "finish and stabilize"
+    }
+  ],
+  "activeFlagship": {
+    "workingTitle": "Leizeen Deia",
+    "finalTitle": "ARGIZAIOLA: Oihan — Txakurraren Oroimena",
+    "status": "complete existing game under its new title",
+    "preserve": "Keep the existing story, ARGIZAIOLA AI, dog companion, metanarrative, regions, characters and authored content. Improve and finish; do not reboot or replace the concept."
+  },
+  "newGames": [
+    {
+      "id": "uharte-sorgin",
+      "title": "UHARTE — Sorgin eta Ekaitzaren Uhartea",
+      "engine": "Euskal Engine",
+      "genre": "3D third-person mystery adventure",
+      "concept": "Sorgin is the protagonist. A storm and a disappearance bring survivors to an island missing from maps. Explore beaches, cliffs, caves, tunnels, a hidden settlement and an abandoned scientific station. The island reacts to events. Ensemble cast with distinct personalities, voices, motives and secrets. One continuous timeline: no past/future switching.",
+      "systems": [
+        "Leizeen Deia exploration, cinematics and narrative framework as technical base only",
+        "Gau Beltza movement, collision and physics as technical base",
+        "Third-person camera and mobile touch controls",
+        "Natural locomotion, climbing, swimming, crouching and traversal",
+        "Original magic, combat, enemy patterns and environmental puzzles",
+        "Dialogue, survivor relationships and cinematic scenes"
+      ],
+      "production": "First vertical slice: beach arrival, Sorgin movement/camera, first survivor conversation, first combat encounter. Use original Sorgin design. Harri is a separate project and must not appear here."
+    },
+    {
+      "id": "artzain",
+      "title": "Artzain — Haizearen Bidea",
+      "engine": "Euskal Engine",
+      "genre": "open-world shepherd adventure",
+      "concept": "A shepherd dog and its handler travel through a living Basque mountain landscape; intelligent flocks, tracking, climbing, rescue, weather and trust-based animal behavior.",
+      "systems": [
+        "Gau Beltza movement and physics",
+        "Leizeen Deia exploration and cinematic storytelling"
+      ]
+    },
+    {
+      "id": "euskal-kart",
+      "title": "Euskal Kart",
+      "engine": "Euskal Engine",
+      "genre": "arcade racing",
+      "concept": "Original Basque racing game with drift handling, shortcuts, varied surfaces, boost management and distinctive tracks.",
+      "systems": [
+        "Gau Beltza vehicle physics foundation adapted for karts",
+        "Leizeen Deia camera, presentation and progression framework"
+      ]
+    },
+    {
+      "id": "galtzagorriak",
+      "title": "Galtzagorriak",
+      "engine": "Euskal Engine",
+      "genre": "mythological action-adventure and puzzle game",
+      "concept": "A mysterious world of Basque mythological beings, combinable abilities, physical puzzles, exploration and an original story.",
+      "systems": [
+        "Gau Beltza interaction and physics",
+        "Leizeen Deia narrative, quests, cinematics and world progression"
+      ]
+    }
+  ],
+  "portfolioPolicy": {
+    "noUnrequestedLegacyRemakes": true,
+    "oldPrototypes": "archive as references/assets only; do not treat as active games or automatically finish them",
+    "preserveOriginalSources": true,
+    "buildNewGamesOnSharedEngines": true,
+    "sharedEngineModulesOnlyAfterTests": true,
+    "publicRelease": "manual approval",
+    "noCrossProjectCharacterReuse": true,
+    "sorginHarriSeparation": "Sorgin belongs to UHARTE; Harri is a separate platform adventure."
+  },
+  "sharedModules": [
+    "rendering and post-processing",
+    "character controller and input buffering",
+    "collision and physics",
+    "camera and cinematic camera",
+    "skeletal animation and animation state machine",
+    "combat and enemy AI",
+    "world streaming and level transitions",
+    "NPC behavior and dialogue",
+    "quest and inventory systems",
+    "audio and adaptive music",
+    "save system and checkpoints",
+    "accessibility and localization",
+    "mobile and desktop input profiles",
+    "profiling and automated regression tests",
+    "asset pipeline and license manifest"
+  ],
+  "productionOrder": [
+    "UHARTE — Sorgin eta Ekaitzaren Uhartea: build a playable vertical slice before expansion",
+    "Finish and polish ARGIZAIOLA: Oihan — Txakurraren Oroimena (formerly Leizeen Deia)",
+    "Stabilize and extract the reusable Gau Beltza and Leizeen Deia systems into Euskal Engine",
+    "Build Artzain — Haizearen Bidea",
+    "Build Galtzagorriak",
+    "Build Euskal Kart"
+  ],
+  "qualityTargets": {
+    "target": "exceptional indie quality with AAA production discipline",
+    "reference": "Hollow Knight as craft benchmark only; never copy protected content",
+    "minimumGate": 90,
+    "verticalSliceFirst": true,
+    "handcraftedContentPreferred": true
+  },
+  "acceptance": [
+    "No solid penetration in regression scenarios",
+    "No softlocks or progression blockers",
+    "Input response and animation transitions playtested",
+    "Stable frame pacing on target mobile and desktop devices",
+    "Original or properly licensed assets",
+    "Basque language and cultural review",
+    "Performance budgets met",
+    "Human approval before public release"
+  ]
+}

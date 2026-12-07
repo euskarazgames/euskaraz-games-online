@@ -1,0 +1,80 @@
+{
+  "studioGoal": "Create original Basque games with exceptional indie-level craft and AAA-inspired production discipline. Hollow Knight is a quality reference for cohesive art direction, precise controls, world design, animation, music and exploration—not a template to copy.",
+  "qualityGate": {
+    "minimumScore": 90,
+    "scoreOutOf": 100,
+    "mustPass": [
+      "No critical crash or softlock",
+      "Core loop is fun in blind playtest",
+      "Controls feel responsive on every target device",
+      "No major collision or physics exploits",
+      "All shipped assets have clear licenses or are original",
+      "Basque localization reviewed by a fluent editor",
+      "Performance budget met on target devices",
+      "Save/load and progression survive reloads"
+    ],
+    "categories": [
+      {
+        "name": "Core gameplay and replayability",
+        "weight": 20
+      },
+      {
+        "name": "Controls, movement and combat feel",
+        "weight": 15
+      },
+      {
+        "name": "Art direction and visual cohesion",
+        "weight": 15
+      },
+      {
+        "name": "Level design, exploration and pacing",
+        "weight": 10
+      },
+      {
+        "name": "Animation, VFX and feedback",
+        "weight": 10
+      },
+      {
+        "name": "Narrative, characters and worldbuilding",
+        "weight": 10
+      },
+      {
+        "name": "Audio, music and sound design",
+        "weight": 8
+      },
+      {
+        "name": "Technical stability and performance",
+        "weight": 8
+      },
+      {
+        "name": "Accessibility, UX and localization",
+        "weight": 4
+      }
+    ]
+  },
+  "productionRules": [
+    "Build a polished vertical slice before expanding content",
+    "Prioritize UHARTE — Sorgin eta Ekaitzaren Uhartea and build its playable vertical slice first. Then finish ARGIZAIOLA: Oihan and extract shared technology.",
+    "Use Gau Beltza and Leizeen Deia as the two engine foundations; extract and test reusable technology for new games, preserving each game's unique identity.",
+    "Use Hollow Knight only as a benchmark for craft; never copy its characters, art, maps, music, lore or assets",
+    "Prefer authored, handcrafted levels and deliberate encounters over empty procedural scale",
+    "Every feature must have a playable implementation, automated regression test and human playtest",
+    "Use source control, small reviewable commits and reproducible builds",
+    "Keep mobile and desktop control profiles separate and test real devices",
+    "Never publish to the public site or main branch without explicit user approval",
+    "Use free/open-source resources first; disclose quotas, licenses and costs before adopting services",
+    "Do not treat legacy prototypes as active games or assume they must be completed; use them only as references unless the user explicitly reactivates them."
+  ],
+  "referenceStudy": [
+    "Hollow Knight: interconnected world, readable combat, boss telegraphs, animation economy, environmental storytelling",
+    "Celeste: precision movement, input buffering, coyote time, instant retry and accessibility",
+    "Dead Cells: combat readability, weapon identity, animation anticipation and impact",
+    "Ori: expressive animation, lighting, traversal and musical pacing",
+    "Hades: encounter clarity, responsive combat, voice and narrative delivery",
+    "Titanfall 2: movement grammar and level flow",
+    "Half-Life 2: physics as a readable player tool",
+    "Noita and Teardown: systemic material interactions where scope permits",
+    "Inside: composition, pacing and environmental narrative"
+  ],
+  "releasePolicy": "Human approval required"
+}

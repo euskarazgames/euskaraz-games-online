@@ -1,0 +1,45 @@
+{
+  "sources": [
+    {
+      "url": "https://www.reddit.com/r/gamedesign/comments/idppvs",
+      "principle": "Responsive movement with mastery"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedesign/comments/1qedcrc/examples_of_games_with_emergent_complexity/",
+      "principle": "Simple interacting rules create surprising outcomes"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamingsuggestions/comments/1qxr7dy/games_with_physics_as_a_core_gameplay_mechanic/",
+      "principle": "Physics must enable meaningful decisions"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedesign/comments/1s6ln9y/if_you_had_to_pick_one_game_as_the_best_argument/",
+      "principle": "Narrative through player agency"
+    },
+    {
+      "url": "https://www.reddit.com/r/gaming/comments/1m4w4j4",
+      "principle": "Distinct enemy behavior and movement mastery"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Artzain",
+      "hook": "Herd animals using wind, terrain and trust; rescue during storms"
+    },
+    {
+      "name": "Euskal Kart",
+      "hook": "Master drifting, terrain grip and shortcuts on Basque circuits"
+    },
+    {
+      "name": "Galtzagorriak",
+      "hook": "Combine creature abilities to alter physical systems and uncover a mystery"
+    }
+  ],
+  "rules": [
+    "Original characters and assets",
+    "Prototype one mechanic before expanding",
+    "Test touch and keyboard",
+    "No automatic publication",
+    "Engine integration pending"
+  ]
+}

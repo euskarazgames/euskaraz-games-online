@@ -1,0 +1,7 @@
+--- a/LEIZEEN_DEIA-19-cinematicas-1(1)-1.html
++++ b/LEIZEEN_DEIA-19-cinematicas-1(1)-1.html
+@@
+-    if (new URLSearchParams(location.search).has("test"))
+-      
+     /* ==================================================================
+        ZINEMA-ARETOA · LEIZEEN DEIA-ko Zinematika Guztiak (film.js motorra)
