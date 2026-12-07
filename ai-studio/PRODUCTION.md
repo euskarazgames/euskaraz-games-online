@@ -1,51 +1,41 @@
-# Euskaraz Games — Estudio de producción
+# Euskaraz Games — Euskal Engine y producción
 
-## Ambición
-Crear una cartera de videojuegos originales en euskera con acabado indie sobresaliente y disciplina de producción AAA. Hollow Knight es una referencia de calidad artesanal —cohesión artística, controles, exploración, animación y mundo—, nunca un modelo del que copiar personajes, mapas, música, historia o recursos.
+## Dirección del estudio
+El objetivo es crear juegos nuevos y originales reutilizando dos motores propios: **Leizeen Deia** y **Gau Beltza**. No se pretende terminar todos los prototipos antiguos ni convertirlos en una lista de remakes.
 
-## Cartera completa
-Ningún proyecto se descarta ni queda aparcado por defecto. Se mantienen líneas de trabajo independientes, con prioridades explícitas:
-1. **Leizeen Deia** — buque insignia y primera vertical slice.
-2. **Gau Beltza** — proyecto activo y una de las dos bases tecnológicas.
-3. **Kirol Challenge — Txapeldunaren bidaia** — fútbol/deporte, controles precisos, regates y animación.
-4. **Metal Sheep Solid III** — sigilo, percepción enemiga y encuentros tácticos.
-5. **Bilbao: Itzalen Sarea** — investigación, ciudad, misiones y narrativa.
-6. **EH Stories: Paradoxa** — aventura pixel-art, puzles y progresión.
-7. **Ocarina of Time · Euskaraz** — vía separada; cualquier distribución o uso de recursos queda bloqueado hasta revisar derechos y licencias.
+## Los dos motores
+- **Motor Leizeen Deia:** aventuras, exploración, cinemáticas, progresión narrativa, misiones y compañero animal.
+- **Motor Gau Beltza:** mundo abierto, movimiento, físicas, interacciones, colisiones, atmósfera y simulación del entorno.
 
-El orden define la prioridad de producción, no la cancelación de los proyectos posteriores. Cada juego conserva su identidad, su diseño y su rama de desarrollo.
+Ambos forman la base de **Euskal Engine**, una tecnología compartida modular. Solo se extraerá y compartirá código después de auditarlo y probarlo; no se forzará a todos los géneros a utilizar sistemas incompatibles.
 
-## Tecnología compartida
-Gau Beltza y Leizeen Deia se auditarán primero para extraer sistemas reutilizables. Los módulos comunes previstos son movimiento, buffer de entrada, colisiones/físicas, cámara, animación, IA, streaming, NPC y diálogo, misiones/inventario, audio, guardado, accesibilidad, localización, controles móvil/PC, perfilado y pruebas de regresión.
+## Juego que hay que terminar
+### ARGIZAIOLA: Oihan — Txakurraren Oroimena
+Nuevo título de **Leizeen Deia**. No es un reinicio: hay que terminar y pulir el juego existente, conservar su historia, la IA ARGIZAIOLA, el perro protagonista/compañero, la metanarrativa, las regiones, personajes y contenido ya creado. Prioridad: corregir bugs, completar progresión, mejorar controles y físicas, cerrar narrativa y cinemáticas, optimizar móvil/PC y validar guardado.
 
-No se impondrá un único motor a todos los juegos: se reutilizará código solo cuando sea técnicamente compatible y supere pruebas. Godot es la opción abierta preferente para proyectos nuevos 2D/2.5D; cada proyecto 3D o prototipo existente se evalúa antes de migrar.
+## Nuevos juegos construidos con Euskal Engine
+1. **Artzain — Haizearen Bidea:** aventura de mundo abierto sobre un perro pastor y su entorno; rebaños inteligentes, rastreo, escalada, rescates, meteorología y confianza animal.
+2. **Galtzagorriak:** aventura de mitología vasca con criaturas, habilidades combinables, puzles físicos, exploración e historia original.
+3. **Euskal Kart:** carreras arcade con derrapes, atajos, superficies diferentes, turbos y circuitos originales.
 
-## Recursos y herramientas
-- Godot para desarrollo abierto multiplataforma cuando encaje con el proyecto.
-- Blender para modelado, rigging, animación, escenarios, iluminación y exportación glTF/GLB.
-- Krita/GIMP para arte 2D, texturas y concept art; Inkscape para vectorial.
-- Audacity y herramientas abiertas para edición de audio; música y efectos originales o con licencia verificada.
-- GitHub para control de versiones, revisión, pruebas y artefactos.
-- Cloudflare Workers AI y Hugging Face Spaces públicos como recursos experimentales sujetos a disponibilidad, límites, cambios de API y licencias. No asumir inferencia gratuita ilimitada.
-- Generación procedural y herramientas locales como alternativa si falla un servicio externo.
+Cada juego tendrá identidad, dirección artística, historia y mecánicas propias. Reutilizar tecnología no significa reciclar el mismo juego.
 
-## Proceso por proyecto
-Verificar fuentes y licencias → registrar versión base → playtest inicial → auditoría técnica y de diseño → backlog priorizado → prototipo/vertical slice → pruebas automatizadas → playtest humano → correcciones → aprobación.
+## Orden de producción
+1. Acabar **ARGIZAIOLA: Oihan — Txakurraren Oroimena**.
+2. Estabilizar los motores de Gau Beltza y Leizeen Deia y extraer los módulos comunes.
+3. Crear la vertical slice de Artzain.
+4. Crear la vertical slice de Galtzagorriak.
+5. Crear la vertical slice de Euskal Kart.
 
-Cada proyecto tendrá su propio backlog, pruebas y objetivos de calidad. Los sistemas compartidos se prueban en el proyecto de origen y en cada proyecto consumidor antes de integrarlos.
+Los prototipos antiguos (Kirol Challenge, Bilbao: Itzalen Sarea, Metal Sheep Solid III, Paradoxa y Ocarina) quedan como referencias/archivo, no como desarrollos activos, salvo nueva petición expresa.
 
 ## Estándar de calidad
-- Objetivo mínimo de 90/100 en la rúbrica antes de candidato a publicación.
-- Primero una vertical slice pequeña y excelente; después ampliar.
-- Controles precisos, animaciones con anticipación y recuperación, feedback audiovisual y enemigos legibles.
-- Niveles diseñados a mano, secretos, progresión significativa y narrativa ambiental.
-- Rendimiento estable, guardado fiable, accesibilidad y localización revisada.
-- Pruebas reales en móvil y escritorio; no basta con emulación.
+- Acabado indie sobresaliente con disciplina de producción AAA.
+- Hollow Knight es referencia de calidad artesanal, no para copiar contenido protegido.
+- Vertical slice jugable antes de ampliar contenido.
+- Controles precisos, animación convincente, físicas consistentes, buen diseño de niveles, narrativa ambiental y audio original.
+- Pruebas automatizadas y playtests humanos en móvil y escritorio.
+- Objetivo de 90/100 en la rúbrica antes de considerar un lanzamiento.
 
-## Límites y protección
-- No prometer calidad AAA por activar herramientas de IA: la calidad requiere iteración, dirección, contenido y pruebas.
-- No copiar IP de otros estudios ni usar recursos con licencias dudosas.
-- Preservar todos los originales y trabajar en ramas aisladas.
-- No publicar en la web pública ni en main sin autorización explícita.
-- Registrar costes, cuotas, licencias y limitaciones antes de incorporar servicios.
-- Un archivo registrado como adjunto no se considera integrado: debe incorporarse realmente al repositorio, auditarse y probarse.
+## Herramientas y límites
+Godot cuando encaje, Blender, Krita/GIMP, Inkscape, Audacity, GitHub, recursos locales/procedurales, Cloudflare Workers AI y Hugging Face cuando sus cuotas y licencias lo permitan. No asumir servicios gratuitos ilimitados. Preservar originales, trabajar en ramas aisladas y no publicar sin aprobación humana.
