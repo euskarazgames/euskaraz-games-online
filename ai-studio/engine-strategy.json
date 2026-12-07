@@ -1,0 +1,33 @@
+{
+  "primarySources": [
+    "Leizeen Deia",
+    "Gau Beltza"
+  ],
+  "sourceIntegration": "pending source audit and extraction",
+  "policy": {
+    "preserveOriginals": true,
+    "modifyPublicGames": false,
+    "otherPrototypes": "parked",
+    "newGames": "shared engine first"
+  },
+  "modules": [
+    "rendering",
+    "character controller",
+    "collision and physics",
+    "camera",
+    "animation",
+    "world streaming",
+    "NPC behavior",
+    "dialogue and cinematics",
+    "audio",
+    "touch and keyboard input",
+    "save system"
+  ],
+  "acceptance": [
+    "No solid penetration in regression scenarios",
+    "Mobile and desktop playtests",
+    "Independent reusable modules",
+    "Original game assets",
+    "Manual release approval"
+  ]
+}
