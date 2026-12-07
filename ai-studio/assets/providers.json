@@ -1,0 +1,14 @@
+{
+  "policy": "public Spaces only; no paid inference or hardware provisioning",
+  "providers": {
+    "trellis": "microsoft/TRELLIS.2",
+    "triposr": "stabilityai/TripoSR"
+  },
+  "fallback": "blender",
+  "otherCandidates": [
+    "UniRig",
+    "FLUX.1 Schnell",
+    "Wan2.1",
+    "Piper"
+  ]
+}
