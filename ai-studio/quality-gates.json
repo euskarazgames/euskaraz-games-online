@@ -54,7 +54,7 @@
   },
   "productionRules": [
     "Build a polished vertical slice before expanding content",
-    "Finish ARGIZAIOLA: Oihan — Txakurraren Oroimena (formerly Leizeen Deia), then build new original games on Euskal Engine from the Gau Beltza and Leizeen Deia technology foundations.",
+    "Prioritize UHARTE — Sorgin eta Ekaitzaren Uhartea and build its playable vertical slice first. Then finish ARGIZAIOLA: Oihan and extract shared technology.",
     "Use Gau Beltza and Leizeen Deia as the two engine foundations; extract and test reusable technology for new games, preserving each game's unique identity.",
     "Use Hollow Knight only as a benchmark for craft; never copy its characters, art, maps, music, lore or assets",
     "Prefer authored, handcrafted levels and deliberate encounters over empty procedural scale",
