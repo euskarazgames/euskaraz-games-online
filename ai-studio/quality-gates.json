@@ -54,15 +54,16 @@
   },
   "productionRules": [
     "Build a polished vertical slice before expanding content",
-    "One flagship project at a time; Leizeen Deia is the active game unless the user changes priority",
-    "Use Gau Beltza and Leizeen Deia as source projects to audit and extract reusable technology; preserve originals",
+    "Finish ARGIZAIOLA: Oihan — Txakurraren Oroimena (formerly Leizeen Deia), then build new original games on Euskal Engine from the Gau Beltza and Leizeen Deia technology foundations.",
+    "Use Gau Beltza and Leizeen Deia as the two engine foundations; extract and test reusable technology for new games, preserving each game's unique identity.",
     "Use Hollow Knight only as a benchmark for craft; never copy its characters, art, maps, music, lore or assets",
     "Prefer authored, handcrafted levels and deliberate encounters over empty procedural scale",
     "Every feature must have a playable implementation, automated regression test and human playtest",
     "Use source control, small reviewable commits and reproducible builds",
     "Keep mobile and desktop control profiles separate and test real devices",
     "Never publish to the public site or main branch without explicit user approval",
-    "Use free/open-source resources first; disclose quotas, licenses and costs before adopting services"
+    "Use free/open-source resources first; disclose quotas, licenses and costs before adopting services",
+    "Do not treat legacy prototypes as active games or assume they must be completed; use them only as references unless the user explicitly reactivates them."
   ],
   "referenceStudy": [
     "Hollow Knight: interconnected world, readable combat, boss telegraphs, animation economy, environmental storytelling",
