@@ -1,5 +1,11 @@
 name: Studio free asset providers
 on:
+  push:
+    branches: [ai-studio]
+    paths:
+      - 'ai-studio/assets/**'
+      - 'ai-studio/blender/**'
+      - '.github/workflows/studio-huggingface.yml'
   workflow_dispatch:
     inputs:
       provider:
