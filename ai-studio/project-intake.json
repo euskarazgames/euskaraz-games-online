@@ -1,9 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
   "policy": {
     "preserveOriginal": true,
     "publicRelease": "manual approval",
-    "isolatedDevelopment": true
+    "isolatedDevelopment": true,
+    "noProjectSilentlyDiscarded": true,
+    "sourceTruth": "A registered attachment is not integrated until its actual source is present in the repository and passes audit."
   },
   "acceptedInputs": [
     "html",
@@ -15,8 +17,10 @@
   ],
   "stages": [
     "intake",
-    "source audit",
+    "source verification",
+    "license review",
     "baseline playtest",
+    "technical and design audit",
     "prioritized backlog",
     "implementation",
     "regression tests",
@@ -31,80 +35,99 @@
     "targetDevices",
     "gameplayGoals",
     "licenseNotes",
-    "status"
+    "status",
+    "priority"
   ],
   "projects": [
+    {
+      "id": "leizeen",
+      "title": "Leizeen Deia",
+      "sourceRef": "LEIZEEN_DEIA-19-cinematicas-1(1)-1.html",
+      "bytes": 17125149,
+      "priority": 1,
+      "status": "flagship-active; source attachment not transferred",
+      "targetDevices": [
+        "mobile",
+        "desktop"
+      ],
+      "gameplayGoals": "3D adventure; cinematics, exploration, collision and world systems"
+    },
+    {
+      "id": "gau-beltza",
+      "title": "Gau Beltza",
+      "sourceRef": "GauBeltza-24(2).html",
+      "priority": 2,
+      "status": "technology-foundation and active project; source attachment not transferred",
+      "targetDevices": [
+        "mobile",
+        "desktop"
+      ],
+      "gameplayGoals": "3D adventure; natural movement, physics, solid collisions, atmosphere and cinematic narrative"
+    },
     {
       "id": "kirol",
       "title": "Kirol Challenge — Txapeldunaren bidaia",
       "sourceRef": "euskal_bidaia_17_EH_REALISTA-1.html",
       "bytes": 652651,
-      "gameplayGoals": "3D sports; movement and controls",
-      "status": "intake registered; source attachment not transferred",
+      "priority": 3,
+      "status": "active portfolio queue; source attachment not transferred",
       "targetDevices": [
         "mobile",
         "desktop"
-      ]
-    },
-    {
-      "id": "bilbao",
-      "title": "Bilbao: Itzalen Sarea",
-      "sourceRef": "Bilbao_Itzalen_Sarea(2).html",
-      "bytes": 48602,
-      "gameplayGoals": "Investigation; mission progression and Basque localization",
-      "status": "intake registered; source attachment not transferred",
-      "targetDevices": [
-        "mobile",
-        "desktop"
-      ]
+      ],
+      "gameplayGoals": "3D sports; PES-style responsive movement, dribbling, controls, animation and match AI"
     },
     {
       "id": "sheep",
       "title": "Metal Sheep Solid III",
       "sourceRef": "METAL_SHEEP_SOLID_III_CORREGIDO(1).html",
       "bytes": 1502766,
-      "gameplayGoals": "Stealth; collision and enemy behavior",
-      "status": "intake registered; source attachment not transferred",
+      "priority": 4,
+      "status": "active portfolio queue; source attachment not transferred",
       "targetDevices": [
         "mobile",
         "desktop"
-      ]
+      ],
+      "gameplayGoals": "Stealth; collision, enemy perception and tactical behavior"
     },
     {
-      "id": "ocarina",
-      "title": "Ocarina of Time · Euskaraz",
-      "sourceRef": "Ocarina_Euskaraz_ROM-2.html",
-      "bytes": 50731183,
-      "gameplayGoals": "Separate translation/emulation project; rights review before distribution",
-      "status": "intake registered; source attachment not transferred",
+      "id": "bilbao",
+      "title": "Bilbao: Itzalen Sarea",
+      "sourceRef": "Bilbao_Itzalen_Sarea(2).html",
+      "bytes": 48602,
+      "priority": 5,
+      "status": "active portfolio queue; source attachment not transferred",
       "targetDevices": [
         "mobile",
         "desktop"
-      ]
+      ],
+      "gameplayGoals": "Investigation; city exploration, mission progression, dialogue and Basque localization"
     },
     {
       "id": "paradoxa",
       "title": "EH Stories: Paradoxa",
       "sourceRef": "EH_STORIES_PARADOXA_PIXEL_QUEST-1.html",
       "bytes": 54618,
-      "gameplayGoals": "Pixel adventure; progression and Basque localization",
-      "status": "intake registered; source attachment not transferred",
+      "priority": 6,
+      "status": "active portfolio queue; source attachment not transferred",
       "targetDevices": [
         "mobile",
         "desktop"
-      ]
+      ],
+      "gameplayGoals": "Pixel adventure; progression, puzzles and Basque localization"
     },
     {
-      "id": "leizeen",
-      "title": "Leizeen Deia",
-      "sourceRef": "LEIZEEN_DEIA-19-cinematicas-1(1)-1.html",
-      "bytes": 17125149,
-      "gameplayGoals": "3D adventure; cinematics and collision",
-      "status": "intake registered; source attachment not transferred",
+      "id": "ocarina",
+      "title": "Ocarina of Time · Euskaraz",
+      "sourceRef": "Ocarina_Euskaraz_ROM-2.html",
+      "bytes": 50731183,
+      "priority": 7,
+      "status": "separate track; rights and distribution review required before implementation or release",
       "targetDevices": [
         "mobile",
         "desktop"
-      ]
+      ],
+      "gameplayGoals": "Translation/emulation research; verify rights, source provenance and distribution permissions first"
     }
   ]
 }
