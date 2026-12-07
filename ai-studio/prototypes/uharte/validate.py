@@ -22,3 +22,4 @@ assert 'three@0.128.0' in html and './game.js' in html
 assert 'SORGINKERIA' in html and 'HITZ EGIN' in html and 'SAIHESTU' in html and 'JAUZIA' in html
 subprocess.run(['node','--check',str(root/'game.js')],check=True)
 print('UHARTE static validation: PASS')
+\nassert 'const hitWorld=blockers.some' in js, 'magic projectiles must collide with world blockers'\nassert 'if(hitWorld){scene.remove(orb);return}' in js, 'magic projectiles must stop at solid obstacles'\n
