@@ -1,22 +1,70 @@
 {
-  "primarySources": [
-    "Leizeen Deia",
-    "Gau Beltza"
-  ],
-  "sourceIntegration": "pending source audit and extraction",
+  "portfolioMode": "multi-project",
   "activeFlagship": "Leizeen Deia",
-  "technologyFoundation": [
+  "sharedTechnologyFoundations": [
     "Gau Beltza",
     "Leizeen Deia"
   ],
+  "sourceIntegration": "pending source audit and extraction; no source is considered integrated until committed and tested",
   "policy": {
     "preserveOriginals": true,
-    "modifyPublicGames": false,
-    "otherPrototypes": "parked unless explicitly reactivated",
-    "newGames": "shared engine first",
-    "publicRelease": "manual approval"
+    "isolatedBranchesPerProject": true,
+    "publicRelease": "manual approval",
+    "noProjectSilentlyDiscarded": true,
+    "sharedEngine": "reusable modules are shared only after compatibility tests; project-specific mechanics and identity remain separate"
   },
-  "modules": [
+  "portfolio": [
+    {
+      "id": "leizeen",
+      "title": "Leizeen Deia",
+      "priority": 1,
+      "status": "flagship-active",
+      "focus": "3D adventure, cinematics, exploration, collision reliability and world systems"
+    },
+    {
+      "id": "gau-beltza",
+      "title": "Gau Beltza",
+      "priority": 2,
+      "status": "technology-foundation-and-active-project",
+      "focus": "3D movement, physics, world interaction, atmosphere and cinematic systems"
+    },
+    {
+      "id": "kirol",
+      "title": "Kirol Challenge — Txapeldunaren bidaia",
+      "priority": 3,
+      "status": "active-portfolio-queue",
+      "focus": "football/sports gameplay, precise mobile controls, dribbling, player animation and match AI"
+    },
+    {
+      "id": "sheep",
+      "title": "Metal Sheep Solid III",
+      "priority": 4,
+      "status": "active-portfolio-queue",
+      "focus": "stealth, enemy perception, tactical movement, collision and systemic encounters"
+    },
+    {
+      "id": "bilbao",
+      "title": "Bilbao: Itzalen Sarea",
+      "priority": 5,
+      "status": "active-portfolio-queue",
+      "focus": "3D investigation, missions, city exploration, dialogue and narrative progression"
+    },
+    {
+      "id": "paradoxa",
+      "title": "EH Stories: Paradoxa",
+      "priority": 6,
+      "status": "active-portfolio-queue",
+      "focus": "pixel-art adventure, puzzle progression, story and Basque localization"
+    },
+    {
+      "id": "ocarina",
+      "title": "Ocarina of Time · Euskaraz",
+      "priority": 7,
+      "status": "separate-track-rights-review",
+      "focus": "translation/emulation research; distribution blocked pending rights and licensing review"
+    }
+  ],
+  "sharedModules": [
     "rendering and post-processing",
     "character controller and input buffering",
     "collision and physics",
@@ -30,11 +78,22 @@
     "save system and checkpoints",
     "accessibility and localization",
     "mobile and desktop input profiles",
-    "profiling and automated regression tests"
+    "profiling and automated regression tests",
+    "asset pipeline and license manifest"
+  ],
+  "projectWorkflow": [
+    "verify source files and licenses",
+    "record baseline build and playable behavior",
+    "audit bugs and extract project-specific requirements",
+    "identify reusable systems without forcing incompatible projects into one engine",
+    "implement in an isolated project branch",
+    "run automated tests and device-specific playtests",
+    "score against the shared quality rubric",
+    "request human approval before public release"
   ],
   "qualityTargets": {
     "target": "exceptional indie quality with AAA production discipline",
-    "reference": "Hollow Knight as a craft benchmark only",
+    "reference": "Hollow Knight as craft benchmark only; never copy protected content",
     "minimumGate": 90,
     "verticalSliceFirst": true,
     "handcraftedContentPreferred": true
@@ -46,6 +105,7 @@
     "Stable frame pacing on target mobile and desktop devices",
     "Original or properly licensed assets",
     "Basque language and cultural review",
+    "Performance budgets met",
     "Human approval before public release"
   ]
 }
