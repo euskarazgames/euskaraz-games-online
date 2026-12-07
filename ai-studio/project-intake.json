@@ -1,133 +1,110 @@
 {
-  "version": 2,
+  "version": 3,
   "policy": {
     "preserveOriginal": true,
     "publicRelease": "manual approval",
     "isolatedDevelopment": true,
-    "noProjectSilentlyDiscarded": true,
-    "sourceTruth": "A registered attachment is not integrated until its actual source is present in the repository and passes audit."
+    "sourceTruth": "A registered attachment is not integrated until its actual source is in the repository and passes audit.",
+    "oldPrototypes": "reference archive only; not active projects"
   },
-  "acceptedInputs": [
-    "html",
-    "zip",
-    "source",
-    "3d models",
-    "design documents",
-    "reference videos"
-  ],
-  "stages": [
-    "intake",
-    "source verification",
-    "license review",
-    "baseline playtest",
-    "technical and design audit",
-    "prioritized backlog",
-    "implementation",
-    "regression tests",
-    "human approval"
-  ],
-  "projectFields": [
-    "id",
-    "title",
-    "sourceRef",
-    "baselineVersion",
-    "knownBugs",
-    "targetDevices",
-    "gameplayGoals",
-    "licenseNotes",
-    "status",
-    "priority"
-  ],
-  "projects": [
+  "engines": [
     {
-      "id": "leizeen",
-      "title": "Leizeen Deia",
+      "id": "leizeen-engine",
+      "name": "Leizeen Deia engine",
+      "role": "adventure, cinematics, exploration, narrative progression and dog companion",
+      "status": "finish and stabilize"
+    },
+    {
+      "id": "gau-beltza-engine",
+      "name": "Gau Beltza engine",
+      "role": "open world, movement, physics, interactions, atmosphere and world simulation",
+      "status": "finish and stabilize"
+    }
+  ],
+  "activeGames": [
+    {
+      "id": "argizaiola-oihan",
+      "title": "ARGIZAIOLA: Oihan — Txakurraren Oroimena",
+      "formerTitle": "Leizeen Deia",
       "sourceRef": "LEIZEEN_DEIA-19-cinematicas-1(1)-1.html",
-      "bytes": 17125149,
       "priority": 1,
-      "status": "flagship-active; source attachment not transferred",
+      "status": "finish existing game; preserve story and content; new title",
       "targetDevices": [
         "mobile",
         "desktop"
       ],
-      "gameplayGoals": "3D adventure; cinematics, exploration, collision and world systems"
+      "gameplayGoals": "Complete and polish existing 3D open-world adventure with dog companion, ARGIZAIOLA AI and metanarrative"
     },
     {
-      "id": "gau-beltza",
-      "title": "Gau Beltza",
-      "sourceRef": "GauBeltza-24(2).html",
+      "id": "artzain",
+      "title": "Artzain — Haizearen Bidea",
       "priority": 2,
-      "status": "technology-foundation and active project; source attachment not transferred",
+      "status": "new game; build on Euskal Engine",
       "targetDevices": [
         "mobile",
         "desktop"
       ],
-      "gameplayGoals": "3D adventure; natural movement, physics, solid collisions, atmosphere and cinematic narrative"
+      "gameplayGoals": "Shepherd adventure with dog, intelligent flocks, tracking, climbing, rescues, weather and animal trust"
     },
+    {
+      "id": "galtzagorriak",
+      "title": "Galtzagorriak",
+      "priority": 3,
+      "status": "new game; build on Euskal Engine",
+      "targetDevices": [
+        "mobile",
+        "desktop"
+      ],
+      "gameplayGoals": "Basque mythological adventure with creatures, combinable abilities, physical puzzles and original story"
+    },
+    {
+      "id": "euskal-kart",
+      "title": "Euskal Kart",
+      "priority": 4,
+      "status": "new game; build on Euskal Engine",
+      "targetDevices": [
+        "mobile",
+        "desktop"
+      ],
+      "gameplayGoals": "Arcade racing, drift, shortcuts, surface physics, boosts and original tracks"
+    }
+  ],
+  "archivedPrototypes": [
     {
       "id": "kirol",
       "title": "Kirol Challenge — Txapeldunaren bidaia",
-      "sourceRef": "euskal_bidaia_17_EH_REALISTA-1.html",
-      "bytes": 652651,
-      "priority": 3,
-      "status": "active portfolio queue; source attachment not transferred",
-      "targetDevices": [
-        "mobile",
-        "desktop"
-      ],
-      "gameplayGoals": "3D sports; PES-style responsive movement, dribbling, controls, animation and match AI"
-    },
-    {
-      "id": "sheep",
-      "title": "Metal Sheep Solid III",
-      "sourceRef": "METAL_SHEEP_SOLID_III_CORREGIDO(1).html",
-      "bytes": 1502766,
-      "priority": 4,
-      "status": "active portfolio queue; source attachment not transferred",
-      "targetDevices": [
-        "mobile",
-        "desktop"
-      ],
-      "gameplayGoals": "Stealth; collision, enemy perception and tactical behavior"
+      "status": "archived reference; not active unless explicitly requested"
     },
     {
       "id": "bilbao",
       "title": "Bilbao: Itzalen Sarea",
-      "sourceRef": "Bilbao_Itzalen_Sarea(2).html",
-      "bytes": 48602,
-      "priority": 5,
-      "status": "active portfolio queue; source attachment not transferred",
-      "targetDevices": [
-        "mobile",
-        "desktop"
-      ],
-      "gameplayGoals": "Investigation; city exploration, mission progression, dialogue and Basque localization"
+      "status": "archived reference; not active unless explicitly requested"
+    },
+    {
+      "id": "sheep",
+      "title": "Metal Sheep Solid III",
+      "status": "archived reference; not active unless explicitly requested"
     },
     {
       "id": "paradoxa",
       "title": "EH Stories: Paradoxa",
-      "sourceRef": "EH_STORIES_PARADOXA_PIXEL_QUEST-1.html",
-      "bytes": 54618,
-      "priority": 6,
-      "status": "active portfolio queue; source attachment not transferred",
-      "targetDevices": [
-        "mobile",
-        "desktop"
-      ],
-      "gameplayGoals": "Pixel adventure; progression, puzzles and Basque localization"
+      "status": "archived reference; not active unless explicitly requested"
     },
     {
       "id": "ocarina",
       "title": "Ocarina of Time · Euskaraz",
-      "sourceRef": "Ocarina_Euskaraz_ROM-2.html",
-      "bytes": 50731183,
-      "priority": 7,
-      "status": "separate track; rights and distribution review required before implementation or release",
-      "targetDevices": [
-        "mobile",
-        "desktop"
-      ],
-      "gameplayGoals": "Translation/emulation research; verify rights, source provenance and distribution permissions first"
+      "status": "separate archived reference; rights review required before any distribution"
     }
+  ],
+  "stages": [
+    "source verification",
+    "license review",
+    "baseline playtest",
+    "engine audit",
+    "shared-system extraction",
+    "vertical slice",
+    "regression tests",
+    "human playtest",
+    "human approval"
   ]
 }
