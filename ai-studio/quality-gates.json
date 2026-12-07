@@ -1,0 +1,46 @@
+{
+  "publication": "manual approval only",
+  "projects": [
+    {
+      "name": "Artzain",
+      "prototype": "Sheepdog traversal and flock herding",
+      "tests": [
+        "Responsive movement",
+        "Stable collision",
+        "Readable flock behavior"
+      ]
+    },
+    {
+      "name": "Euskal Kart",
+      "prototype": "Time trial with drift and boost",
+      "tests": [
+        "Predictable steering",
+        "No track tunneling",
+        "Touch controls"
+      ]
+    },
+    {
+      "name": "Galtzagorriak",
+      "prototype": "Creature cooperation puzzle",
+      "tests": [
+        "Solvable puzzle",
+        "Reset works",
+        "No soft locks"
+      ]
+    }
+  ],
+  "common": [
+    "Original assets and licensed dependencies",
+    "Basque language review",
+    "Mobile portrait and landscape testing",
+    "Desktop keyboard testing",
+    "No automatic public release"
+  ],
+  "review": [
+    "proposal",
+    "implementation",
+    "automated checks",
+    "human playtest",
+    "approval"
+  ]
+}
