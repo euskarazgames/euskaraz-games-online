@@ -21,6 +21,22 @@
   },
   "newGames": [
     {
+      "id": "uharte-sorgin",
+      "title": "UHARTE — Sorgin eta Ekaitzaren Uhartea",
+      "engine": "Euskal Engine",
+      "genre": "3D third-person mystery adventure",
+      "concept": "Sorgin is the protagonist. A storm and a disappearance bring survivors to an island missing from maps. Explore beaches, cliffs, caves, tunnels, a hidden settlement and an abandoned scientific station. The island reacts to events. Ensemble cast with distinct personalities, voices, motives and secrets. One continuous timeline: no past/future switching.",
+      "systems": [
+        "Leizeen Deia exploration, cinematics and narrative framework as technical base only",
+        "Gau Beltza movement, collision and physics as technical base",
+        "Third-person camera and mobile touch controls",
+        "Natural locomotion, climbing, swimming, crouching and traversal",
+        "Original magic, combat, enemy patterns and environmental puzzles",
+        "Dialogue, survivor relationships and cinematic scenes"
+      ],
+      "production": "First vertical slice: beach arrival, Sorgin movement/camera, first survivor conversation, first combat encounter. Use original Sorgin design. Harri is a separate project and must not appear here."
+    },
+    {
       "id": "artzain",
       "title": "Artzain — Haizearen Bidea",
       "engine": "Euskal Engine",
@@ -60,7 +76,9 @@
     "preserveOriginalSources": true,
     "buildNewGamesOnSharedEngines": true,
     "sharedEngineModulesOnlyAfterTests": true,
-    "publicRelease": "manual approval"
+    "publicRelease": "manual approval",
+    "noCrossProjectCharacterReuse": true,
+    "sorginHarriSeparation": "Sorgin belongs to UHARTE; Harri is a separate platform adventure."
   },
   "sharedModules": [
     "rendering and post-processing",
@@ -80,6 +98,7 @@
     "asset pipeline and license manifest"
   ],
   "productionOrder": [
+    "UHARTE — Sorgin eta Ekaitzaren Uhartea: build a playable vertical slice before expansion",
     "Finish and polish ARGIZAIOLA: Oihan — Txakurraren Oroimena (formerly Leizeen Deia)",
     "Stabilize and extract the reusable Gau Beltza and Leizeen Deia systems into Euskal Engine",
     "Build Artzain — Haizearen Bidea",
