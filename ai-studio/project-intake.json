@@ -33,5 +33,78 @@
     "licenseNotes",
     "status"
   ],
-  "projects": []
+  "projects": [
+    {
+      "id": "kirol",
+      "title": "Kirol Challenge — Txapeldunaren bidaia",
+      "sourceRef": "euskal_bidaia_17_EH_REALISTA-1.html",
+      "bytes": 652651,
+      "gameplayGoals": "3D sports; movement and controls",
+      "status": "intake registered; source attachment not transferred",
+      "targetDevices": [
+        "mobile",
+        "desktop"
+      ]
+    },
+    {
+      "id": "bilbao",
+      "title": "Bilbao: Itzalen Sarea",
+      "sourceRef": "Bilbao_Itzalen_Sarea(2).html",
+      "bytes": 48602,
+      "gameplayGoals": "Investigation; mission progression and Basque localization",
+      "status": "intake registered; source attachment not transferred",
+      "targetDevices": [
+        "mobile",
+        "desktop"
+      ]
+    },
+    {
+      "id": "sheep",
+      "title": "Metal Sheep Solid III",
+      "sourceRef": "METAL_SHEEP_SOLID_III_CORREGIDO(1).html",
+      "bytes": 1502766,
+      "gameplayGoals": "Stealth; collision and enemy behavior",
+      "status": "intake registered; source attachment not transferred",
+      "targetDevices": [
+        "mobile",
+        "desktop"
+      ]
+    },
+    {
+      "id": "ocarina",
+      "title": "Ocarina of Time · Euskaraz",
+      "sourceRef": "Ocarina_Euskaraz_ROM-2.html",
+      "bytes": 50731183,
+      "gameplayGoals": "Separate translation/emulation project; rights review before distribution",
+      "status": "intake registered; source attachment not transferred",
+      "targetDevices": [
+        "mobile",
+        "desktop"
+      ]
+    },
+    {
+      "id": "paradoxa",
+      "title": "EH Stories: Paradoxa",
+      "sourceRef": "EH_STORIES_PARADOXA_PIXEL_QUEST-1.html",
+      "bytes": 54618,
+      "gameplayGoals": "Pixel adventure; progression and Basque localization",
+      "status": "intake registered; source attachment not transferred",
+      "targetDevices": [
+        "mobile",
+        "desktop"
+      ]
+    },
+    {
+      "id": "leizeen",
+      "title": "Leizeen Deia",
+      "sourceRef": "LEIZEEN_DEIA-19-cinematicas-1(1)-1.html",
+      "bytes": 17125149,
+      "gameplayGoals": "3D adventure; cinematics and collision",
+      "status": "intake registered; source attachment not transferred",
+      "targetDevices": [
+        "mobile",
+        "desktop"
+      ]
+    }
+  ]
 }
