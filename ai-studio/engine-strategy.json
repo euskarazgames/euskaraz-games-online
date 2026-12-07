@@ -1,69 +1,67 @@
 {
-  "portfolioMode": "multi-project",
-  "activeFlagship": "Leizeen Deia",
-  "sharedTechnologyFoundations": [
-    "Gau Beltza",
-    "Leizeen Deia"
-  ],
-  "sourceIntegration": "pending source audit and extraction; no source is considered integrated until committed and tested",
-  "policy": {
-    "preserveOriginals": true,
-    "isolatedBranchesPerProject": true,
-    "publicRelease": "manual approval",
-    "noProjectSilentlyDiscarded": true,
-    "sharedEngine": "reusable modules are shared only after compatibility tests; project-specific mechanics and identity remain separate"
-  },
-  "portfolio": [
+  "studio": "Euskaraz Games",
+  "sharedEngineName": "Euskal Engine",
+  "engineFoundations": [
     {
-      "id": "leizeen",
-      "title": "Leizeen Deia",
-      "priority": 1,
-      "status": "flagship-active",
-      "focus": "3D adventure, cinematics, exploration, collision reliability and world systems"
+      "name": "Leizeen Deia engine",
+      "role": "adventure framework: cinematics, exploration, world progression, narrative systems and dog companion",
+      "status": "finish and stabilize"
     },
     {
-      "id": "gau-beltza",
-      "title": "Gau Beltza",
-      "priority": 2,
-      "status": "technology-foundation-and-active-project",
-      "focus": "3D movement, physics, world interaction, atmosphere and cinematic systems"
-    },
-    {
-      "id": "kirol",
-      "title": "Kirol Challenge — Txapeldunaren bidaia",
-      "priority": 3,
-      "status": "active-portfolio-queue",
-      "focus": "football/sports gameplay, precise mobile controls, dribbling, player animation and match AI"
-    },
-    {
-      "id": "sheep",
-      "title": "Metal Sheep Solid III",
-      "priority": 4,
-      "status": "active-portfolio-queue",
-      "focus": "stealth, enemy perception, tactical movement, collision and systemic encounters"
-    },
-    {
-      "id": "bilbao",
-      "title": "Bilbao: Itzalen Sarea",
-      "priority": 5,
-      "status": "active-portfolio-queue",
-      "focus": "3D investigation, missions, city exploration, dialogue and narrative progression"
-    },
-    {
-      "id": "paradoxa",
-      "title": "EH Stories: Paradoxa",
-      "priority": 6,
-      "status": "active-portfolio-queue",
-      "focus": "pixel-art adventure, puzzle progression, story and Basque localization"
-    },
-    {
-      "id": "ocarina",
-      "title": "Ocarina of Time · Euskaraz",
-      "priority": 7,
-      "status": "separate-track-rights-review",
-      "focus": "translation/emulation research; distribution blocked pending rights and licensing review"
+      "name": "Gau Beltza engine",
+      "role": "open-world framework: movement, physics, interactions, atmosphere, world simulation and collision systems",
+      "status": "finish and stabilize"
     }
   ],
+  "activeFlagship": {
+    "workingTitle": "Leizeen Deia",
+    "finalTitle": "ARGIZAIOLA: Oihan — Txakurraren Oroimena",
+    "status": "complete existing game under its new title",
+    "preserve": "Keep the existing story, ARGIZAIOLA AI, dog companion, metanarrative, regions, characters and authored content. Improve and finish; do not reboot or replace the concept."
+  },
+  "newGames": [
+    {
+      "id": "artzain",
+      "title": "Artzain — Haizearen Bidea",
+      "engine": "Euskal Engine",
+      "genre": "open-world shepherd adventure",
+      "concept": "A shepherd dog and its handler travel through a living Basque mountain landscape; intelligent flocks, tracking, climbing, rescue, weather and trust-based animal behavior.",
+      "systems": [
+        "Gau Beltza movement and physics",
+        "Leizeen Deia exploration and cinematic storytelling"
+      ]
+    },
+    {
+      "id": "euskal-kart",
+      "title": "Euskal Kart",
+      "engine": "Euskal Engine",
+      "genre": "arcade racing",
+      "concept": "Original Basque racing game with drift handling, shortcuts, varied surfaces, boost management and distinctive tracks.",
+      "systems": [
+        "Gau Beltza vehicle physics foundation adapted for karts",
+        "Leizeen Deia camera, presentation and progression framework"
+      ]
+    },
+    {
+      "id": "galtzagorriak",
+      "title": "Galtzagorriak",
+      "engine": "Euskal Engine",
+      "genre": "mythological action-adventure and puzzle game",
+      "concept": "A mysterious world of Basque mythological beings, combinable abilities, physical puzzles, exploration and an original story.",
+      "systems": [
+        "Gau Beltza interaction and physics",
+        "Leizeen Deia narrative, quests, cinematics and world progression"
+      ]
+    }
+  ],
+  "portfolioPolicy": {
+    "noUnrequestedLegacyRemakes": true,
+    "oldPrototypes": "archive as references/assets only; do not treat as active games or automatically finish them",
+    "preserveOriginalSources": true,
+    "buildNewGamesOnSharedEngines": true,
+    "sharedEngineModulesOnlyAfterTests": true,
+    "publicRelease": "manual approval"
+  },
   "sharedModules": [
     "rendering and post-processing",
     "character controller and input buffering",
@@ -81,15 +79,12 @@
     "profiling and automated regression tests",
     "asset pipeline and license manifest"
   ],
-  "projectWorkflow": [
-    "verify source files and licenses",
-    "record baseline build and playable behavior",
-    "audit bugs and extract project-specific requirements",
-    "identify reusable systems without forcing incompatible projects into one engine",
-    "implement in an isolated project branch",
-    "run automated tests and device-specific playtests",
-    "score against the shared quality rubric",
-    "request human approval before public release"
+  "productionOrder": [
+    "Finish and polish ARGIZAIOLA: Oihan — Txakurraren Oroimena (formerly Leizeen Deia)",
+    "Stabilize and extract the reusable Gau Beltza and Leizeen Deia systems into Euskal Engine",
+    "Build Artzain — Haizearen Bidea",
+    "Build Galtzagorriak",
+    "Build Euskal Kart"
   ],
   "qualityTargets": {
     "target": "exceptional indie quality with AAA production discipline",
