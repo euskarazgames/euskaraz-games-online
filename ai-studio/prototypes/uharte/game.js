@@ -19,6 +19,7 @@ const tower=new THREE.Group();tower.position.set(8,0,-67);scene.add(tower);box(t
 function makeSorgin(){const g=new THREE.Group(),limbs=[];const torso=box(g,new THREE.CapsuleGeometry(.43,.7,4,8),cloth,0,1.45,0,1,1,1);torso.rotation.z=-.05;box(g,new THREE.ConeGeometry(.68,1.3,7),cloth,0,.92,.05,1,1,1).rotation.z=Math.PI;box(g,new THREE.SphereGeometry(.31,12,10),skin,0,2.18,0,1,1,1);box(g,new THREE.SphereGeometry(.34,12,8),hair,-.03,2.36,-.03,1,1,1);box(g,new THREE.BoxGeometry(.78,.12,.48),hair,0,2.05,-.08,1,1,1);for(const side of [-1,1]){const arm=new THREE.Group();arm.position.set(side*.48,1.72,0);const sleeve=box(arm,new THREE.CapsuleGeometry(.12,.58,3,6),cloth,0,-.22,0,1,1,1);sleeve.rotation.z=side*.18;g.add(arm);limbs.push({part:arm,side,kind:'arm'});const leg=new THREE.Group();leg.position.set(side*.2,.68,0);box(leg,new THREE.CapsuleGeometry(.14,.55,3,6),wood,0,-.27,0,1,1,1);g.add(leg);limbs.push({part:leg,side,kind:'leg'})}const staff=box(g,new THREE.CylinderGeometry(.035,.05,1.65,7),wood,.78,1.15,0,1,1,1);staff.rotation.z=-.1;const orb=new THREE.Mesh(new THREE.SphereGeometry(.12,12,8),gold);orb.position.set(.78,2.02,0);g.add(orb);box(g,new THREE.ConeGeometry(.62,1.45,7),mat(0x344c47),0,1.1,-.28,1,1,1).rotation.x=-.12;g.userData.limbs=limbs;return g}
 const player=makeSorgin();player.position.set(0,0,10);scene.add(player);
 let sorginMixer=null,sorginActions={},activeSorginAction=null;
+window.__uharteSorginLoaded=false;window.__uharteSorginAnimations=[];window.__uharteSorginLoadError='';
 function setSorginAction(name){
  const next=sorginActions[name];if(!next||activeSorginAction===next)return;
  if(activeSorginAction){activeSorginAction.fadeOut(.16)}
@@ -44,8 +45,9 @@ if(THREE.GLTFLoader){
    });
    setSorginAction('idle');
   }
+  window.__uharteSorginLoaded=true;window.__uharteSorginAnimations=(gltf.animations||[]).map(clip=>clip.name);
   console.info('[UHARTE] Sorgin GLB loaded',gltf.animations.length,'animations');
- },undefined,error=>console.info('[UHARTE] Using procedural Sorgin fallback; GLB unavailable.',error&&error.message));
+ },undefined,error=>{window.__uharteSorginLoadError=error&&error.message||'GLB load failed';console.info('[UHARTE] Using procedural Sorgin fallback; GLB unavailable.',window.__uharteSorginLoadError)});
 }
 const hud=document.createElement('div');hud.id='combat-hud';hud.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 18px);transform:translateX(-50%);width:150px;padding:7px 9px;background:#041115c9;border:1px solid #d5bd7c66;color:#ead8a8;font:10px system-ui;letter-spacing:.12em;z-index:2;pointer-events:none;text-align:center';hud.innerHTML='SORGIN<br><div style="height:5px;background:#3a2525;margin-top:6px"><div id="player-health" style="height:100%;width:100%;background:#c96e62;transition:width .15s"></div></div>';document.body.appendChild(hud);
 let playerHP=5,enemyAttackCooldown=0,enemyWindup=0,enemyFlash=0,enemyHitPending=false;
