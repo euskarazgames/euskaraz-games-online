@@ -1,0 +1,52 @@
+name: UHARTE Blender character pipeline
+on:
+  pull_request:
+    paths:
+      - "ai-studio/blender/**"
+      - ".github/workflows/uharte-blender-character.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-sorgin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+          blender --version
+      - name: Generate Sorgin GLB
+        run: |
+          mkdir -p build/uharte
+          blender --background --python ai-studio/blender/uharte_sorgin.py -- --output "$GITHUB_WORKSPACE/build/uharte/sorgin.glb"
+          test -s build/uharte/sorgin.glb
+          test "$(stat -c%s build/uharte/sorgin.glb)" -gt 10000
+      - name: Validate GLB re-import, rig and animation clips
+        run: |
+          blender --background --python-expr '
+          import bpy, os
+          path = os.path.abspath("build/uharte/sorgin.glb")
+          bpy.ops.wm.read_factory_settings(use_empty=True)
+          bpy.ops.import_scene.gltf(filepath=path)
+          meshes = [o for o in bpy.context.scene.objects if o.type == "MESH"]
+          rigs = [o for o in bpy.context.scene.objects if o.type == "ARMATURE"]
+          clips = [a.name.lower() for a in bpy.data.actions]
+          assert meshes, "GLB has no meshes"
+          assert rigs, "GLB has no armature"
+          for name in ("idle", "walk", "cast", "dodge"):
+              assert any(name in clip for clip in clips), "Missing animation: " + name + " / " + repr(clips)
+          print("PASS:", len(meshes), "meshes;", len(rigs), "armatures;", clips)
+          '
+      - name: Upload generated model
+        uses: actions/upload-artifact@v4
+        with:
+          name: uharte-sorgin-glb
+          path: build/uharte/sorgin.glb
+          if-no-files-found: error
+          retention-days: 14
