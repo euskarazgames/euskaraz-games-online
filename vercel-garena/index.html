@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0878cf">
-<title>Euskaraz Games · Plataforma de juegos y contenidos</title>
-<meta name="description" content="Euskaraz Games: plataforma de juegos, contenidos y experiencias digitales en euskera.">
+<title>Euskaraz Games · Plataforma de juegos</title>
+<meta name="description" content="Euskaraz Games: plataforma de juegos y experiencias digitales en euskera.">
 <style>
 :root{
   --bg:#070708; --bg2:#111114; --card:#151519; --soft:#1d1d22;
@@ -116,7 +116,7 @@ linear-gradient(160deg,#292932,#111);position:relative;display:flex;align-items:
 body{background:radial-gradient(circle at 58% 10%,rgba(0,161,240,.42),transparent 32%),linear-gradient(145deg,#0754a4 0%,#0785dc 48%,#045aa8 100%);background-attachment:fixed}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.16;background:linear-gradient(24deg,transparent 47.7%,#fff 48%,#fff 48.35%,transparent 48.65%),linear-gradient(102deg,transparent 46.8%,#fff 47.1%,#fff 47.45%,transparent 47.8%),linear-gradient(158deg,transparent 58%,#fff 58.3%,#fff 58.65%,transparent 59%);background-size:520px 390px,680px 510px,760px 570px}
 .top{background:rgba(4,83,157,.76);border-bottom:1px solid rgba(255,255,255,.16)}
-.brand{gap:13px;font-size:26px;letter-spacing:-.03em;color:#fff}.studioWord{font-size:29px;font-weight:900;letter-spacing:-.08em}.brandDivider{display:block;width:1px;height:36px;background:rgba(255,255,255,.82)}.studioWord{font-family:"Arial Black",Inter,sans-serif;font-size:24px;font-weight:950;letter-spacing:.04em;transform:skew(-3deg)}
+.brand{gap:13px;font-size:26px;letter-spacing:-.03em;color:#fff}.studioWord{font-family:"Arial Black",Inter,sans-serif;font-size:24px;font-weight:950;letter-spacing:-.04em;white-space:nowrap}
 .lang,.favbtn{background:rgba(0,60,120,.42);border-color:rgba(255,255,255,.25)}
 .heroMain{background:radial-gradient(circle at 78% 20%,rgba(29,183,255,.48),transparent 31%),linear-gradient(145deg,rgba(2,75,147,.94),rgba(5,139,220,.94));border:1px solid rgba(255,255,255,.18)}
 .heroMain:before{content:"";position:absolute;inset:0;opacity:.18;background:linear-gradient(28deg,transparent 48%,#fff 48.3%,#fff 48.7%,transparent 49%),linear-gradient(112deg,transparent 55%,#fff 55.3%,#fff 55.7%,transparent 56%);background-size:420px 310px,560px 420px}
@@ -130,7 +130,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 .poster{background:linear-gradient(135deg,rgba(0,179,244,.35),transparent 52%),linear-gradient(160deg,#0877ca,#034d94)}
 .card p,.meta,.sectionHead p,.shelfHead span,.featuredIntro p,.rankMeta{color:rgba(255,255,255,.7)}.open{background:#fff;color:#0864af}.save{background:rgba(0,54,108,.62);border-color:rgba(255,255,255,.2)}
 .audioBanner{background:#fff;color:#0864af}footer{color:rgba(255,255,255,.62)}
-@media(max-width:700px){.brand{gap:8px}.studioWord{font-size:24px}.studioWord{font-size:18px}.brandDivider{height:28px}}
+@media(max-width:700px){.brand{gap:8px}.studioWord{font-size:20px}}
 
 
 .tikButton{touch-action:manipulation;height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.11);color:#fff;font-size:11px;font-weight:900;letter-spacing:.06em;white-space:nowrap}
@@ -715,7 +715,7 @@ a.tikButton{display:inline-flex;align-items:center;justify-content:center;text-d
 
 <header class="top">
   <nav class="nav">
-    <a class="brand" href="#hasiera" aria-label="EUSKARAZ GAMES EUSKARAZ GAMES"><span class="studioWord">EUSKARAZ GAMES</span><i class="brandDivider"></i><span class="studioWord">EUSKARAZ GAMES</span></a>
+    <a class="brand" href="#hasiera" aria-label="Euskaraz Games"><span class="studioWord">EUSKARAZ GAMES</span></a>
     <div class="topQuick">
       <button class="tikButton" id="tikButton" type="button">Scroll tik tak</button>
 
@@ -759,7 +759,7 @@ a.tikButton{display:inline-flex;align-items:center;justify-content:center;text-d
     </article>
   </div>
   <div class="featuredIntro">
-    <div><p class="kicker" data-eu="EUSKARAZ GAMESK AUKERATUTA" data-es="DESTACADOS DE EUSKARAZ GAMES">EUSKARAZ GAMESK AUKERATUTA</p></div>
+    <div><p class="kicker" data-eu="EUSKARAZ GAMESek AUKERATUTA" data-es="DESTACADOS DE EUSKARAZ GAMES">EUSKARAZ GAMESek AUKERATUTA</p></div>
     <p data-eu="Albistea · filma · saioa · podcasta · kirola" data-es="Noticia · película · programa · podcast · deporte">Albistea · filma · saioa · podcasta · kirola</p>
   </div>
   <div class="featuredShelves" id="featuredShelves" aria-live="polite"></div>
@@ -767,7 +767,7 @@ a.tikButton{display:inline-flex;align-items:center;justify-content:center;text-d
 
 <section class="section" id="ranking">
   <div class="sectionHead">
-    <div><p class="kicker" data-eu="EUSKARAZ GAMESN GEHIEN IREKITAKOAK" data-es="LO MÁS ABIERTO EN EUSKARAZ GAMES">EUSKARAZ GAMESN GEHIEN IREKITAKOAK</p><h2 data-eu="Ranking-a" data-es="Ranking">Ranking-a</h2></div>
+    <div><p class="kicker" data-eu="EUSKARAZ GAMESen GEHIEN IREKITAKOAK" data-es="LO MÁS ABIERTO EN EUSKARAZ GAMES">EUSKARAZ GAMESen GEHIEN IREKITAKOAK</p><h2 data-eu="Ranking-a" data-es="Ranking">Ranking-a</h2></div>
     <p data-eu="EUSKARAZ GAMES barruko irekieretan oinarrituta" data-es="Basado en aperturas dentro de EUSKARAZ GAMES">EUSKARAZ GAMES barruko irekieretan oinarrituta</p>
   </div>
   <div class="rankingGrid" id="rankingGrid"></div>
@@ -784,7 +784,7 @@ a.tikButton{display:inline-flex;align-items:center;justify-content:center;text-d
 <section class="section" id="zuzenekoak">
   <div class="sectionHead">
     <div><p class="kicker" data-eu="GERTATZEN ARI DENAREKIN KONEKTATU" data-es="CONECTA CON LO QUE PASA">GERTATZEN ARI DENAREKIN KONEKTATU</p><div class="liveTitleRow"><h2 data-eu="Zuzeneko nagusiak eta irrati entzunenak" data-es="Directos principales y radios más escuchadas">Zuzeneko nagusiak</h2><button class="liveAllBtn" id="liveAllBtn" type="button" data-eu="Guztiak" data-es="Todos">Guztiak</button></div></div>
-    <p data-eu="Telebista, kirola eta EUSKARAZ GAMESko irrati nagusiak zuzenean" data-es="Televisión, deporte y las principales radios de EUSKARAZ GAMES en directo">Telebista, kirola eta irratia zuzenean</p>
+    <p data-eu="Telebista, kirola eta Euskaraz Gameseko irrati nagusiak zuzenean" data-es="Televisión, deporte y las principales radios de EUSKARAZ GAMES en directo">Telebista, kirola eta irratia zuzenean</p>
   </div>
   <div class="liveGrid">
     <a class="live" href="https://etbon.eus/etb-1" rel="noopener"><div class="icon">▣</div><strong>ETB1 ON</strong><small data-eu="Ireki zuzeneko emisioa ↗" data-es="Abrir emisión en directo ↗">Ireki zuzeneko emisioa ↗</small></a>
@@ -823,7 +823,7 @@ a.tikButton{display:inline-flex;align-items:center;justify-content:center;text-d
       <p class="kicker" data-eu="BESTE MODU BATEAN IKUSI" data-es="VER DE OTRA MANERA">BESTE MODU BATEAN IKUSI</p>
       <h2>Tik Tak Scroll</h2>
     </div>
-    <p data-eu="Mugikorrean bezala: klik bat eta barrura. Irristatu gora EUSKARAZ GAMESko edukien artean." data-es="Como en el móvil: un clic y entras. Desliza hacia arriba entre los contenidos de EUSKARAZ GAMES.">Mugikorrean bezala: klik bat eta barrura. Irristatu gora EUSKARAZ GAMESko edukien artean.</p>
+    <p data-eu="Mugikorrean bezala: klik bat eta barrura. Irristatu gora Euskaraz Gameseko edukien artean." data-es="Como en el móvil: un clic y entras. Desliza hacia arriba entre los contenidos de EUSKARAZ GAMES.">Mugikorrean bezala: klik bat eta barrura. Irristatu gora Euskaraz Gameseko edukien artean.</p>
   </div>
   <div class="tikPreviewRow" id="tikPreviewRow"></div>
   <div class="tikShowFooter">
@@ -837,7 +837,7 @@ a.tikButton{display:inline-flex;align-items:center;justify-content:center;text-d
 
 <div class="tikOverlay" id="tikOverlay" aria-hidden="true">
   <div class="tikTop">
-    <div class="tikBrand"><span class="studioWord">EUSKARAZ GAMES</span><i class="brandDivider"></i><span class="studioWord">EUSKARAZ GAMES</span></div>
+    <div class="tikBrand"><span class="studioWord">EUSKARAZ GAMES</span></div>
     <div class="tikTabs" role="tablist" aria-label="Tik Tak">
       <button class="active" type="button" role="tab" data-tik-mode="foryou" data-eu="Zuretzat" data-es="Para ti">Zuretzat</button>
       <button type="button" role="tab" data-tik-mode="new" data-eu="Berria" data-es="Nuevo">Berria</button>
@@ -848,8 +848,8 @@ a.tikButton{display:inline-flex;align-items:center;justify-content:center;text-d
 </div>
 
 <footer class="footer">
-  <div class="brand"><span class="studioWord">EUSKARAZ GAMES</span><i class="brandDivider"></i><span class="studioWord">EUSKARAZ GAMES</span></div>
-  <p data-eu="EUSKARAZ GAMES unibertsoa aurkitzeko atari independentea. Ez da EUSKARAZ GAMESren webgune ofiziala. Edukiak beren plataforma ofizialetan irekitzen dira." data-es="Un punto de encuentro independiente para el universo EUSKARAZ GAMES. No es una web oficial de EUSKARAZ GAMES. Los contenidos se abren en sus plataformas oficiales.">EUSKARAZ GAMES unibertsoa aurkitzeko atari independentea. Ez da EUSKARAZ GAMESren webgune ofiziala. Edukiak beren plataforma ofizialetan irekitzen dira.</p>
+  <div class="brand"><span class="studioWord">EUSKARAZ GAMES</span></div>
+  <p data-eu="EUSKARAZ GAMES unibertsoa aurkitzeko atari independentea. Ez da Euskaraz Gamesen webgune ofiziala. Edukiak beren plataforma ofizialetan irekitzen dira." data-es="Un punto de encuentro independiente para el universo EUSKARAZ GAMES. No es una web oficial de EUSKARAZ GAMES. Los contenidos se abren en sus plataformas oficiales.">EUSKARAZ GAMES unibertsoa aurkitzeko atari independentea. Ez da Euskaraz Gamesen webgune ofiziala. Edukiak beren plataforma ofizialetan irekitzen dira.</p>
   <p data-eu="Sarbidea erregistroaren, eskubideen eta lurraldeko erabilgarritasunaren araberakoa izan daiteke." data-es="El acceso puede requerir registro y depende de los derechos y la disponibilidad territorial.">Sarbidea erregistroaren, eskubideen eta lurraldeko erabilgarritasunaren araberakoa izan daiteke.</p>
 </footer>
 
@@ -1123,12 +1123,12 @@ function uniqueByUrl(list){
   const seen=new Set();
   return list.filter(x=>x&&x.url&&!seen.has(x.url)&&(seen.add(x.url),true));
 }
-const EUSKARAZ GAMES_VISIT_SEED=Math.floor(Math.random()*0x7fffffff);
+const GARENA_VISIT_SEED=Math.floor(Math.random()*0x7fffffff);
 let garenaRotationHistory={};
 try{garenaRotationHistory=JSON.parse(localStorage.getItem("garena-shelf-history-v2")||"{}")||{}}catch(e){garenaRotationHistory={}}
 let garenaRotationSaved=false;
 function rotationHash(value){
-  let h=(2166136261^EUSKARAZ GAMES_VISIT_SEED)>>>0;
+  let h=(2166136261^GARENA_VISIT_SEED)>>>0;
   for(let i=0;i<value.length;i++){h=Math.imul(h^value.charCodeAt(i),16777619)>>>0}
   return h/4294967296;
 }
@@ -1679,10 +1679,10 @@ function renderCards(){
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove("show"),1500)}
 
 // Keep the latest working catalog on this device so covers survive temporary API failures.
-const EUSKARAZ GAMES_CATALOG_CACHE_KEY="garena-last-catalog-v3";
-function restoreEuskaraz GamesCatalog(){
+const GARENA_CATALOG_CACHE_KEY="garena-last-catalog-v3";
+function restoreGarenaCatalog(){
  try{
-  const saved=JSON.parse(localStorage.getItem(EUSKARAZ GAMES_CATALOG_CACHE_KEY)||"null");
+  const saved=JSON.parse(localStorage.getItem(GARENA_CATALOG_CACHE_KEY)||"null");
   if(saved&&Array.isArray(saved.items)&&saved.items.length){
    const seen=new Set();
    items=[...saved.items,...SEED].filter(x=>{
@@ -1695,11 +1695,11 @@ function restoreEuskaraz GamesCatalog(){
  }catch(e){}
  return false;
 }
-function cacheEuskaraz GamesCatalog(current){
+function cacheGarenaCatalog(current){
  try{
   const withImages=current.filter(x=>x&&x.url&&x.title&&x.image).length;
   if(current.length>=10&&withImages>=3){
-   localStorage.setItem(EUSKARAZ GAMES_CATALOG_CACHE_KEY,JSON.stringify({at:Date.now(),items:current.slice(0,600)}));
+   localStorage.setItem(GARENA_CATALOG_CACHE_KEY,JSON.stringify({at:Date.now(),items:current.slice(0,600)}));
   }
  }catch(e){}
 }
@@ -1717,8 +1717,8 @@ async function loadFeeds(){
   }));
   if(merged.length){
     const seen=new Set(), all=[...merged,...SEED].filter(x=>{const k=(x.url||"")+"|"+(x.title||"");if(seen.has(k))return false;seen.add(k);return true});
-    items=all; cacheEuskaraz GamesCatalog(merged); $("#status").textContent=(lang==="eu"?`Katalogoa eguneratuta · ${new Date().toLocaleTimeString("eu-ES",{hour:"2-digit",minute:"2-digit"})}`:`Catálogo actualizado · ${new Date().toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"})}`);
-  }else {const restored=restoreEuskaraz GamesCatalog(); $("#status").textContent=restored?(lang==="eu"?"Azken katalogo erabilgarria":"Último catálogo disponible"):(lang==="eu"?"Tokiko kopia erabilita":"Usando copia local");}
+    items=all; cacheGarenaCatalog(merged); $("#status").textContent=(lang==="eu"?`Katalogoa eguneratuta · ${new Date().toLocaleTimeString("eu-ES",{hour:"2-digit",minute:"2-digit"})}`:`Catálogo actualizado · ${new Date().toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"})}`);
+  }else {const restored=restoreGarenaCatalog(); $("#status").textContent=restored?(lang==="eu"?"Azken katalogo erabilgarria":"Último catálogo disponible"):(lang==="eu"?"Tokiko kopia erabilita":"Usando copia local");}
   mergeLiveNews(); renderFeatured(); rememberShelfRotation(); if(!$("#tikOverlay")?.classList.contains("open"))renderTik(true); renderTikPreview(); renderCards();
 }
 document.querySelectorAll(".heroSectionBtn").forEach(btn=>{
@@ -1767,7 +1767,7 @@ $("#langBtn").onclick=()=>{lang=lang==="eu"?"es":"eu";localStorage.setItem("atar
 $("#favToggle").onclick=()=>{showFavs=!showFavs;$("#favToggle").style.background=showFavs?"var(--accent)":"#111116";$("#favToggle").style.color=showFavs?"#090909":"#fff";renderCards()};
 $("#search").addEventListener("input",renderCards);
 
-restoreEuskaraz GamesCatalog(); applyLang(); loadLatestNews(); loadFeeds(); loadRanking(); loadSocialPosts(); setInterval(()=>{if(!document.hidden)loadFeeds()},60*1000);
+restoreGarenaCatalog(); applyLang(); loadLatestNews(); loadFeeds(); loadRanking(); loadSocialPosts(); setInterval(()=>{if(!document.hidden)loadFeeds()},60*1000);
 setInterval(()=>{if(!document.hidden)loadLatestNews()},90*1000);
 setInterval(()=>{if(!document.hidden)loadRanking()},15*60*1000);
 setInterval(()=>{if(!document.hidden)loadSocialPosts()},15*60*1000);
