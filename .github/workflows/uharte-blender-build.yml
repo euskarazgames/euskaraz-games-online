@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-sorgin-glb:
@@ -51,6 +51,22 @@ jobs:
               assert any(token in name for name in names), "Missing animation: " + token + " / " + repr(names)
           print("GLB validation passed:", len(meshes), "meshes;", len(armatures), "armatures;", names)
           '
+
+      - name: Commit generated runtime model to the PR branch
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET_BRANCH: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ai-studio/prototypes/uharte/assets/sorgin.glb
+          if git diff --cached --quiet; then
+            echo "Generated GLB is already up to date."
+          else
+            git commit -m "Build UHARTE Sorgin GLB runtime asset"
+            git push "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" "HEAD:$TARGET_BRANCH"
+          fi
 
       - name: Upload generated Sorgin asset
         uses: actions/upload-artifact@v4
