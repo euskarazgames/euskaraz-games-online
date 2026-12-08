@@ -9,6 +9,11 @@ try {
  page.on('response',r=>{if(r.status()>=400)missing.push({status:r.status(),url:r.url()})});
  await page.goto('http://127.0.0.1:4173',{waitUntil:'networkidle',timeout:45000});
  await page.waitForFunction(()=>!!window.THREE, {timeout:30000});
+ await page.waitForFunction(()=>window.__uharteSorginLoaded===true, {timeout:30000});
+ const clips=await page.evaluate(()=>window.__uharteSorginAnimations||[]);
+ for(const expected of ['idle','walk','cast','dodge']){
+  if(!clips.some(name=>name.toLowerCase().includes(expected)))throw new Error('Missing Sorgin animation: '+expected+'; loaded clips='+JSON.stringify(clips));
+ }
  if(await page.title()!=='UHARTE — Sorgin eta Ekaitzaren Uhartea')throw new Error('Unexpected page title');
  await page.locator('#begin').tap();
  await page.waitForTimeout(1200);
