@@ -21,12 +21,13 @@ jobs:
       - name: Install Blender
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender
+          sudo apt-get install -y blender python3-numpy
           blender --version
 
       - name: Generate Sorgin GLB
         run: |
           mkdir -p ai-studio/prototypes/uharte/assets
+          export PYTHONPATH="/usr/lib/python3/dist-packages:${PYTHONPATH:-}"
           blender --background --python ai-studio/prototypes/uharte/blender/uharte_sorgin.py -- \
             --output "$GITHUB_WORKSPACE/ai-studio/prototypes/uharte/assets/sorgin.glb"
           test -s ai-studio/prototypes/uharte/assets/sorgin.glb
