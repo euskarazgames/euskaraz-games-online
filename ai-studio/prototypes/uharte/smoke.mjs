@@ -19,5 +19,5 @@ try {
  if(!canvasState.width||!canvasState.height)throw new Error('Canvas has no drawing dimensions');
  const critical=missing.filter(x=>!x.url.endsWith('/favicon.ico'));
  if(errors.length||critical.length)throw new Error('Browser errors: '+errors.join(' | ')+'; HTTP errors: '+JSON.stringify(critical));
- console.log('UHARTE mobile browser smoke: PASS; canvas='+JSON.stringify(canvasState)+'; favicon 404s='+missing.length);
+ console.log('UHARTE mobile browser smoke: PASS (asset URL diagnostics); canvas='+JSON.stringify(canvasState)+'; favicon 404s='+missing.length);
 } finally { await browser.close(); }
