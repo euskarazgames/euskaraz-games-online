@@ -1,0 +1,60 @@
+name: UHARTE Blender asset build
+
+on:
+  pull_request:
+    paths:
+      - "ai-studio/prototypes/uharte/**"
+      - ".github/workflows/uharte-blender-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-sorgin-glb:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+          blender --version
+
+      - name: Generate Sorgin GLB
+        run: |
+          mkdir -p ai-studio/prototypes/uharte/assets
+          blender --background --python ai-studio/prototypes/uharte/blender/uharte_sorgin.py -- \
+            --output "$GITHUB_WORKSPACE/ai-studio/prototypes/uharte/assets/sorgin.glb"
+          test -s ai-studio/prototypes/uharte/assets/sorgin.glb
+          ls -lh ai-studio/prototypes/uharte/assets/sorgin.glb
+
+      - name: Validate exported GLB
+        run: |
+          blender --background --python-expr '
+          import bpy, os
+          path = os.path.abspath("ai-studio/prototypes/uharte/assets/sorgin.glb")
+          assert os.path.isfile(path) and os.path.getsize(path) > 10000, "GLB missing or unexpectedly small"
+          bpy.ops.wm.read_factory_settings(use_empty=True)
+          bpy.ops.import_scene.gltf(filepath=path)
+          armatures = [o for o in bpy.context.scene.objects if o.type == "ARMATURE"]
+          meshes = [o for o in bpy.context.scene.objects if o.type == "MESH"]
+          actions = list(bpy.data.actions)
+          names = [a.name.lower() for a in actions]
+          assert armatures, "No armature found in exported GLB"
+          assert meshes, "No mesh geometry found in exported GLB"
+          for token in ("idle", "walk", "cast", "dodge"):
+              assert any(token in name for name in names), "Missing animation: " + token + " / " + repr(names)
+          print("GLB validation passed:", len(meshes), "meshes;", len(armatures), "armatures;", names)
+          '
+
+      - name: Upload generated Sorgin asset
+        uses: actions/upload-artifact@v4
+        with:
+          name: uharte-sorgin-glb
+          path: ai-studio/prototypes/uharte/assets/sorgin.glb
+          if-no-files-found: error
+          retention-days: 14

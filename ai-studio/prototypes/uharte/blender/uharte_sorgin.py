@@ -30,7 +30,11 @@ for datablocks in (bpy.data.materials, bpy.data.actions):
     # Keep Blender's built-in datablocks safe; unused materials/actions are purged below.
     pass
 scene = bpy.context.scene
-scene.render.engine = "BLENDER_EEVEE_NEXT"
+try:
+    scene.render.engine = "BLENDER_EEVEE_NEXT"
+except TypeError:
+    # Blender 4.0 still names the Eevee engine BLENDER_EEVEE.
+    scene.render.engine = "BLENDER_EEVEE"
 scene.render.resolution_x = 512
 scene.render.resolution_y = 512
 scene.render.resolution_percentage = 100
