@@ -20,9 +20,10 @@
         "source": "blender/build_beach_rock_cluster.py",
         "sourceBlend": "assets/source/environment/beach/rock-cluster.blend",
         "export": "assets/exports/environment/beach/rock-cluster.glb",
-        "status": "build-pipeline-pending-ci",
+        "status": "blender-build-and-reimport-qa-passed",
         "runtimeIntegrated": false,
-        "license": "original-project-created"
+        "license": "original-project-created",
+        "browserSmoke": "pending-ci"
       }
     ],
     "plannedAssets": [
