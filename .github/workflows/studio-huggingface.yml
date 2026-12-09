@@ -1,0 +1,54 @@
+name: Studio free asset providers
+on:
+  workflow_dispatch:
+    inputs:
+      provider:
+        type: choice
+        options: [triposr, trellis]
+        default: triposr
+      endpoint:
+        description: Verified Gradio endpoint (blank discovers API)
+        required: false
+      arguments:
+        description: JSON arguments for verified endpoint
+        default: '{}'
+permissions:
+  contents: read
+jobs:
+  assets:
+    if: github.ref == 'refs/heads/ai-studio'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: ai-studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install gradio_client
+      - name: Public Space
+        id: hf
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          PROVIDER: ${{ inputs.provider }}
+          ENDPOINT: ${{ inputs.endpoint }}
+          ARGS: ${{ inputs.arguments }}
+        run: |
+          if [ -z "$ENDPOINT" ]; then
+            python assets/generate.py --provider "$PROVIDER"
+          else
+            python assets/generate.py --provider "$PROVIDER" --endpoint "$ENDPOINT" --args "$ARGS"
+          fi
+      - name: Blender fallback
+        if: steps.hf.outcome == 'failure' || inputs.endpoint == ''
+        run: |
+          sudo apt-get update && sudo apt-get install -y blender
+          blender -b --python-exit-code 1 --python blender/generate.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studio-assets
+          path: ai-studio/generated/
+          if-no-files-found: error
