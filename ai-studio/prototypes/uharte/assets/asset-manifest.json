@@ -12,7 +12,19 @@
     "forwardAxis": "-Z"
   },
   "environment": {
-    "generation": "procedural Three.js fallback",
+    "generation": "procedural Blender source plus Three.js fallback",
+    "assets": [
+      {
+        "id": "uharte.env.beach.basalt-cluster",
+        "biome": "beach",
+        "source": "blender/build_beach_rock_cluster.py",
+        "sourceBlend": "assets/source/environment/beach/rock-cluster.blend",
+        "export": "assets/exports/environment/beach/rock-cluster.glb",
+        "status": "build-pipeline-pending-ci",
+        "runtimeIntegrated": false,
+        "license": "original-project-created"
+      }
+    ],
     "plannedAssets": [
       {"id":"island-ground","type":"tileable-texture","status":"procedural"},
       {"id":"forest-canopy","type":"3d-props","status":"procedural"},
@@ -26,7 +38,7 @@
     "planned": ["island-ambience","forest-wind","magic-cast","magic-impact","enemy-attack"]
   },
   "provenance": {
-    "workflow": "lovisdotio/video-to-game",
+    "workflow": "original-procedural-blender",
     "upstreamRepository": "https://github.com/lovisdotio/video-to-game",
     "note": "Upstream gallery binary asset packs are not present in the public repository. UHARTE assets are original or generated separately."
   }

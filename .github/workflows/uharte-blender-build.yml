@@ -35,12 +35,23 @@ jobs:
           test -s ai-studio/prototypes/uharte/assets/sorgin.glb
           ls -lh ai-studio/prototypes/uharte/assets/sorgin.glb
 
-      - name: Structural and mobile-budget QA
+      - name: Structural and mobile-budget QA — Sorgin
         run: |
           blender --background --python ai-studio/prototypes/uharte/blender/validate_uharte_glb.py -- \
             --input "$GITHUB_WORKSPACE/ai-studio/prototypes/uharte/assets/sorgin.glb"
 
-      - name: Commit generated runtime model to the PR branch
+      - name: Build original beach basalt asset in Blender
+        run: |
+          blender --background --python ai-studio/prototypes/uharte/blender/build_beach_rock_cluster.py -- \
+            --blend-output "$GITHUB_WORKSPACE/ai-studio/prototypes/uharte/assets/source/environment/beach/rock-cluster.blend" \
+            --glb-output "$GITHUB_WORKSPACE/ai-studio/prototypes/uharte/assets/exports/environment/beach/rock-cluster.glb"
+
+      - name: Re-import and validate beach asset
+        run: |
+          blender --background --python ai-studio/prototypes/uharte/blender/validate_beach_rock_cluster.py -- \
+            --input "$GITHUB_WORKSPACE/ai-studio/prototypes/uharte/assets/exports/environment/beach/rock-cluster.glb"
+
+      - name: Commit generated source and runtime assets to the PR branch
         if: github.event_name == 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -49,17 +60,22 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add ai-studio/prototypes/uharte/assets/sorgin.glb
+          git add ai-studio/prototypes/uharte/assets/source/environment/beach/rock-cluster.blend
+          git add ai-studio/prototypes/uharte/assets/exports/environment/beach/rock-cluster.glb
           if git diff --cached --quiet; then
-            echo "Generated GLB is already up to date."
+            echo "Generated Blender assets are already up to date."
           else
-            git commit -m "Build UHARTE Sorgin GLB runtime asset"
+            git commit -m "Build UHARTE beach basalt source and GLB assets"
             git push "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" "HEAD:$TARGET_BRANCH"
           fi
 
-      - name: Upload generated Sorgin asset
+      - name: Upload generated Blender assets
         uses: actions/upload-artifact@v4
         with:
-          name: uharte-sorgin-glb
-          path: ai-studio/prototypes/uharte/assets/sorgin.glb
+          name: uharte-blender-assets
+          path: |
+            ai-studio/prototypes/uharte/assets/sorgin.glb
+            ai-studio/prototypes/uharte/assets/source/environment/beach/rock-cluster.blend
+            ai-studio/prototypes/uharte/assets/exports/environment/beach/rock-cluster.glb
           if-no-files-found: error
           retention-days: 14

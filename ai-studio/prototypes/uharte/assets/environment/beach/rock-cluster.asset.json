@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "uharte.env.beach.basalt-cluster",
+  "category": "environment",
+  "biome": "beach",
+  "status": "source-and-build-pipeline-pending-ci",
+  "source": "ai-studio/prototypes/uharte/blender/build_beach_rock_cluster.py",
+  "editableBlend": "ai-studio/prototypes/uharte/assets/source/environment/beach/rock-cluster.blend",
+  "exportGlb": "ai-studio/prototypes/uharte/assets/exports/environment/beach/rock-cluster.glb",
+  "creationMethod": "original deterministic procedural Blender Python",
+  "externalReferences": [],
+  "license": "Original project-created geometry; no third-party assets",
+  "units": "metres",
+  "pivot": "centre of footprint at ground level",
+  "materials": ["Basalt_Deep_Charcoal", "Basalt_Cool_Grey", "Basalt_Wet_Sea_Grey", "Basalt_Sand_Worn"],
+  "renderMeshes": 16,
+  "collision": "simplified hidden proxies retained in editable blend; not exported",
+  "runtimeIntegration": "not integrated; existing Three.js environment remains fallback",
+  "qa": {
+    "blenderReimport": "pending",
+    "browserLoad": "pending",
+    "mobilePerformance": "pending",
+    "scaleAndCollision": "pending"
+  }
+}
