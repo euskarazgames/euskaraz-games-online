@@ -35,24 +35,10 @@ jobs:
           test -s ai-studio/prototypes/uharte/assets/sorgin.glb
           ls -lh ai-studio/prototypes/uharte/assets/sorgin.glb
 
-      - name: Validate exported GLB
+      - name: Structural and mobile-budget QA
         run: |
-          blender --background --python-expr '
-          import bpy, os
-          path = os.path.abspath("ai-studio/prototypes/uharte/assets/sorgin.glb")
-          assert os.path.isfile(path) and os.path.getsize(path) > 10000, "GLB missing or unexpectedly small"
-          bpy.ops.wm.read_factory_settings(use_empty=True)
-          bpy.ops.import_scene.gltf(filepath=path)
-          armatures = [o for o in bpy.context.scene.objects if o.type == "ARMATURE"]
-          meshes = [o for o in bpy.context.scene.objects if o.type == "MESH"]
-          actions = list(bpy.data.actions)
-          names = [a.name.lower() for a in actions]
-          assert armatures, "No armature found in exported GLB"
-          assert meshes, "No mesh geometry found in exported GLB"
-          for token in ("idle", "walk", "cast", "dodge"):
-              assert any(token in name for name in names), "Missing animation: " + token + " / " + repr(names)
-          print("GLB validation passed:", len(meshes), "meshes;", len(armatures), "armatures;", names)
-          '
+          blender --background --python ai-studio/prototypes/uharte/blender/validate_uharte_glb.py -- \
+            --input "$GITHUB_WORKSPACE/ai-studio/prototypes/uharte/assets/sorgin.glb"
 
       - name: Commit generated runtime model to the PR branch
         if: github.event_name == 'pull_request'
