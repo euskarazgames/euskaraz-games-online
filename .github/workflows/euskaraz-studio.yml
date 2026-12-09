@@ -1,0 +1,66 @@
+name: Euskaraz Games Studio
+on:
+  pull_request:
+    paths:
+      - 'studio/**'
+      - '.github/workflows/euskaraz-studio.yml'
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Existing game HTML/JS path'
+        required: true
+      task:
+        description: 'One bounded development task'
+        required: true
+      start:
+        description: 'First source line'
+        default: '1'
+      end:
+        description: 'Last source line'
+        required: true
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 studio/run.py --self-test
+  agents:
+    if: github.event_name == 'workflow_dispatch'
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install local model
+        run: |
+          curl -fsSL https://ollama.com/install.sh -o /tmp/install-ollama.sh
+          sh /tmp/install-ollama.sh
+          if ! ollama list >/dev/null 2>&1; then
+            nohup ollama serve >/tmp/ollama.log 2>&1 &
+            for i in $(seq 1 30); do
+              if ollama list >/dev/null 2>&1; then break; fi
+              sleep 2
+            done
+          fi
+          ollama pull qwen2.5-coder:3b
+      - name: Run studio
+        env:
+          STUDIO_MODEL: qwen2.5-coder:3b
+          TARGET: ${{ inputs.target }}
+          TASK: ${{ inputs.task }}
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+        run: python3 studio/run.py --target "$TARGET" --task "$TASK" --start "$START" --end "$END" --out "$RUNNER_TEMP/studio-output"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-result
+          path: ${{ runner.temp }}/studio-output/
+          if-no-files-found: warn
