@@ -40,6 +40,20 @@ jobs:
           blender --background --python ai-studio/prototypes/uharte/blender/validate_uharte_glb.py -- \
             --input "$GITHUB_WORKSPACE/ai-studio/prototypes/uharte/assets/sorgin.glb"
 
+      - name: Build editable beach basalt source and GLB
+        run: |
+          blender --background --python ai-studio/prototypes/uharte/blender/build_beach_rock_cluster.py -- \
+            --root "$GITHUB_WORKSPACE"
+          test -s ai-studio/prototypes/uharte/assets/source/environment/beach/rock-cluster.blend
+          test -s ai-studio/prototypes/uharte/assets/exports/environment/beach/rock-cluster.glb
+          ls -lh ai-studio/prototypes/uharte/assets/source/environment/beach/rock-cluster.blend \
+            ai-studio/prototypes/uharte/assets/exports/environment/beach/rock-cluster.glb
+
+      - name: Re-import and validate beach GLB
+        run: |
+          blender --background --python ai-studio/prototypes/uharte/blender/validate_beach_rock_cluster.py -- \
+            --input "$GITHUB_WORKSPACE/ai-studio/prototypes/uharte/assets/exports/environment/beach/rock-cluster.glb"
+
       - name: Commit generated runtime model to the PR branch
         if: github.event_name == 'pull_request'
         env:
@@ -48,7 +62,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ai-studio/prototypes/uharte/assets/sorgin.glb
+          git add ai-studio/prototypes/uharte/assets/sorgin.glb ai-studio/prototypes/uharte/assets/source/environment/beach/rock-cluster.blend ai-studio/prototypes/uharte/assets/exports/environment/beach/rock-cluster.glb
           if git diff --cached --quiet; then
             echo "Generated GLB is already up to date."
           else
@@ -59,7 +73,10 @@ jobs:
       - name: Upload generated Sorgin asset
         uses: actions/upload-artifact@v4
         with:
-          name: uharte-sorgin-glb
-          path: ai-studio/prototypes/uharte/assets/sorgin.glb
+          name: uharte-blender-assets
+          path: |
+            ai-studio/prototypes/uharte/assets/sorgin.glb
+            ai-studio/prototypes/uharte/assets/source/environment/beach/rock-cluster.blend
+            ai-studio/prototypes/uharte/assets/exports/environment/beach/rock-cluster.glb
           if-no-files-found: error
           retention-days: 14
