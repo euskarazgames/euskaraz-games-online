@@ -1,0 +1,38 @@
+name: Build Gau Beltza teaser
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/render-gau-teaser.py'
+      - '.github/workflows/build-gau-teaser.yml'
+      - 'public/media/gau/**'
+permissions:
+  contents: write
+concurrency:
+  group: gau-teaser
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pillow numpy
+      - run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          python scripts/render-gau-teaser.py
+          ffprobe -v error -show_entries stream=codec_name,width,height -show_entries format=duration,size public/media/gau-beltza.mp4
+      - name: Save and publish promotional media
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/media/gau-beltza.mp4 public/media/gau-beltza-poster.webp
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish Gau Beltza promotional teaser and poster"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
