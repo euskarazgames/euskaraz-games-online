@@ -1,0 +1,53 @@
+name: UHARTE Blender asset pipeline
+
+on:
+  pull_request:
+    paths:
+      - "ai-studio/prototypes/uharte/**"
+      - ".github/workflows/uharte-blender-assets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uharte-blender-assets-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  manifest-and-blender-export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate asset manifest
+        run: python ai-studio/prototypes/uharte/tools/validate_asset_manifest.py
+
+      - name: Install Blender from Ubuntu packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+          blender --version
+
+      - name: Build Sorgin GLB in headless Blender
+        run: |
+          mkdir -p "${{ runner.temp }}/uharte"
+          blender --background --python ai-studio/prototypes/uharte/blender/uharte_sorgin.py -- --output "${{ runner.temp }}/uharte/sorgin.glb"
+
+      - name: Validate exported GLB
+        run: python ai-studio/prototypes/uharte/tools/validate_glb.py "${{ runner.temp }}/uharte/sorgin.glb"
+
+      - name: Upload generated Sorgin GLB for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: uharte-sorgin-glb
+          path: ${{ runner.temp }}/uharte/sorgin.glb
+          if-no-files-found: error
+          retention-days: 14
