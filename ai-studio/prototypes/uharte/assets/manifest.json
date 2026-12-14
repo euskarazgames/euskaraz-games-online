@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "project": "UHARTE",
+  "protagonist": "Sorgin",
+  "assetRoot": "ai-studio/prototypes/uharte/assets",
+  "units": "meters",
+  "runtime": {
+    "format": "glTF 2.0 binary (GLB)",
+    "characterHeightMeters": 2.75,
+    "forwardAxis": "+Z",
+    "mobileTextureBudget": "1K props / 2K terrain"
+  },
+  "assets": [
+    {
+      "id": "sorgin-character",
+      "category": "characters",
+      "name": "Sorgin",
+      "status": "source_available",
+      "runtimePath": "assets/sorgin.glb",
+      "sourcePath": "ai-studio/prototypes/uharte/blender/uharte_sorgin.py",
+      "expectedAnimations": ["Idle", "Walk", "Cast", "Dodge"],
+      "provenance": "Original procedural Blender Python model authored for UHARTE; no third-party mesh.",
+      "license": "Project-original; retain source script and commit provenance."
+    },
+    {
+      "id": "island-beach",
+      "category": "environment",
+      "name": "Basalt beach and sand",
+      "status": "procedural_runtime",
+      "runtimePath": "game.js",
+      "sourcePath": "game.js",
+      "provenance": "Original Three.js procedural geometry.",
+      "license": "Project-original."
+    },
+    {
+      "id": "island-forest",
+      "category": "environment",
+      "name": "Island forest",
+      "status": "procedural_runtime",
+      "runtimePath": "game.js",
+      "sourcePath": "game.js",
+      "provenance": "Original Three.js procedural geometry.",
+      "license": "Project-original."
+    },
+    {
+      "id": "survivor-placeholder",
+      "category": "characters",
+      "name": "Beach survivor placeholder",
+      "status": "procedural_runtime",
+      "runtimePath": "game.js",
+      "sourcePath": "game.js",
+      "provenance": "Temporary original Three.js primitive placeholder; production model not yet created.",
+      "license": "Project-original."
+    },
+    {
+      "id": "island-creature-placeholder",
+      "category": "creatures",
+      "name": "First island creature placeholder",
+      "status": "procedural_runtime",
+      "runtimePath": "game.js",
+      "sourcePath": "game.js",
+      "provenance": "Temporary original Three.js primitive placeholder; production model not yet created.",
+      "license": "Project-original."
+    }
+  ],
+  "productionBacklog": [
+    {"id": "sorgin-final-mesh", "category": "characters", "status": "pending", "dependency": "Blender rig and deformation QA"},
+    {"id": "survivor-cast", "category": "characters", "status": "pending", "dependency": "Character art brief and rig template"},
+    {"id": "island-creature", "category": "creatures", "status": "pending", "dependency": "Creature concept and animation brief"},
+    {"id": "beach-rocks", "category": "environment", "status": "pending", "dependency": "Reusable Blender environment builder"},
+    {"id": "forest-biome", "category": "environment", "status": "pending", "dependency": "Vegetation kit and mobile LOD tests"}
+  ],
+  "generationPolicy": {
+    "paidProviders": ["Tripo", "fal.ai"],
+    "requiresExplicitPerRunSpendApproval": true,
+    "currentAuthorization": "none",
+    "fallback": "Blender open-source procedural generation"
+  }
+}
