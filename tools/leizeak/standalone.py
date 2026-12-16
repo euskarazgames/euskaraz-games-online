@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """LEIZEEN DEIA fitxategi bakarrean (zerbitzaririk gabe irekitzeko):
-egfx.js, jokoak behar dituen testurak/zeruak, pertsonaien ahotsak (data-URI gisa) eta fisika (Jolt) barruan.
+egfx.js, jokoak behar dituen testurak/zeruak, pertsonaien ahotsak eta etsai nagusien IA-modeloak (data-URI gisa)
+eta fisika (Jolt) barruan.
 
   python3 tools/leizeak/standalone.py /tmp/LEIZEEN_DEIA.html
 """
@@ -20,6 +21,10 @@ html = html.replace(tag, '<script>window.EGFX_INLINE=' + json.dumps(inline) + ';
 voices = {f.stem: 'data:audio/mpeg;base64,' + base64.b64encode(f.read_bytes()).decode() for f in sorted((R / 'assets/voice/leizeak').glob('*.mp3'))}
 if voices:
     html = html.replace('<script>window.EGFX_INLINE=', '<script>window.LEIZEAK_VOICES=' + json.dumps(voices) + ';</script>\n<script>window.EGFX_INLINE=', 1)
+# etsai nagusien IA-modeloak (GLB, meshopt): aimodels.js-ek window.LEIZEAK_MODELS begiratzen du lehenik
+models = {f.stem: 'data:model/gltf-binary;base64,' + base64.b64encode(f.read_bytes()).decode() for f in sorted((R / 'assets/models/leizeak').glob('*.glb'))}
+if models:
+    html = html.replace('<script>window.EGFX_INLINE=', '<script>window.LEIZEAK_MODELS=' + json.dumps(models) + ';</script>\n<script>window.EGFX_INLINE=', 1)
 # fisika (Jolt): jokoak /assets/vendor/jolt-physics.js kargatzen du; hemen barruan (JoltPhys globala)
 jolt = R / 'assets/vendor/jolt-physics.js'
 if jolt.exists():

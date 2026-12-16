@@ -21,7 +21,8 @@
       for (const f of list) f && f(sc);
     };
     AIM.loader.load(
-      "/assets/models/leizeak/" + name + ".glb",
+      /* fitxategi bakarreko bertsioan (standalone.py), modeloak barruan daude (data-URI) */
+      (window.LEIZEAK_MODELS && window.LEIZEAK_MODELS[name]) || "/assets/models/leizeak/" + name + ".glb",
       (g) => {
         g.scene.traverse((n) => {
           if (!n.isMesh) return;
