@@ -19,7 +19,7 @@ export class HUD {
   cartela(t) { this.el.cartela.textContent = t || ''; this.el.cartela.classList.toggle('on', !!t); }
   fade(black) { this.el.fade.classList.toggle('off', !black); }
   setHints(touch = false) {
-    this.el.hints.innerHTML = [['WASD', 'mugitu'], ['Sagua', 'kamera (arrastatu)'], ['Zuriunea', 'jauzi (bikoitza airean)'], ['Shift', 'bultzada'], ['E', 'hartu / desmuntatu'], ['F / klik', 'jaurti (sakatuta: apuntatu)'], ['R', 'eraiki eta lotu'], ['X', 'blokea utzi'], ['Esc', 'gelditu'], ['H', 'laguntza']].map(([k, v]) => `<div><kbd>${k}</kbd>${v}</div>`).join('');
+    this.el.hints.innerHTML = [['WASD', 'mugitu'], ['Sagua / J L I K', 'kamera'], ['Zuriunea', 'jauzi (bikoitza airean)'], ['Shift', 'bultzada'], ['E', 'hartu / desmuntatu'], ['F / klik', 'jaurti (eutsi: apuntatu)'], ['R', 'eraiki eta lotu'], ['X', 'blokea utzi'], ['Esc', 'gelditu'], ['H', 'laguntza']].map(([k, v]) => `<div><kbd>${k}</kbd>${v}</div>`).join('');
   }
   hintsFade(on) { this.el.hints.style.opacity = on ? '1' : '0'; this.el.hints.style.transition = 'opacity 1s'; }
   update(dt) {

@@ -1,7 +1,7 @@
 // Sarrera bateratua: teklatua, sagua (arrastatu / pointer lock), ukipena (joystick flotatzailea + botoiak), gamepad-a.
 const KEYMAP = {
   KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right',
-  Space: 'jump', ShiftLeft: 'dash', ShiftRight: 'dash', KeyE: 'grab', KeyF: 'throw', KeyQ: 'build', KeyR: 'build', KeyX: 'drop', Escape: 'pause', KeyP: 'pause', KeyM: 'mute', Enter: 'skip', KeyH: 'help',
+  Space: 'jump', ShiftLeft: 'dash', ShiftRight: 'dash', KeyE: 'grab', KeyF: 'throw', KeyQ: 'build', KeyR: 'build', KeyX: 'drop', Escape: 'pause', KeyP: 'pause', KeyM: 'mute', Enter: 'skip', KeyH: 'help', KeyJ: 'camL', KeyL: 'camR', KeyI: 'camU', KeyK: 'camD',
 };
 export class Input {
   constructor(canvas) {
@@ -12,20 +12,27 @@ export class Input {
     window.addEventListener('keydown', e => { if (e.repeat) return; const a = KEYMAP[e.code]; if (!a) return; if (!['pause', 'mute'].includes(a) && ['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault(); this._press(a); });
     window.addEventListener('keyup', e => { const a = KEYMAP[e.code]; if (a) this._release(a); });
     window.addEventListener('blur', () => { this.held.clear(); this.move.x = this.move.y = 0; });
-    // Sagua: arrastatu kamera mugitzeko; mahaigainean klik bikoitzak pointer lock-a (aukerakoa)
-    let dragging = false, lx = 0, ly = 0;
+    // Sagua: arrastatu → kamera; klik laburra → jaurti; geldirik eutsi (>0,22 s) → apuntatu eta askatzean jaurti
+    let lx = 0, ly = 0; this._md = null;
     canvas.addEventListener('pointerdown', e => {
       if (e.pointerType === 'touch') return this._touchDown(e);
-      dragging = true; lx = e.clientX; ly = e.clientY; canvas.focus(); this.onAnyInput?.();
-      if (e.button === 0 && !this.pointerLocked && this.enabled) this._press('throw');
+      lx = e.clientX; ly = e.clientY; canvas.focus(); this.onAnyInput?.();
+      this._md = { t: performance.now(), x: e.clientX, y: e.clientY, dragged: false, aimed: false, left: e.button === 0 };
     });
     window.addEventListener('pointermove', e => {
       if (e.pointerType === 'touch') return this._touchMove(e);
       if (this.pointerLocked) { this.look.dx += e.movementX * .0025 * this.lookSens; this.look.dy += e.movementY * .0025 * this.lookSens; return; }
-      if (!dragging) return; this.look.dx += (e.clientX - lx) * .005 * this.lookSens; this.look.dy += (e.clientY - ly) * .005 * this.lookSens; lx = e.clientX; ly = e.clientY;
+      if (!this._md) return;
+      if (!this._md.dragged && Math.hypot(e.clientX - this._md.x, e.clientY - this._md.y) > 6) this._md.dragged = true;
+      this.look.dx += (e.clientX - lx) * .005 * this.lookSens; this.look.dy += (e.clientY - ly) * .005 * this.lookSens; lx = e.clientX; ly = e.clientY;
     });
-    window.addEventListener('pointerup', e => { if (e.pointerType === 'touch') return this._touchUp(e); dragging = false; this._release('throw'); });
-    window.addEventListener('pointercancel', e => { if (e.pointerType === 'touch') this._touchUp(e); dragging = false; });
+    window.addEventListener('pointerup', e => {
+      if (e.pointerType === 'touch') return this._touchUp(e);
+      const md = this._md; this._md = null; if (!md || !md.left || !this.enabled) return;
+      if (md.aimed) this._release('throw');
+      else if (!md.dragged) { this._press('throw'); this._release('throw'); }
+    });
+    window.addEventListener('pointercancel', e => { if (e.pointerType === 'touch') this._touchUp(e); if (this._md?.aimed) this._release('throw'); this._md = null; });
     canvas.addEventListener('dblclick', () => { if (!this.touch) canvas.requestPointerLock?.(); });
     document.addEventListener('pointerlockchange', () => { this.pointerLocked = document.pointerLockElement === canvas; });
     canvas.addEventListener('contextmenu', e => e.preventDefault());
@@ -65,6 +72,10 @@ export class Input {
   consume(a) { this.edges.delete(a); }
   // Fotograma bakoitzaren hasieran: teklatua eta gamepad-a mugimenduan nahastu
   poll() {
+    if (this._md && this._md.left && !this._md.dragged && !this._md.aimed && performance.now() - this._md.t > 220) { this._md.aimed = true; this._press('throw'); }
+    // Kamera teklatuarekin (irisgarritasuna): J/L biratu, I/K gora-behera
+    if (this.held.has('camL')) this.look.dx -= .035 * this.lookSens; if (this.held.has('camR')) this.look.dx += .035 * this.lookSens;
+    if (this.held.has('camU')) this.look.dy -= .025 * this.lookSens; if (this.held.has('camD')) this.look.dy += .025 * this.lookSens;
     let kx = 0, ky = 0; if (this.held.has('left')) kx -= 1; if (this.held.has('right')) kx += 1; if (this.held.has('up')) ky += 1; if (this.held.has('down')) ky -= 1;
     if (this._stick.id === null) { const l = Math.hypot(kx, ky) || 1; this.move.x = kx / l; this.move.y = ky / l; }
     const gps = navigator.getGamepads ? navigator.getGamepads() : []; const gp = gps && [...gps].find(g => g && g.connected);

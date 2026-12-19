@@ -70,6 +70,7 @@ class Game {
     step(''); L.textContent = TEST ? 'PREST' : ''; this.state = 'title'; this.hud.fade(false);
     this.last = performance.now(); requestAnimationFrame(t => this.loop(t));
     if (TEST) this._testHook();
+    if (TEST && params.get('cp')) this.devStart(params.get('cp'));
   }
   newGame(intro) {
     this.audio.unlock(); clearSave(); $('title').classList.add('off'); this.scripts = []; this.skip = false;
@@ -80,6 +81,12 @@ class Game {
   continueGame() {
     this.audio.unlock(); const save = loadSave(); $('title').classList.add('off'); this.scripts = []; this.skip = false;
     this.level.start(save); this.setSky('day', 0); this.fx.clear(); this.state = 'play'; this.hud.show(true); this.cam.endCine(this.player); this.hud.toast('Kontrol-puntutik jarraitzen', 2);
+  }
+  /** Proba-modua (?test&cp=X): kontrol-puntu batetik zuzenean hasi, ikuskapen bisualerako. Ibilbide-bot-ak EZ du erabiltzen. */
+  devStart(cp) {
+    const order = ['A', 'B', 'C', 'C2', 'D', 'E', 'E2', 'E3'], n = order.indexOf(cp); if (n < 0) return;
+    const f = { gate: n >= 2, bridge: n >= 3, bridgeGone: n >= 4, figuresC: n >= 2, firstJoin: n >= 3, boar: n >= 5, plateau: n >= 6, menhirs: [n >= 7, n >= 7, false] };
+    $('title').classList.add('off'); this.level.start({ v: 1, cp, flags: f, flowers: [], placed: [] }); this.setSky('day', 0); this.state = 'play'; this.hud.show(true); this.cam.endCine(this.player);
   }
   pause(on) {
     if (on && this.state === 'play') { this.state = 'pause'; $('pause').classList.add('on'); $('pauseInfo').textContent = `Loreak: ${this.level.flowers.size}/${FLOWERS.length} · Denbora: ${fmt(this.level.time)}`; }
