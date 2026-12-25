@@ -28,7 +28,6 @@ button:hover,.button:hover{border-color:#ffa257}.accent{background:#ffa257;color
   <button id="helpButton" type="button" aria-expanded="false">ⓘ Laguntza</button>
   <button id="reloadButton" type="button">↻ Berrabiarazi</button>
   <button id="fullButton" class="accent" type="button">⛶ Pantaila osoa</button>
-  <a id="originalLink" class="button" href="https://fal-video-to-game.vercel.app/" target="_blank" rel="noopener noreferrer">Jatorrizkoa ↗</a>
  </nav>
 </header>
 <section id="stage" aria-label="Jokoaren leihoa"><div id="loading" role="status">Jokoa kargatzen…</div>
@@ -38,7 +37,7 @@ button:hover,.button:hover{border-color:#ffa257}.accent{background:#ffa257;color
 <p id="gameControls"><b>Jokatzeko:</b> Ikusi jokoaren aginduak.</p>
 <p><b>Euskararen egoera:</b> Nabigazioa eta testuzko hainbat mezu euskaratu dira. Jatorrizko jokoen irudi, audio eta 3Dko zenbait testu ingelesez izan daitezke. Kodea hemen artxibatu da; jatorrizko zerbitzaritik jasotzen dira falta diren irudi eta soinuak.</p>
 <p class="warn">⚠ Joko hauek batez ere teklatuarekin pentsatuak daude. Mugikorreko kontrolak ez daude joko guztietan bermatuta.</p>
-<p>Jokoak funtzionatzen ez badu, probatu <a id="fallback" target="_blank" rel="noopener noreferrer">jatorrizko bertsioa</a> edo begiratu <a id="code" target="_blank" rel="noopener noreferrer">iturburu-kodea</a>.</p>
+<p>Jokoak funtzionatzen ez badu, sakatu «Berrabiarazi» edo begiratu <a id="code" target="_blank" rel="noopener noreferrer">iturburu-kodea</a>.</p>
 <p>Jatorrizko egilea: Lovis Odin · MIT lizentzia · Euskaraz Games egokitzapen esperimentala.</p>
 </div>
 <footer class="panel"><p>Bilduma esperimentala · 31 joko · <a href="https://github.com/lovisdotio/video-to-game" target="_blank" rel="noopener noreferrer">Jatorrizko proiektua</a> · euskarazko egokitzapen partziala, 2026.</p><button id="nextButton" type="button">Hurrengo jokoa →</button></footer>
@@ -52,8 +51,7 @@ try{
  if(!game)throw new Error("Jokoa ez da aurkitu");
  document.title=game.title+" · Euskaraz Games";
  document.getElementById("gameTitle").textContent=game.title;document.getElementById("originalTitle").textContent=game.original+" · "+game.category;
- const original=document.getElementById("originalLink");original.href=game.originalUrl;
- document.getElementById("fallback").href=game.originalUrl;document.getElementById("code").href=game.source;
+ document.getElementById("code").href=game.source;
  frame.title=game.title;
  document.getElementById("gameControls").textContent=game.controlsEu || "Jokoaren aginduak pantailan ikus daitezke.";
  frame.addEventListener("load",()=>loading.classList.add("hidden"),{once:true});

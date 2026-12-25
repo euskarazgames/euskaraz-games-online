@@ -73,7 +73,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 /* =====================================================================
    STAINED GLASS — a tiny cloaked figure crosses a vast cathedral;
    only the coloured light thrown by the windows holds her weight.
-   Every image, texture and model comes from fal (see README.md).
+   Every image, texture and model lives in /assets.
    ===================================================================== */
 
 const Q = new URLSearchParams(location.search);
@@ -83,7 +83,7 @@ function showErr(e) { console.error(e); if (DEBUG) errBox.textContent += String(
 window.addEventListener('error', (e) => showErr(e.error || e.message));
 
 /* ---------------------------------------------------------------------
-   World constants (derived from the fal-generated wall panoramas:
+   World constants (derived from the wall panoramas:
    240 px per metre, 1264 px per bay, floor line at row 2582)
    --------------------------------------------------------------------- */
 const PXM = 240;
@@ -442,7 +442,7 @@ function surfaceLit(x, y, t) {
 }
 
 /* ---------------------------------------------------------------------
-   Wall (one textured quad per bay, panorama slices from fal)
+   Wall (one textured quad per bay, panorama slices)
    --------------------------------------------------------------------- */
 const wallTex = [texWallA, texWallB, texWallC, texWallD];
 wallTex.forEach((t) => { t.anisotropy = 8; t.generateMipmaps = true; });
@@ -521,7 +521,7 @@ floor.position.set((LEVEL_X0 + LEVEL_X1) / 2, 0, WALL_Z + FLOOR_D / 2);
 floor.receiveShadow = true;
 scene.add(floor);
 
-/* vault above the wall (fal texture): a sloped ceiling rising toward the camera */
+/* vault above the wall (texture): a sloped ceiling rising toward the camera */
 if (texVault) {
   texVault.wrapS = THREE.RepeatWrapping; texVault.anisotropy = 8;
   const x0 = LEVEL_X0 - 20, x1 = LEVEL_X1 + 20, period = 4 * BAY_W;
@@ -538,7 +538,7 @@ if (texVault) {
 }
 
 /* ---------------------------------------------------------------------
-   Props (fal image -> Meshy GLB)
+   Props (GLB)
    --------------------------------------------------------------------- */
 function prepModel(gltf, height, opts = {}) {
   if (!gltf) return null;
@@ -576,7 +576,7 @@ const pewModel = prepModel(glbPew, 1.05, { rough: 0.8 });
 const candleModel = prepModel(glbCandle, 1.9, { metal: 0.3, rough: 0.6 });
 const tombModel = prepModel(glbTomb, 1.2, { rough: 0.9, tint: 0xd8d0c4 });
 
-// find the candle tips on the generated chandelier mesh (peaks around the ring)
+// find the candle tips on the chandelier mesh (peaks around the ring)
 function candleTips(model, mode = 'ring') {
   if (!model) return [];
   model.updateMatrixWorld(true);
@@ -695,7 +695,7 @@ const lanternObjs = LANTERNS.map((L) => {
 });
 
 /* ---------------------------------------------------------------------
-   Sprites (fal sprite sheet: flame, glow, shard, ring)
+   Sprites (sprite sheet: flame, glow, shard, ring)
    --------------------------------------------------------------------- */
 function sheetTex(col, row, cols = 2, rows = 2) {
   if (!texSprites) return null;
@@ -773,7 +773,7 @@ const dustMat = new THREE.ShaderMaterial({
   fragmentShader: /* glsl */`
     uniform sampler2D uSprite; varying vec3 vC; varying float vA;
     void main(){
-      vec2 uv = vec2(0.5 + gl_PointCoord.x * 0.5, 1.0 - gl_PointCoord.y * 0.5);   // glow cell of the fal sprite sheet
+      vec2 uv = vec2(0.5 + gl_PointCoord.x * 0.5, 1.0 - gl_PointCoord.y * 0.5);   // glow cell of the sprite sheet
       vec3 g = texture2D(uSprite, uv).rgb;
       float a = dot(g, vec3(0.33));
       gl_FragColor = vec4(vC * a * vA * 1.4, 1.0);
@@ -826,7 +826,7 @@ function ring(x, y, col, dark = false, life = 0.9, size = 2.2) {
 }
 
 /* ---------------------------------------------------------------------
-   The heroine (fal image -> Meshy 7.1 -> Meshy auto-rig + 11 clips)
+   The heroine (rigged GLB + 11 clips)
    --------------------------------------------------------------------- */
 const hero = { x: poolCenter(0), y: 0, vx: 0, vy: 0, face: 1, ground: null, coyote: 0, buffer: 0, glide: 0, gliding: false,
   sinking: 0, dead: false, airT: 0, lastBay: -99, checkpoint: CHECKPOINTS[0] };
@@ -838,7 +838,7 @@ if (glbHero) {
   model.traverse((o) => {
     if (o.isMesh) {
       o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false;
-      // black cloak, white porcelain mask (the fal/Meshy texture is black with white mask islands):
+      // black cloak, white porcelain mask (the texture is black with white mask islands):
       // the texture doubles as an emissive mask so the face stays readable in the shadows, as in the video
       const m = o.material; m.roughness = 0.82; m.metalness = 0; m.color.setScalar(0.55);
       if (m.map) { m.emissiveMap = m.map; m.emissive = new THREE.Color(0.30, 0.29, 0.27); m.emissiveIntensity = 1; }
@@ -1036,7 +1036,7 @@ function resize() {
 addEventListener('resize', resize); resize();
 
 /* ---------------------------------------------------------------------
-   Audio (fal-generated music + sfx), WebAudio
+   Audio (music + sfx), WebAudio
    --------------------------------------------------------------------- */
 const audio = { ctx: null, buffers: {}, music: null, master: null, muted: false, glideGain: null };
 async function initAudio() {

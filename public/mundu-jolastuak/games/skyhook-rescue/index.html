@@ -236,7 +236,7 @@ function cellTex(base, cols, rows, idx) {
   return t;
 }
 function onLayer1(obj) { obj.traverse(o => o.layers.enable(1)); }
-// close-range grass detail on up-facing grassy texels (generated tileable meadow texture)
+// close-range grass detail on up-facing grassy texels (tileable meadow texture)
 function addGrassDetail(mat) {
   if (!A.grass || mat.userData.grass) return; mat.userData.grass = true;
   mat.onBeforeCompile = sh => {
@@ -675,7 +675,7 @@ class Particles {
 }
 
 function makeRain(count) {
-  // sheets of generated rain streaks (fx atlas cell 3), billboarded along the fall direction around the camera
+  // sheets of rain streaks (fx atlas cell 3), billboarded along the fall direction around the camera
   const base = new THREE.PlaneGeometry(1, 1); base.translate(0, 0.5, 0);
   const geo = new THREE.InstancedBufferGeometry();
   geo.setIndex(base.index); geo.setAttribute('position', base.attributes.position); geo.setAttribute('uv', base.attributes.uv);
@@ -1137,7 +1137,7 @@ class Member {
   reset() { if (this.obj.parent !== scene) scene.attach(this.obj); this.state = 'idle'; this.pos.copy(this.home); this.obj.visible = true; this.obj.position.copy(this.home); this.obj.rotation.set(0, this.yaw, 0); this.slot = -1; }
 }
 
-// ============================================================ meadow vegetation (fal-generated clumps, BiRefNet matte)
+// ============================================================ meadow vegetation (clumps, each with its matte)
 // atlas cells: 0 tall wild grass, 1 grass + daisies/buttercups, 2 leafy shrub, 3 dry golden grass (bottom-aligned, square cells)
 const TUFT_WIND = { value: new V3(1, 0, 0) }, TUFT_SWAY = { value: 0.12 };
 function tuftGeometry() {
@@ -1558,7 +1558,7 @@ function endGame(win, reason) {
   if (win) AU.play('horn', { vol: 0.8 });
 }
 
-// ============================================================ autopilot (attract mode / demo / AI copilot)
+// ============================================================ autopilot (attract mode / demo / CPU copilot)
 const AP = { phase: 'go' };
 function autopilotCenter(out) {
   const c = _v1.addVectors(ships[0].pos, ships[1].pos).multiplyScalar(0.5);
@@ -1995,7 +1995,7 @@ function updateDelivery(dt) {
 }
 
 function updateShips(dt, inputs) {
-  // AI assignment
+  // CPU assignment
   if (G.state === 'play' && !OPT.demo) {
     G.inputGrace = Math.max(0, (G.inputGrace || 0) - dt);
     for (let i = 0; i < 2; i++) if (inputs[i].lengthSq() > 0.01 && G.inputGrace <= 0) lastInput[i] = G.time;

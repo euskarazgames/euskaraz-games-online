@@ -149,7 +149,7 @@ async function loadAll() {
 }
 
 // ============================================================ level data
-// Pieces are fal-generated painted sprites. Solid ones get collision outlines extracted from their alpha.
+// Pieces are painted sprites. Solid ones get collision outlines extracted from their alpha.
 // x = centre x, w = world width; vertical placement by y (centre), top (walkable top surface at image u=ref) or rim (lowest edge at u=ref).
 const LEVEL = {
   bounds: { minX: -60, maxX: 60, minY: -15, maxY: 33, camMinX: -46, camMaxX: 46, camMinY: -2.5, camMaxY: 17.5 },
@@ -350,7 +350,7 @@ function buildPiece(p, idx) {
       addSeg(pa[0], pa[1], pb[0], pb[1], p.k, ccw);
     }
   }
-  // decorative underside for floor islands: a hanging dark-rock mass with snowy rim (fal overhang sprite)
+  // decorative underside for floor islands: a hanging dark-rock mass with snowy rim (overhang sprite)
   if (p.under) {
     const ot = A.overhang, oasp = ot.image.width / ot.image.height;
     const uw = w * 0.86, uh = uw / oasp;
@@ -359,7 +359,7 @@ function buildPiece(p, idx) {
     um.position.set(p.x + (p.fx ? 0.4 : -0.4), y - h * 0.15 - uh / 2, z - 0.25);
     world.add(um);
   }
-  // rock mass above ceiling pieces (tiled fal rock texture, soft sides)
+  // rock mass above ceiling pieces (tiled rock texture, soft sides)
   if (p.fill) {
     const fw = w * 0.97, fh = 34;
     const rt = A.rock.clone(); rt.needsUpdate = true; rt.repeat.set(fw / 8, fh / 8);
@@ -628,7 +628,7 @@ function updateSparks(dt) {
   }
 }
 
-// ============================================================ audio (fal-generated music & sfx)
+// ============================================================ audio (music & sfx)
 const AUDIO = { ctx: null, master: null, music: null, musicGain: null, buf: {}, started: false };
 const SOUNDS = { music: 'assets/music.mp3', flip: 'assets/sfx_flip.mp3', land: 'assets/sfx_land.mp3', chime: 'assets/sfx_chime.mp3', glass: 'assets/sfx_glass.mp3', step: 'assets/sfx_step.mp3', end: 'assets/sfx_end.mp3' };
 function audioInit() {

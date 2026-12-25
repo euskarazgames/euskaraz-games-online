@@ -7,7 +7,7 @@ export const PH = {
   HALF_W: 1.12, HEIGHT: 1.22, CATCH_R: 1.2,
 };
 
-// The spirit: Trellis GLB with procedural animation in the vertex shader
+// The spirit: GLB with procedural animation in the vertex shader
 // (no rig available: legs swing, cloak flutters / opens like wings when gliding).
 // Visual scale of the spirit (physics keep PH.HEIGHT): a touch bigger than life so it reads at
 // gameplay distance, like the hero of the reference video.

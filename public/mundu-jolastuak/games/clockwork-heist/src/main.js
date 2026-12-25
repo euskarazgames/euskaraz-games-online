@@ -120,7 +120,7 @@ window.EGMobileView(this.renderer,this.camera);
     const s = this.scene;
     s.background = new THREE.Color(0x2a2016);
     s.fog = new THREE.FogExp2(0x8a7452, 0.013);
-    // image-based lighting from the fal-generated panorama
+    // image-based lighting from the panorama
     const envTex = this.assets.tex.env || this.assets.tex.backplate;
     if (envTex) {
       envTex.mapping = THREE.EquirectangularReflectionMapping;

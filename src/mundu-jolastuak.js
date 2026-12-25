@@ -36,12 +36,6 @@ const ROUTES = {
 const GAME_IDS = new Set(Object.keys(ROUTES));
 const SOURCE_ORIGIN = "https://fal-video-to-game.vercel.app";
 const PREFIX = "/mundu-jolastuak/original/";
-class EuskaraHead {
-  element(el) { el.append('<script defer src="/mundu-jolastuak/euskara.js"></script>', { html: true }); }
-}
-class EuskaraLang {
-  element(el) { el.setAttribute("lang", "eu"); }
-}
 export async function handleMunduProxy(request) {
   const incoming = new URL(request.url);
   if (request.method !== "GET" && request.method !== "HEAD")
@@ -63,6 +57,11 @@ export async function handleMunduProxy(request) {
   } catch {
     return new Response("Jatorrizko zerbitzua ez dago erabilgarri.",{status:502});
   }
+  // Pages are never served from there: each game has its own here. Only pictures, models and sounds go through.
+  if (/text\/html/i.test(remote.headers.get("content-type") || "")) {
+    if (!remote.ok || !ROUTES[first]) return new Response("Not Found",{status:404,headers:{"access-control-allow-origin":"*"}});
+    return Response.redirect(new URL(LOCAL_GAMES_PREFIX + ROUTES[first] + "/index.html",incoming.origin).toString(),302);
+  }
   const responseHeaders = new Headers(remote.headers);
   for (const key of ["set-cookie","content-security-policy","x-frame-options","content-length","content-encoding","access-control-allow-origin"]) responseHeaders.delete(key);
   responseHeaders.set("access-control-allow-origin","*");
@@ -71,9 +70,6 @@ export async function handleMunduProxy(request) {
   responseHeaders.set("cache-control", remote.ok ? "public, max-age=300" : "no-store");
   const response = new Response(request.method==="HEAD" ? null : remote.body,
     {status:remote.status,statusText:remote.statusText,headers:responseHeaders});
-  const ctype = responseHeaders.get("content-type") || "";
-  if (request.method === "GET" && remote.ok && /text\/html/i.test(ctype))
-    return new HTMLRewriter().on("html",new EuskaraLang()).on("head",new EuskaraHead()).transform(response);
   return response;
 }
 

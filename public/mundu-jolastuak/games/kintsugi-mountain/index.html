@@ -773,7 +773,7 @@ function wallAt(x, y) {
 }
 function segAt(x) { return segs.find(s => x >= s.x && x <= s.x + SEG_W && s.heightAt(x) !== null); }
 
-// ---------------------------------------------------------------- monk (3D, rigged GLB from fal) + fallback
+// ---------------------------------------------------------------- monk (3D, rigged GLB) + fallback
 const TOON = (() => { const d = new Uint8Array([90, 170, 255]); const t = new THREE.DataTexture(d, 3, 1, THREE.RedFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true; return t; })();
 function outlineMaterial(width) {
   const m = new THREE.MeshBasicMaterial({ color: 0x17120f, side: THREE.BackSide });
@@ -1205,7 +1205,7 @@ function buildBody() {
   Game.bodyTop = topAt;
 }
 
-// ---------------------------------------------------------------- lanterns & altar (GLB from fal image-to-3D)
+// ---------------------------------------------------------------- lanterns & altar (GLB)
 function prepProp(gltf, height) {
   const m = gltf.scene.clone(true);
   m.updateMatrixWorld(true);

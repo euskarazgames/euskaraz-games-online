@@ -4,5 +4,5 @@ Height: 1.8 metres
 Materials: 1
 Arm extent: 0.4844
 Review: facial details, wrist deformation, hand contact, orientation, feet, shadows, mobile FPS.
-IMPORTANT: generated rig/weights are preliminary and not human-artist validated.
+IMPORTANT: the rig and its weights are a first pass, still to be gone over by hand.
 UV rebuild from GLB TEXCOORD_0: {"name":"lurra","vertices":15282,"triangles":14500,"uvOutOfRange":0,"unmatched":0,"nearLookups":0,"skinBytes":1248440,"primitives":1,"sourceVertices":15229}

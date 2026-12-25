@@ -85,9 +85,8 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 /* =====================================================================================
    BELL TOWER: a bell-ringer swings on long ropes inside a pastel bell tower.
-   Every visual asset (sky, rainbow sky, tower storeys, hills, foliage, clouds, leaves,
-   glow, paper, rope, beam, scarf, bells GLB, rigged girl GLB) and every sound was
-   generated with fal (see README.md).
+   In /assets: the pictures (sky, rainbow sky, tower storeys, hills, foliage, clouds, leaves,
+   glow, paper, rope, beam, scarf, bells GLB, rigged girl GLB) and every sound.
    ===================================================================================== */
 
 const QS = new URLSearchParams(location.search);
@@ -95,7 +94,7 @@ const AUTO = QS.has('auto');                 // skip the title (testing / screen
 const START_LEVEL = Math.min(3, +(QS.get('level') || 0));
 const A = 'assets/';
 
-// ---------- world layout (measured on the generated images) ----------
+// ---------- world layout (measured on the images) ----------
 const TIER_W = 20, TIER_H = 17.79;                // storey image 20x20 units, stacked every 17.79
 const OPEN_HALF = 5.08;                            // half width of the arch opening
 const BEAM_Y = 11.6;                               // beam / rope anchor height inside a storey
@@ -522,7 +521,7 @@ function updateSparks(dt) {
   g.attributes.position.needsUpdate = g.attributes.aLife.needsUpdate = g.attributes.aSize.needsUpdate = g.attributes.aCol.needsUpdate = true;
 }
 
-// ---------- audio (all sounds generated with fal) ----------
+// ---------- audio ----------
 const AudioSys = {
   ctx: null, master: null, sfx: null, musicGain: null, windGain: null, verb: null, buffers: {}, muted: false, started: false,
   init() {
@@ -659,7 +658,7 @@ async function build() {
   }
 
   // --- the tower ---
-  // warm sandstone like the video (the generated storeys lean pink)
+  // warm sandstone like the video (the storeys lean pink)
   if (T.base) layer(T.base, BASE_W, BASE_H, 0, BASE_TOP - BASE_H / 2, 0.06, { order: 2, tint: 0xffeedd });
   for (let i = 0; i < 3; i++) {
     const m = layer(T.tier, TIER_W, TIER_W, 0, i * TIER_H + TIER_W / 2, -0.03 * i, { order: 2 - i * 0.1, lightAmt: 0.55,
@@ -691,13 +690,13 @@ async function build() {
   putFol(2, 3.4, -8.4, TIER_H + 18.35, 0.35, { order: 6 }); putFol(3, 3.0, 8.9, 2 * TIER_H + 18.3, 0.35, { flip: true, order: 6 });
   putFol(0, 3.2, 8.6, TIER_H + 18.2, 0.35, { flip: true, order: 6 });
 
-  // sun haze in the upper left (generated glow texture, stretched)
+  // sun haze in the upper left (glow texture, stretched)
   if (T.glow) {
     const sunMat = new THREE.SpriteMaterial({ map: T.glow, color: 0xffe2b8, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.32 });
     const s = new THREE.Sprite(sunMat); s.scale.set(140, 140, 1); s.renderOrder = -900; scene.add(s); world.sunHaze = s;
   }
 
-  // --- rope materials (generated rope texture) ---
+  // --- rope materials (rope texture) ---
   world.ropeMat = new THREE.MeshBasicMaterial({ map: T.rope, transparent: true, alphaTest: 0.08, color: 0xffffff, side: THREE.DoubleSide });
   world.goldMat = new THREE.MeshBasicMaterial({ map: T.rope, transparent: true, alphaTest: 0.08, color: 0xffd98a, side: THREE.DoubleSide });
   // --- bells ---
@@ -840,7 +839,7 @@ function updateBells(dt, t) {
   }
 }
 
-// ---------- the girl (rigged GLB generated with fal: Meshy image-to-3D + rigging + animation library) ----------
+// ---------- the girl (rigged GLB with its animation library) ----------
 const G_OBJ = { pivot: null, model: null, mixer: null, actions: {}, current: null, hands: [], neck: null, yaw: 0, lag: 0, scarf: null, scarfPts: [], scarfOld: [] };
 function setupGirl() {
   G_OBJ.pivot = new THREE.Group(); scene.add(G_OBJ.pivot);
@@ -874,7 +873,7 @@ function setupGirl() {
   });
   G_OBJ.hands = G_OBJ.hands.slice(0, 2);
   playAnim('hang', 0);
-  // flowing scarf (generated scarf texture on a verlet ribbon)
+  // flowing scarf (scarf texture on a verlet ribbon)
   if (T.scarf) {
     const mat = new THREE.MeshBasicMaterial({ map: T.scarf, transparent: true, side: THREE.DoubleSide, depthWrite: false });
     G_OBJ.scarf = new Ribbon(10, 0.5, mat, 0.0);

@@ -389,7 +389,7 @@ const waterMat = new THREE.ShaderMaterial({
       float dist = length(toP);
       vec3 V = toP / dist;
       vec2 w = vWorld.xz;
-      // ---- normals: geometry + two scrolling detail layers (fal ripple texture)
+      // ---- normals: geometry + two scrolling detail layers (ripple texture)
       vec3 n1 = texture2D(uNrm, w * 0.043 + vec2(0.011, 0.019) * uTime).xyz * 2.0 - 1.0;
       vec3 n2 = texture2D(uNrm, w * vec2(0.11, 0.07) + vec2(-0.027, 0.041) * uTime).xyz * 2.0 - 1.0;
       vec2 nd = n1.xy * 0.7 + n2.xy * 0.3;
@@ -496,7 +496,7 @@ function bakeEnv() {
 }
 
 // ============================================================================
-//  Particles (instanced billboards using the fal spray sheet)
+//  Particles (instanced billboards using the spray sheet)
 // ============================================================================
 class FX {
   constructor(max, map, { additive = false, lit = true } = {}) {
@@ -627,7 +627,7 @@ trail.frustumCulled = false; trail.renderOrder = 4;
 scene.add(trail);
 
 // ============================================================================
-//  Lightning (fal bolt atlas)
+//  Lightning (bolt atlas)
 // ============================================================================
 const boltGeo = new THREE.PlaneGeometry(1, 1); boltGeo.translate(0, 0.5, 0);
 function makeBoltMat() {
@@ -686,7 +686,7 @@ const TAIL_LOCAL = new THREE.Vector3(0, 0.05, 0.95);
 function setupSurfer() {
   const src = models.surfer; if (!src) return;
   const m = src;
-  // nose of the Meshy model points (0.381, 0, 0.924); rotate it to -Z, right side to +X
+  // nose of the model points (0.381, 0, 0.924); rotate it to -Z, right side to +X
   const pivot = new THREE.Group();
   m.position.set(-0.068, 0.72, 0.006);
   pivot.add(m);
@@ -713,7 +713,7 @@ function setupSurfer() {
 }
 
 // ============================================================================
-//  Props (fal 3D buoys & rocks) and energy orbs
+//  Props (3D buoys & rocks) and energy orbs
 // ============================================================================
 const orbs = [], props = [];
 const orbMat = new THREE.SpriteMaterial({ map: T.orb, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, color: 0x9ff6ff });
@@ -751,7 +751,7 @@ function spawnProp(type, z, dNorm, s) {
 }
 
 // ============================================================================
-//  Audio (fal-generated music & sfx, optional)
+//  Audio (music & sfx, optional)
 // ============================================================================
 const AudioCtx = window.AudioContext || window.webkitAudioContext;
 const audio = { ctx: null, buf: {}, master: null, music: null, musicGain: null, oceanGain: null, started: false };

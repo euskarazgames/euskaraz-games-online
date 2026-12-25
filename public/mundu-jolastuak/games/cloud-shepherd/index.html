@@ -184,7 +184,7 @@ function onResize() {
 addEventListener('resize', onResize);
 
 // =====================================================================
-//  Asset loading (every visual asset below was generated with fal)
+//  Asset loading
 // =====================================================================
 const MODEL_FILES = {
   shepherd: 'shepherd', crook: 'crook', sheep: 'sheep', cloud: 'cloud', pine: 'pine', treeY: 'tree_yellow',
@@ -418,7 +418,7 @@ function buildRim(outline, nrm, rows) {
 const rimMat = new THREE.MeshBasicMaterial({ color: 0xf7fcff, vertexColors: true, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
 
 // =====================================================================
-//  Particles (fal-generated sprite atlas, premultiplied on black)
+//  Particles (sprite atlas, premultiplied on black)
 // =====================================================================
 class FX {
   constructor(tex, max = 5000) {
@@ -527,7 +527,7 @@ function groundAt(x, z) { let h = 0; for (const isl of islands) { const v = isl.
 //  Build the world
 // =====================================================================
 function buildWorld() {
-  // ---- image-based ambient from a fal-generated sky panorama
+  // ---- image-based ambient from a sky panorama
   if (T.pano) {
     T.pano.mapping = THREE.EquirectangularReflectionMapping;
     const pm = new THREE.PMREMGenerator(renderer);

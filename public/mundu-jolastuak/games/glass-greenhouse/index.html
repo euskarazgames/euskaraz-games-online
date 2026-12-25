@@ -949,7 +949,7 @@ const fl = (idx, scale = 1) => FLOWER_H[idx % 8] * scale;
 
 const stairs = [];
 function buildStairs() {
-  // prototype step from the fal 3D model
+  // prototype step from the 3D model
   const proto = A.step.scene; proto.updateMatrixWorld(true);
   let mesh = null; proto.traverse((o) => { if (o.isMesh && !mesh) mesh = o; });
   const g = mesh.geometry.clone(); g.applyMatrix4(mesh.matrixWorld); g.computeBoundingBox();
@@ -1177,7 +1177,7 @@ function buildSeeds() {
 }
 
 // =====================================================================================
-// Robot (fal 3D model + procedural skeleton)
+// Robot (3D model + procedural skeleton)
 // =====================================================================================
 let robot;
 function buildRobot() {

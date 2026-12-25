@@ -345,7 +345,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { SimplifyModifier } from 'three/addons/modifiers/SimplifyModifier.js';
 
 // =====================================================================================
-//  KITE RIDER — WebGL (three.js r160). Every visual asset was generated with fal.ai.
+//  KITE RIDER — WebGL (three.js r160).
 // =====================================================================================
 const W = window.WORLD;
 const Q = new URLSearchParams(location.search);
@@ -490,7 +490,7 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(10000, 48, 24), skyMat);
 sky.renderOrder = -100; sky.frustumCulled = false;
 scene.add(sky);
 
-// ------------------------------------------------------------------ clouds (fal sprites)
+// ------------------------------------------------------------------ clouds (sprites)
 const cloudGroup = new THREE.Group();
 scene.add(cloudGroup);
 const clouds = [];
@@ -522,7 +522,7 @@ function updateClouds(dt, camPos) {
   }
 }
 
-// ------------------------------------------------------------------ distant mountain ranges (fal panorama strip, chroma-keyed)
+// ------------------------------------------------------------------ distant mountain ranges (panorama strip, chroma-keyed)
 // A ring around the camera at 6 km, drawn after the clouds (so low clouds sit behind the ranges) and under the terrain.
 // The strip holds three ranges: a faint far one (upper band, shifted sideways so its peaks do not echo the others),
 // a pale blue one and a blue-green one; mirrored repeat makes the ring seamless.
@@ -716,7 +716,7 @@ function onChunk(d) {
 }
 function terrainReady() { for (const k of wanted.keys()) if (!chunks.has(k)) return false; return wanted.size > 0; }
 
-// ------------------------------------------------------------------ vegetation & houses (fal GLBs, instanced)
+// ------------------------------------------------------------------ vegetation & houses (GLBs, instanced)
 const PROPS = [];     // index = type: {geo, mat, size, sink}
 const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _p = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
 function buildProps(arr, L) {
@@ -749,7 +749,7 @@ function buildProps(arr, L) {
   return out;
 }
 
-// ------------------------------------------------------------------ wind turbines (fal GLBs, instanced)
+// ------------------------------------------------------------------ wind turbines (GLBs, instanced)
 const TURB = { towerGeo: null, rotorGeo: null, towerMat: null, rotorMat: null, hub: new THREE.Vector3(0, 0.96, 0.08), H: 74, R: 33 };
 let towerIM = null, rotorIM = null, towerShadow = null, rotorShadow = null;
 const MAXT = 520;
@@ -759,7 +759,7 @@ function prepTurbineAssets(towerG, rotorG) {
   if (towerG) {
     const { geo, map } = flattenGLB(towerG);
     const p = geo.attributes.position;
-    // Tripo reconstructed the tower from a 3/4 view: straighten the leaning shaft, slim it and shorten the nacelle.
+    // The tower was modelled from a 3/4 view: straighten the leaning shaft, slim it and shorten the nacelle.
     const axisX = (y) => 0.232 - 0.195 * (y + 0.49);
     const topAxis = axisX(0.33), zc = 0.045;
     for (let i = 0; i < p.count; i++) {
@@ -1122,7 +1122,7 @@ function prepKite(kiteG, kiteTex) {
   const bb = geo.boundingBox;
   for (let i = 0; i < p.count; i++) {
     const gx = p.getX(i), gy = p.getY(i), gz = p.getZ(i);
-    // planar UV from the crisp fal top-down design (kite bbox in that image: x 29..2018, y 278..1922 of 2048)
+    // planar UV from the crisp top-down design (kite bbox in that image: x 29..2018, y 278..1922 of 2048)
     const u = (29 + ((gz - bb.min.z) / (bb.max.z - bb.min.z)) * 1989) / 2048;
     const v = 1 - (1922 - ((gy - bb.min.y) / (bb.max.y - bb.min.y)) * 1644) / 2048;
     uv[i * 2] = u; uv[i * 2 + 1] = v;
@@ -1169,7 +1169,7 @@ function prepKite(kiteG, kiteTex) {
 }
 const kiteTime = { value: 0 };
 
-// --- girl (Meshy rigged GLB): procedural surf pose + 2-bone leg IK
+// --- girl (rigged GLB): procedural surf pose + 2-bone leg IK
 function prepGirl(girlG) {
   if (!girlG) return;
   const root = girlG.scene;
@@ -1466,7 +1466,7 @@ const waterMat = new THREE.ShaderMaterial({
         if (tW < sceneDist) {
           vec3 P = uCamPos + rd * tW;
           float viewZ = dot(P - uCamPos, uCamFwd);
-          // ripples (fal water texture as a height field)
+          // ripples (water texture as a height field)
           float e = 0.35;
           float h0 = wh(P.xz), hx = wh(P.xz + vec2(e, 0.0)), hz = wh(P.xz + vec2(0.0, e));
           float nk = mix(0.52, 0.15, smoothstep(25.0, 500.0, tW));   // calm, glassy lake like the video
@@ -1593,7 +1593,7 @@ const FAR_LAYER = 2;     // far vegetation: main view only (not in reflections)
 const SHADOW_LAYER = 3;  // invisible shadow-only proxies (colorWrite off)
 const clipPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0.05);
 
-// ------------------------------------------------------------------ audio (fal generated)
+// ------------------------------------------------------------------ audio
 const AUDIO = { ctx: null, buffers: {}, music: null, wind: null, spray: null, master: null, started: false };
 const SFX_FILES = { music: 'assets/music.mp3', wind: 'assets/sfx_wind.mp3', spray: 'assets/sfx_spray.mp3', gate: 'assets/sfx_gate.mp3', chime: 'assets/sfx_chime.mp3', crash: 'assets/sfx_crash.mp3', boost: 'assets/sfx_boost.mp3', splash: 'assets/sfx_splash.mp3' };
 const audioData = {};

@@ -21,10 +21,10 @@ a{color:#ffbf91}footer{max-width:1240px;padding:8px 20px 30px;margin:auto;font-s
 <main>
 <section id="canvas"><div id="message">3D eredua kargatzen…</div></section>
 <aside>
-<div class="mark">QA · FAL → BLENDER</div><h1>Pilotari berriak</h1>
+<div class="mark">QA · 3D EREDUAK</div><h1>Pilotari berriak</h1>
 <p>Benetako jokorako behin-behineko 3D ereduak. Hau ikuskatzaile bat da, ez jokoaren ordezkoa.</p>
 <div id="players"></div>
-<img id="source" alt="Pilota 3D modeling reference">
+<img id="source" alt="Pilotariaren argazkia">
 <p><b>Kontrolak:</b> arrastatu biratzeko, atximur egin zoomerako.</p>
 <p id="stats">Ile, aurpegi, bost hatz, besoen eta hanken proportzioak egiaztatu. Eskuz berrikusi behar dira hezurrak eta pisuak.</p>
 </aside>
@@ -35,10 +35,10 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 const C=[
- {id:'jon',name:'JON',src:'https://v3b.fal.media/files/b/0ab2d728/QvHGVVAMfXwCBusYV7Eb5_58v0YDwC.png'},
- {id:'lurra',name:'A. LURRA',src:'https://v3b.fal.media/files/b/0ab2d782/mK9GnBwOvaKVoxdr5B9n4_DE1p8Lnb.png'},
- {id:'harri',name:'X. HARRI',src:'https://v3b.fal.media/files/b/0ab2d782/2ZGCzekgWYsfCV7BFkTH-_V4l4GlDi.png'},
- {id:'mendibe',name:'U. MENDIBE',src:'https://v3b.fal.media/files/b/0ab2d782/pAQ9QR518J4QM_lv8N2hQ_8SPDbzNt.png'}
+ {id:'jon',name:'JON',src:'jon.webp'},
+ {id:'lurra',name:'A. LURRA',src:'lurra.webp'},
+ {id:'harri',name:'X. HARRI',src:'harri.webp'},
+ {id:'mendibe',name:'U. MENDIBE',src:'mendibe.webp'}
 ];
 const canvas=document.getElementById('canvas'), msg=document.getElementById('message'), stats=document.getElementById('stats');
 const scene=new THREE.Scene();scene.background=new THREE.Color('#10202f');

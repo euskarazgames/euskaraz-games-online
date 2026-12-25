@@ -1,4 +1,4 @@
-// Shared materials built from the fal-generated textures, plus a few geometry helpers.
+// Shared materials built from the textures, plus a few geometry helpers.
 import * as THREE from 'three';
 
 let T = null;

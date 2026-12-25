@@ -113,7 +113,7 @@ Object.assign(translations,{
   "haul":"tiratu","ease":"askatu","brace":"orientatu",
   "MANTA SURGE":"MANTA-BULTZADA",
   "RAISING THE CORAL…":"KORALA ALTXATZEN…",
-  "you steer · AI works the ropes":"zuk gidatzen duzu · IAk sokak erabiltzen ditu",
+  "you steer · the CPU works the ropes":"zuk gidatzen duzu · makinak sokak erabiltzen ditu",
   "one keyboard · two sailors":"teklatu bat · bi marinel",
   "turn the wheel":"biratu lema","heave together (surge)":"tiratu elkarrekin (bultzada)",
   "haul — open the manta sails":"tiratu — ireki belak",

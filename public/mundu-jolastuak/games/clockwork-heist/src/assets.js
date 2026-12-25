@@ -1,4 +1,4 @@
-// Loads every fal-generated asset (textures, GLB models, audio) with a progress callback.
+// Loads every asset (textures, GLB models, audio) with a progress callback.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 

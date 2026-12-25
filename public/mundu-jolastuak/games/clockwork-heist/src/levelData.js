@@ -111,7 +111,7 @@ export const LEVEL = {
 };
 
 // ---------------------------------------------------------------------------
-// Bot route. AI thieves walk with the same physics as players and use a
+// Bot route. CPU thieves walk with the same physics as players and use a
 // scripted, always-successful arc for edges flagged `jump`.
 //   surf: id of the gear/slab/mover/bob/bridge the node sits on (y read live)
 //   rel: x relative to a moving surface's centre

@@ -74,7 +74,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 /* =====================================================================
    MIRROR SEA — a boy walks barefoot across an endless mirror-calm sea at dawn.
    Each step sends ripples that reveal watercolor memories beneath the surface.
-   Every image / model / sound in assets/ was generated with fal.
+   Every image / model / sound lives in assets/.
    ===================================================================== */
 
 const Q = new URLSearchParams(location.search);
@@ -833,7 +833,7 @@ function updateRipples(dt) {
   ripMesh.count = n; ripMesh.instanceMatrix.needsUpdate = true; ripAttr.needsUpdate = true;
 }
 
-// ---------------------------------------------------------------- audio (WebAudio, all clips generated with fal)
+// ---------------------------------------------------------------- audio (WebAudio)
 const AUD = { ctx: null, ready: null, bufs: {}, master: null, musicBus: null, amb: null, muted: false, started: false, nextMusic: 0 };
 const AUDIO_FILES = { music: 'music.mp3', ambience: 'ambience.mp3', step: 'step.mp3', splash: 'splash.mp3', chime: 'chime.mp3', bark: 'bark.mp3', bloom: 'bloom.mp3' };
 function audioInit() {                      // created on the first user gesture; every caller waits for the same decode

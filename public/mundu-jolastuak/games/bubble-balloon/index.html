@@ -445,7 +445,7 @@ vec3 skyColor(vec3 d){
   return c;
 }`;
 function fogUniforms() { return THREE.UniformsUtils.clone(THREE.UniformsLib.fog); }
-// per-material albedo grade (saturation + tint applied to the texture), to bring the generated
+// per-material albedo grade (saturation + tint applied to the texture), to bring the
 // textures onto the video's restrained palette without touching the source images
 function gradeMap(m, sat, mul, key) {
   const prev = m.onBeforeCompile;

@@ -684,7 +684,7 @@ const K = {
   pour: () => keys.has('KeyJ') || keys.has('ShiftLeft') || keys.has('ShiftRight') || keys.has('KeyX') || keys.has('KeyE') || (started && mouseDown),
 };
 
-// ---------------------------------------------------------------- robot (fal-generated rigged GLB + fal-generated can GLB)
+// ---------------------------------------------------------------- robot (rigged GLB + can GLB)
 function stripRootMotion(clip, keepY = true) {
   for (const tr of clip.tracks) {
     if (/Hips\.position$/.test(tr.name)) {
@@ -1234,7 +1234,7 @@ function buildStalk() {
 }
 
 function buildDecor() {
-  // foreground: dark arcade frames, hanging ivy, broken slabs, lamps, rubble (all fal sprites)
+  // foreground: dark arcade frames, hanging ivy, broken slabs, lamps, rubble (all sprites)
   const dark = 0x3a3f42;
   const arcadeAt = [0.4, 97, 191];
   for (const x of arcadeAt) {
@@ -1400,7 +1400,7 @@ async function init() {
 
   rng = mulberry32(20261012);
   const sky = buildSky();
-  // background city layers (fal-painted facades), from far to near
+  // background city layers (painted facades), from far to near
   buildLayer({ x0: -70, x1: 290, z: -78, zJit: 4, y: -16, yJit: 3, hMin: 44, hMax: 62, gapP: 0.35, gapMin: 2, gapMax: 10, fog: 1.0, haze: 0.62, wash: 0.5, order: -90, tint: 0xf4f1ec });
   buildLayer({ x0: -40, x1: 250, z: -34, zJit: 2, y: -8, yJit: 2, hMin: 21, hMax: 29, gapP: 0.3, gapMin: 1, gapMax: 6, fog: 1.0, haze: 0.42, wash: 0.8, order: -80, tint: 0xf2efea });
   buildLayer({ x0: -22, x1: 228, z: -9.5, zJit: 1.2, y: -3.5, yJit: 1.2, hMin: 11.0, hMax: 15.0, gapP: 0.5, gapMin: 1.5, gapMax: 6, fog: 1, haze: 0.2, wash: 1, order: -70, tint: 0xffffff });

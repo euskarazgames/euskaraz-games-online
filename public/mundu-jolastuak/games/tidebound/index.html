@@ -54,7 +54,7 @@
   #p1 { left: 18px; }
   #p2 { right: 18px; }
   #trim { display: block; width: 150px; height: 84px; margin: 2px auto 4px; }
-  .role.ai h4::after { content: ' · AI'; color: var(--orange); }
+  .role.ai h4::after { content: ' · CPU'; color: var(--orange); }
   #msg { position: fixed; left: 50%; top: 24%; transform: translate(-50%, -50%); text-align: center; pointer-events: none;
     font-family: 'Cinzel', serif; font-weight: 900; font-size: 44px; letter-spacing: .04em; color: #fff; opacity: 0; transition: opacity .25s;
     text-shadow: 0 3px 18px rgba(0,0,0,.55), 0 0 24px rgba(111,246,255,.45); white-space: nowrap; }
@@ -131,7 +131,7 @@
   <div id="tagline">A TWO-SAILOR STORM REGATTA</div>
   <div id="loading"><div class="bar"><i id="loadFill"></i></div><p id="loadTxt">RAISING THE CORAL…</p></div>
   <div id="modes" class="hidden">
-    <div class="mode" data-mode="1"><kbd>1</kbd><b>Solo</b><span>you steer · AI works the ropes</span></div>
+    <div class="mode" data-mode="1"><kbd>1</kbd><b>Solo</b><span>you steer · the CPU works the ropes</span></div>
     <div class="mode" data-mode="2"><kbd>2</kbd><b>Co-op</b><span>one keyboard · two sailors</span></div>
   </div>
   <div id="controls" class="hidden">
@@ -157,9 +157,9 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 // =====================================================================
 const QS = new URLSearchParams(location.search);
 const AUTO = QS.get('auto');               // '1' | '2'  -> skip title
-const SIM = parseFloat(QS.get('sim') || '0'); // fast-forward seconds of AI-driven race (screenshots)
+const SIM = parseFloat(QS.get('sim') || '0'); // fast-forward seconds of CPU-driven race (screenshots)
 const CAMQ = QS.get('cam');                // debug camera presets
-const AIP1 = QS.has('aip1');               // AI also steers (attract / tests)
+const AIP1 = QS.has('aip1');               // CPU also steers (attract / tests)
 
 const A = {
   hull: 'assets/hull.glb',
@@ -195,7 +195,7 @@ const A = {
   },
 };
 
-// sky panorama mapping (measured on the generated image): 180deg wide, mirrored behind
+// sky panorama mapping (measured on the image): 180deg wide, mirrored behind
 const SKY_E0 = -4.2 * Math.PI / 180, SKY_E1 = 72.2 * Math.PI / 180;
 const SUN_AZ = 44.8 * Math.PI / 180, SUN_EL = 28.6 * Math.PI / 180;   // to the right of +Z
 const SUN_DIR = new THREE.Vector3(-Math.sin(SUN_AZ) * Math.cos(SUN_EL), Math.sin(SUN_EL), Math.cos(SUN_AZ) * Math.cos(SUN_EL)).normalize();
@@ -370,7 +370,7 @@ const skyMat = new THREE.ShaderMaterial({
       // storm darkening + desaturation
       float l = dot(c, vec3(0.299, 0.587, 0.114));
       c = mix(c, vec3(l) * vec3(0.78, 0.86, 0.95), uDark * 0.45) * (1.0 - uDark * 0.35);
-      // warm sun bloom kick (the generated sun hides behind clouds)
+      // warm sun bloom kick (the painted sun hides behind clouds)
       float sd = max(dot(d, uSunDir), 0.0);
       c += vec3(1.0, 0.86, 0.62) * (pow(sd, 900.0) * 3.0 + pow(sd, 60.0) * 0.18) * (1.0 - uDark * 0.7);
       // lightning flash
@@ -462,7 +462,7 @@ const oceanMat = new THREE.ShaderMaterial({
       vec3 toCam = cameraPosition - vWorld;
       float dist = length(toCam);
       vec3 V = toCam / dist;
-      // detail normals (two scrolling layers of the generated ripple map)
+      // detail normals (two scrolling layers of the ripple map)
       vec2 w = normalize(uWind);
       vec2 uv1 = vWorld.xz * 0.055 + w * uTime * 0.045;
       vec2 uv2 = vWorld.xz * 0.016 + vec2(-w.y, w.x) * uTime * 0.018;
@@ -588,7 +588,7 @@ function updateWake(dt, cx, cz) {
 }
 
 // =====================================================================
-//  PARTICLES (spray / mist / sparks)  — billboards with the generated spray sprite
+//  PARTICLES (spray / mist / sparks)  — billboards with the spray sprite
 // =====================================================================
 class Particles {
   constructor(max, tex, { additive = false, color = 0xffffff, sizeK = 1 } = {}) {
@@ -867,7 +867,7 @@ class WingMesh {
   }
 }
 
-// ---------- tiny 2-bone IK on the generated rigs (works whatever the bone axes are)
+// ---------- tiny 2-bone IK on the rigs (works whatever the bone axes are)
 const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3(), _q1 = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _q3 = new THREE.Quaternion();
 function aimBone(bone, child, target) {
   bone.updateWorldMatrix(true, false);
@@ -979,7 +979,7 @@ class ShipRig {
     this.wheelPivot.position.set(0, SHIP.deckY + 1.08, -2.15);
     this.root.add(this.wheelPivot);
     if (wheelTemplate) { this.wheel = wheelTemplate.clone(); this.wheelPivot.add(this.wheel); }
-    // wooden helm post under the wheel (fal wood texture)
+    // wooden helm post under the wheel (wood texture)
     const post = new THREE.Mesh(new THREE.BoxGeometry(0.26, 1.12, 0.3), new THREE.MeshStandardMaterial({ map: TEX.wood || null, color: TEX.wood ? 0xffffff : 0x5a3b22, roughness: 0.8 }));
     post.position.set(0, SHIP.deckY + 0.5, -2.02); post.castShadow = true; post.receiveShadow = true;
     this.root.add(post);
@@ -1088,7 +1088,7 @@ function setRopeLocal(mesh, a, b) {
 }
 
 // =====================================================================
-//  BOATS (physics + AI)
+//  BOATS (physics + CPU sailors)
 // =====================================================================
 const boats = [];
 class Boat {
@@ -1255,7 +1255,7 @@ function buildCourse() {
       else { buoy = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 1.1, 3.2, 12), new THREE.MeshStandardMaterial({ color: 0xd06a4c })); }
       const s = g.final ? 1.7 : 1.0;
       buoy.scale.multiplyScalar(s);
-      if (TEX.orb) {   // glowing crystal lantern on top of the generated buoy
+      if (TEX.orb) {   // glowing crystal lantern on top of the buoy
         const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: TEX.orb, color: 0x9ffcff, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false }));
         glow.scale.setScalar(3.4); glow.position.y = 3.85; buoy.add(glow); buoy.userData.glow = glow;
       }
@@ -2144,7 +2144,7 @@ async function boot() {
   if (islandG) {
     islandTemplate = prepTemplate(islandG, { castShadow: false });
     islandTemplate.userData.bbox = new THREE.Box3().setFromObject(islandTemplate);
-    // lantern = highest vertex of the generated lighthouse
+    // lantern = highest vertex of the lighthouse
     let top = null; const v = new THREE.Vector3();
     islandTemplate.updateWorldMatrix(true, true);
     islandTemplate.traverse((o) => { if (!o.isMesh) return; const pa = o.geometry.attributes.position;
@@ -2152,7 +2152,7 @@ async function boot() {
     islandTemplate.userData.top = top;
   }
 
-  // environment lighting from the generated sky
+  // environment lighting from the sky
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envScene = new THREE.Scene();
   const envSky = new THREE.Mesh(new THREE.SphereGeometry(100, 48, 24), skyMat);
@@ -2194,7 +2194,7 @@ async function boot() {
   $('controls').classList.remove('hidden');
   if (AUTO) startRace(parseInt(AUTO, 10));
   if (SIM > 0) {
-    // deterministic fast-forward for screenshots (AI on both roles)
+    // deterministic fast-forward for screenshots (CPU on both roles)
     const dt = 1 / 30;
     for (let t = 0; t < SIM; t += dt) { step(dt); updateFX(dt); if (msgTimer > 0) msgTimer -= dt; }
   }

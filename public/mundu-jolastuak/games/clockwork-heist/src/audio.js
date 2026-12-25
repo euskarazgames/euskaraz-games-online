@@ -1,4 +1,4 @@
-// WebAudio playback of the fal-generated music + sound effects (stereo-panned by screen position).
+// WebAudio playback of the music + sound effects (stereo-panned by screen position).
 export class Sound {
   constructor(raw) {
     this.raw = raw || {};

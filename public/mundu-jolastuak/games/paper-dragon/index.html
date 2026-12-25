@@ -681,7 +681,7 @@ function buildCourse(seed) {
   C.total = C.leaves.length;
 }
 // ============================================================================
-// Model analysis (collision metrics measured from the generated meshes)
+// Model analysis (collision metrics measured from the meshes)
 // ============================================================================
 function analyzeModels() {
   // arch: opening underside and top at the centre of the span, thickness along the opening axis
@@ -727,7 +727,7 @@ function rimPatch(mat, color, power = 3.0) {
   mat.customProgramCacheKey = () => prevKey() + '|rim' + power;
   return mat;
 }
-// STYLE: repaint a generated texture toward the video's palette. The texel keeps its light/dark pattern
+// STYLE: repaint a texture toward the video's palette. The texel keeps its light/dark pattern
 // (con = how much of it) but its colour is pulled to a target albedo (keep = how much original colour survives).
 function texMean(tex) {
   try {
@@ -767,12 +767,12 @@ const PAL = {
   grass: 0xd8ae52, rock: 0x6f6655, stone: 0x8e8470, leaf: 0xf6cc4c, bark: 0xe9e5dc,
 };
 function makeMaterials() {
-  // STYLE: every generated texture is repainted toward the video's palette (see PAL)
+  // STYLE: every texture is repainted toward the video's palette (see PAL)
   MAT.grass = paintPatch(new THREE.MeshStandardMaterial({ map: A.grass, roughness: 1 }), { target: PAL.grass, keep: 0.35, con: 1.45, sat: 0.8 });
   MAT.rock = paintPatch(new THREE.MeshStandardMaterial({ map: A.rock, roughness: 1, flatShading: true, vertexColors: true }), { target: PAL.rock, keep: 0.2, con: 0.5 });
   MAT.grass.vertexColors = true;
   MAT.bark = new THREE.MeshStandardMaterial({ map: A.bark, color: PAL.bark, roughness: 0.9 });
-  // generated models
+  // models
   for (const k of ['boulder', 'arch', 'spire']) { A[k].mat.color.setRGB(1, 1, 1); paintPatch(A[k].mat, { target: PAL.stone, keep: k === 'arch' ? 0.32 : 0.2, con: 0.75, sat: 1.1 }); }
   A.shrub.mat.color.setRGB(1, 1, 1);
   A.shrub.mat.emissive = new THREE.Color(0x5e3a06);   // light scattered through the foliage A.shrub.mat.emissiveIntensity = 1;
@@ -956,7 +956,7 @@ function buildWorld() {
   const boulder = (x, y, z, s, sc = boulders) => sc.add(TRS(x, y - M.boulderMinY * s * 0.75, z, R(0, 6.28), s * R(0.9, 1.3), s * R(0.75, 1.1), s * R(0.9, 1.3)), rockTint());
   const shrub = (x, y, z, s, sc = shrubs) => sc.add(TRS(x, y - M.shrubMinY * s + 0.05 * s, z, R(0, 6.28), s, s * R(0.85, 1.1), s), leafTint());
   function tree(x, ybase, z, k, trunkH, lean = 0, sc = canopies, tsc = trunks) {
-    // white birch trunk + generated golden canopy (the shrub model, scaled up)
+    // white birch trunk + golden canopy (the shrub model, scaled up)
     const topZ = z + Math.sin(lean) * trunkH, topY = ybase + Math.cos(lean) * trunkH;
     const tr = 0.42 * Math.min(1.3, k / 6);
     tsc.add(TRS(x, ybase - 0.3, z, 0, tr, trunkH + 0.8, tr, lean));
@@ -1107,7 +1107,7 @@ class Ribbon {
 }
 
 // ============================================================================
-// The girl: generated model + run cycle written in the vertex shader
+// The girl: model + run cycle written in the vertex shader
 // ============================================================================
 const GIRL_H = 1.55;
 const GU = { uPhase: { value: 0 }, uRun: { value: 0 }, uAir: { value: 0 }, uRide: { value: 0 }, uTime: { value: 0 }, uArm: { value: 1 } };
@@ -1258,7 +1258,7 @@ class Dragon {
     this.head.scale.setScalar(DR.headScale);
     this.head.position.set(0, -(hb.min.y + hb.max.y) / 2 * DR.headScale + 0.15, (-hb.min.z) * DR.headScale * 0.55);
     this.root.add(this.headPivot);
-    // --- legs (generated leg pair, two pairs along the body) ---
+    // --- legs (leg pair, two pairs along the body) ---
     this.legs = [0.17, 0.5].map((t, i) => {
       const m = new THREE.Mesh(A.legs.geo, A.legs.mat); m.castShadow = true;
       const piv = new THREE.Group(); piv.add(m);
@@ -1476,7 +1476,7 @@ function buildHills() {
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
   const mat = paintPatch(new THREE.MeshStandardMaterial({ map: A.grass, roughness: 1, flatShading: true }), { target: 0xbf9150, keep: 0.3, con: 0.9, sat: 0.8 });
   const hills = new THREE.Mesh(geo, mat); hills.receiveShadow = false; world.add(hills);
-  // golden birches on the slopes: the same generated crown as the trail trees, white trunks (no shadows, far away)
+  // golden birches on the slopes: the same crown as the trail trees, white trunks (no shadows, far away)
   const crowns = new Scatter(A.shrub.geo, A.shrub.mat, { cast: false, receive: false, chunk: 60, colors: true });
   const trunksS = new Scatter(A.trunkGeo, MAT.bark, { cast: false, receive: false, chunk: 60 });
   for (let x = x0 + 10; x < x1; x += R(6, 12)) {
@@ -1689,7 +1689,7 @@ class Flutter {
 }
 
 // ============================================================================
-// Audio: generated music + generated sound effects (WebAudio)
+// Audio: music + sound effects (WebAudio)
 // ============================================================================
 const AU = { ctx: null, bufs: {}, master: null, music: null, sfxG: null, windG: null, muted: false, started: false };
 const AUDIO_FILES = ['music', 'wind', 'leaf', 'tear', 'whoosh', 'catch', 'lantern', 'gong', 'win', 'lose', 'jump'];

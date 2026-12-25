@@ -166,7 +166,7 @@ function makeNoise(seed) {
 }
 
 // ---------------------------------------------------------------------
-//  Assets (every visual and sound below was generated with fal)
+//  Assets
 // ---------------------------------------------------------------------
 const ASSETS = {
   models: {
@@ -275,7 +275,7 @@ function makeProto(key, opts = {}) {
       parts.push({ geometry: geo, material: mat });
     });
   } else {
-    // dev fallback only (all final assets are fal-generated GLBs)
+    // dev fallback only (all final assets are GLBs)
     parts.push({ geometry: new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0), material: new THREE.MeshStandardMaterial({ color: 0xff00ff }) });
   }
   const box = new THREE.Box3();
@@ -1144,7 +1144,7 @@ class Track {
 }
 
 // ---------------------------------------------------------------------
-//  Particles (fal sprites)
+//  Particles (sprites)
 // ---------------------------------------------------------------------
 class Particles {
   constructor(tex, max, { blending = THREE.NormalBlending, fog = true } = {}) {
@@ -1287,7 +1287,7 @@ function setupTrain() {
   tender = new THREE.Group(); const tm = protoMesh(PROTOS.tender); tender.add(tm); scene.add(tender);
   loco.userData.body = lm; tender.userData.body = tm;
   FOCUS = [loco.position, HEADV];
-  // chimney position estimated from the generated model (front ~18% of length, near the top)
+  // chimney position estimated from the model (front ~18% of length, near the top)
   loco.userData.chimney = new THREE.Vector3(0, PROTOS.loco.size.y * 0.97, CFG.locoLen * 0.33);
   const arrowTex = G.tex.arrow;
   headMarker = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6), new THREE.MeshBasicMaterial({ map: arrowTex || null, color: arrowTex ? 0xffffff : 0xffd040, transparent: true, depthWrite: false, fog: true }));
@@ -1772,7 +1772,7 @@ function showPanel(win) {
 addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
 
 // ---------------------------------------------------------------------
-//  Sky dome from the fal panorama
+//  Sky dome from the panorama
 // ---------------------------------------------------------------------
 function buildSky() {
   const tex = G.tex.sky; if (!tex) return;
@@ -1786,7 +1786,7 @@ function buildSky() {
   const mat = new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, fog: false, depthWrite: false, toneMapped: false });
   const sky = new THREE.Mesh(geo, mat); sky.renderOrder = -10; sky.frustumCulled = false;
   scene.add(sky); scene.userData.sky = sky;
-  // fog colour = horizon colour of the generated sky
+  // fog colour = horizon colour of the sky
   try {
     const img = tex.image, c = document.createElement('canvas'); c.width = 64; c.height = 64;
     const cx = c.getContext('2d'); cx.drawImage(img, 0, 0, 64, 64);

@@ -1,5 +1,5 @@
 // Procedural gear geometry (shape only). All surface detail comes from the
-// fal-generated brass material (assets/tex/brass.jpg).
+// brass material (assets/tex/brass.jpg).
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 

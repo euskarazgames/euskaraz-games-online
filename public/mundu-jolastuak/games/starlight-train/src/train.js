@@ -248,7 +248,7 @@ export function buildTrain(scene, glb) {
 }
 
 function makeBeams() {
-  // window centres along the car (fraction of length), see README: measured on the generated carriage
+  // window centres along the car (fraction of length), see README: measured on the carriage
   const W = [0.08, 0.207, 0.324, 0.439, 0.556, 0.673, 0.79, 0.917];
   const pos = [], aU = [], aQ = [], idx = [];
   let v = 0;

@@ -1,4 +1,4 @@
-// AI teammates. They walk with the same physics as players, take scripted
+// CPU teammates. They walk with the same physics as players, take scripted
 // (always successful) arcs for flagged jumps, and cooperate on lever puzzles:
 // the first to reach a near lever holds it while anyone still has to pass,
 // and someone who already passed holds the far lever for the last one.

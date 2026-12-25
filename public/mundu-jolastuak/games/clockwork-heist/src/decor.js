@@ -117,7 +117,7 @@ export class Decor {
     const ring2 = new THREE.Mesh(new THREE.TorusGeometry(R + 1.2, 0.25, 12, 120), M.brass({ scale: 0.25, rough: 0.35, tint: 0xc8a878 }));
     ring2.position.z = -0.3;
     g.add(ring2);
-    // hands (generated cut-outs), pivot near the bottom ring of each image
+    // hands (cut-outs), pivot near the bottom ring of each image
     const mkHand = (t, len, pivotV) => {
       const asp = t.image.width / t.image.height;
       const geo = new THREE.PlaneGeometry(len * asp, len);

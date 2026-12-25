@@ -642,7 +642,7 @@ function buildSky(T) {
   });
   const dome = new THREE.Mesh(new THREE.SphereGeometry(3000, 64, 32), skyMat);
   dome.renderOrder = -10; dome.frustumCulled = false; skyGroup.add(dome);
-  // image-based ambient light: the generated night sky (aurora glow above, blue haze below)
+  // image-based ambient light: the painted night sky (aurora glow above, blue haze below)
   const envScene = new THREE.Scene(); envScene.add(new THREE.Mesh(new THREE.SphereGeometry(50, 48, 24), skyMat));
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(envScene, 0.02).texture; pmrem.dispose();
@@ -1883,7 +1883,7 @@ async function boot() {
     ...sfx.map(n => Snd.load(n, 'assets/sfx_' + n + '.ogg'))
   ];
   await Promise.all(jobs);
-  // generated PBR models: treat as non-metallic so they read under the night sky lighting
+  // PBR models: treat as non-metallic so they read under the night sky lighting
   for (const k of Object.keys(M)) M[k].traverse(o => { if (o.isMesh && o.material) { const mats = Array.isArray(o.material) ? o.material : [o.material]; for (const m of mats) { m.metalness = 0; m.metalnessMap = null; m.envMapIntensity = 0.65; m.needsUpdate = true; } } });
   T.sky.generateMipmaps = true; T.sky.minFilter = THREE.LinearMipmapLinearFilter; T.sky.wrapS = THREE.RepeatWrapping;
   T.puff.colorSpace = THREE.NoColorSpace;

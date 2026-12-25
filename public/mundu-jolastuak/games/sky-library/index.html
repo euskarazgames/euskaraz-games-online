@@ -182,7 +182,7 @@ scene.add(shade, shade.target);
 const U = { time: { value: 0 } };
 
 // ============================================================================
-//  asset loading (every image / model / sound below was generated with fal)
+//  asset loading
 // ============================================================================
 const texLoader = new THREE.TextureLoader();
 const gltfLoader = new GLTFLoader();
@@ -355,7 +355,7 @@ function makeBloomMat(tex) {
 }
 
 // ============================================================================
-//  shelf construction (procedural geometry, every surface textured with fal images)
+//  shelf construction (procedural geometry, every surface textured)
 // ============================================================================
 const boxGeo = new THREE.BoxGeometry(1, 1, 1);
 const quadGeo = new THREE.PlaneGeometry(1, 1);
@@ -817,7 +817,7 @@ function makeFlapMat(tex) {
 }
 
 // ============================================================================
-//  rider: the girl (fal 3D + fal auto-rig) swimming on her open book
+//  rider: the girl (rigged 3D model) swimming on her open book
 // ============================================================================
 const rider = new THREE.Group(), riderTilt = new THREE.Group(), girlHolder = new THREE.Group(), bookHolder = new THREE.Group();
 const girlRoll = new THREE.Group(), bookRoll = new THREE.Group();

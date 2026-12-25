@@ -96,14 +96,14 @@ export function patchBend(mat, key = 'bend', extra = null, uniforms = {}) {
   return mat;
 }
 
-// Convert a GLTF material (Trellis output: PBR, metallic=1 without env) into a soft Lambert one.
+// Convert a GLTF material (PBR, metallic=1 without env) into a soft Lambert one.
 export function toLambert(src, opts = {}) {
   const m = new THREE.MeshLambertMaterial({ map: src.map || null, color: 0xffffff, ...opts });
   if (m.map) { m.map.colorSpace = THREE.SRGBColorSpace; m.map.anisotropy = 4; }
   return m;
 }
 
-// Foliage fix-up for the generated fir textures: deep blue-green needles, fill atlas holes
+// Foliage fix-up for the fir textures: deep blue-green needles, fill atlas holes
 // (near-black texels) with snow on upward faces and needles elsewhere.
 export function foliageMaterial(map, key) {
   const m = new THREE.MeshLambertMaterial({ map });

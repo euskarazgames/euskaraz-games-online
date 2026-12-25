@@ -21,7 +21,7 @@ function bakeModel(gltf) {
   return { geometry: g, material: mesh.material, box: g.boundingBox.clone() };
 }
 
-/** Split the generated lever into a static base and a rotating handle (rod + knob). */
+/** Split the lever into a static base and a rotating handle (rod + knob). */
 function splitLever(gltf) {
   const { geometry: g0, material } = bakeModel(gltf);
   const g = g0.index ? g0 : g0.toNonIndexed();
@@ -60,7 +60,7 @@ function splitLever(gltf) {
   return { baseG, handleG, pivot, material };
 }
 
-/** Material clone that recolours the generated red knob (keeps shading). */
+/** Material clone that recolours the red knob (keeps shading). */
 function knobTintMaterial(src, hex) {
   const m = src.clone();
   m.userData.knob = { value: new THREE.Color(hex) };
@@ -330,7 +330,7 @@ export class Level {
     });
   }
 
-  // ---------------- levers (generated GLB split into base + handle)
+  // ---------------- levers (GLB split into base + handle)
   buildLever(def) {
     const group = new THREE.Group();
     group.position.set(def.x, def.y, def.vault ? -0.1 : 0.35);
@@ -419,7 +419,7 @@ export class Level {
     this.bridges.push({ def, surf, group, gear, y: def.yDown, vy: 0, wasMoving: false });
   }
 
-  // ---------------- vault (generated round door) + treasure (generated GLB)
+  // ---------------- vault (round door) + treasure (GLB)
   buildVault(assets) {
     const v = LEVEL.vault;
     const group = new THREE.Group();
@@ -438,7 +438,7 @@ export class Level {
     const back = new THREE.Mesh(new THREE.CircleGeometry(v.r * 0.86, 48), new THREE.MeshStandardMaterial({ color: 0x3a2410, roughness: 0.6, metalness: 0.4 }));
     back.position.z = -2.15;
     group.add(back);
-    // door: cylinder with the generated door art on its front cap
+    // door: cylinder with the door art on its front cap
     const hinge = new THREE.Group();
     hinge.position.set(v.r, 0, 0.25);
     group.add(hinge);
@@ -477,7 +477,7 @@ export class Level {
     this.vault = { def: v, group, hinge, door, treasure, glow, open: 0, opened: false, taken: false, home: new THREE.Vector3(v.x, v.y, -3.6) };
   }
 
-  // ---------------- gems (generated GLB, instanced)
+  // ---------------- gems (GLB, instanced)
   buildGems(assets) {
     let geo, mat;
     const gg = assets.models.gem;

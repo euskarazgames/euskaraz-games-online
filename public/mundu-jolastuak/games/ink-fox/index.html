@@ -310,7 +310,7 @@ function strokeMat(spr) {
 }
 
 /* =========================================================================
-   FX PARTICLES (instanced quads sampling an atlas built from the fal ink sheet)
+   FX PARTICLES (instanced quads sampling an atlas built from the ink sheet)
    ========================================================================= */
 const FX = { mesh: null, list: [], max: 520, cells: {}, dummy: new THREE.Object3D() };
 async function buildFxAtlas(fxSprites) {
@@ -509,7 +509,7 @@ class Layer {
 }
 
 /* =========================================================================
-   FOX (fal GLB + procedural gallop in the vertex shader + verlet scarf)
+   FOX (GLB + procedural gallop in the vertex shader + verlet scarf)
    ========================================================================= */
 const foxU = {
   uPh: { value: 0 }, uGait: { value: 0 }, uAir: { value: 0 }, uTailA: { value: 0 }, uT: { value: 0 }, uFur: { value: 1.45 }, uGlow: { value: 0.3 }, uBlink: { value: 0 },
@@ -597,7 +597,7 @@ async function buildFox() {
         #include <opaque_fragment>`);
   };
   mat.needsUpdate = true;
-  // orientation: model faces -Z; mirror X so the generated (front-facing) side looks at the camera
+  // orientation: model faces -Z; mirror X so the front-facing side looks at the camera
   const off = new THREE.Group();
   mesh.rotation.set(0, Math.PI / 2, 0);
   mesh.position.set(0.08, 0.409, -0.055);
@@ -608,7 +608,7 @@ async function buildFox() {
   fox.mesh = mesh; fox.body = off;
   scene.add(fox.root);
 }
-/* ----- scarf: red ribbon simulated as a verlet chain, textured with the fal red-ink stroke ----- */
+/* ----- scarf: red ribbon simulated as a verlet chain, textured with the red-ink stroke ----- */
 function buildScarf(tex) {
   const N = 11;
   const pts = [], prev = [];
@@ -1112,7 +1112,7 @@ const ptrUp = e => {
 addEventListener('pointerup', ptrUp); addEventListener('pointercancel', ptrUp);
 
 /* =========================================================================
-   AUDIO (fal-generated music + sfx, WebAudio)
+   AUDIO (music + sfx, WebAudio)
    ========================================================================= */
 const AUD = { ctx: null, buf: {}, music: null, master: null, ready: false };
 function unlockAudio() {
@@ -1762,7 +1762,7 @@ async function boot() {
     post.mat.uniforms.tPaper.value = pt; post.mat.uniforms.uPaperAmt.value = 0.5;
   }
   post.mat.uniforms.tBlot.value = SPR.fx.find(f => f.kind === 'blot').tex;
-  // UI images (all fal generated)
+  // UI images
   const logo = document.querySelector('#title img.logo');
   if (U.title) logo.src = 'assets/' + U.title.file; else logo.remove();
   document.querySelector('#ink .bg').src = document.querySelector('#ink .fill img').src = 'assets/' + MAN.strokes[2].file;

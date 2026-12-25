@@ -168,7 +168,7 @@ const FinalShader = {
       float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
       c = mix(c, vec3(l) * vec3(0.82, 0.94, 1.08), uDesat);
       c = toSRGB(c);
-      // watercolor paper grain (generated texture, mean ~0.955): centred and amplified
+      // watercolor paper grain (texture, mean ~0.955): centred and amplified
       float g = dot(texture2D(tPaper, vUv * uRes / 820.0).rgb, vec3(0.3333));
       c *= 1.0 + (g - 0.955) * 2.4 * (1.0 - 0.65 * smoothstep(0.45, 0.95, dot(c, vec3(0.333))));
       vec2 q = vUv - 0.5; q.x *= uRes.x / uRes.y;
@@ -226,7 +226,7 @@ const fogU = () => ({ uFogColor: SHARED.fogColor, uFogDensity: SHARED.fogDensity
 const SHARED = { fogColor: { value: new THREE.Color('#14557a') }, fogDensity: { value: 0.0075 }, time: { value: 0 } };
 
 // =====================================================================
-//  audio (WebAudio; generated tracks + small synths)
+//  audio (WebAudio; tracks + small synths)
 // =====================================================================
 const AudioSys = {
   ctx: null, buffers: {}, ready: false,
@@ -690,7 +690,7 @@ const WHALE_FS = `
   ${FOG}
   void main(){
     vec3 base = texture2D(map, vUv).rgb;
-    // ghost grade (video look): the cream belly of the generated design turns icy white,
+    // ghost grade (video look): the cream belly of the design turns icy white,
     // the slate patches lean to the video's soft cobalt, the whole body pales a little
     float warm = smoothstep(0.03, 0.14, base.r - base.b);
     float lum = dot(base, vec3(0.299, 0.587, 0.114));

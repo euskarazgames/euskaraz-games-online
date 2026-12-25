@@ -1,5 +1,5 @@
 // HOURGLASS — a tiny wanderer climbs the falling time.
-// Three.js r160. Every texture, sprite, model, music and sound in assets/ was generated with fal.
+// Three.js r160. Every texture, sprite, model, music and sound lives in assets/.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -772,7 +772,7 @@ async function build() {
   addSprite(lfGoldA, -12.3, 25, 2.0, 3.0, { order: -7, rot: -0.3 });
   addSprite(lfGoldB, 11.6, 33, 2.0, 3.0, { order: -7, rot: 0.25 });
 
-  // 3D painted rocks (image-to-3D) for real parallax
+  // 3D painted rocks for real parallax
   {
     const src = rock3d.scene;
     src.traverse((o) => {
@@ -891,7 +891,7 @@ async function build() {
     return { ...d, i, halo, core, star, taken: false, fly: 0, done: false, px: d.x, py: d.y };
   });
 
-  // the wanderer (image-to-3D GLB), deformed in the vertex shader for walk / jump / call poses
+  // the wanderer (GLB), deformed in the vertex shader for walk / jump / call poses
   const charRoot = new THREE.Group();
   scene.add(charRoot);
   const wscene = wanderer.scene;
@@ -962,7 +962,7 @@ async function build() {
   });
   charRoot.add(wscene);
 
-  // the scarf — verlet ribbon textured with the scarf fabric from the generated character sheet
+  // the scarf — verlet ribbon textured with the scarf fabric from the character sheet
   const SC_N = 15;
   const scarf = { n: SC_N, seg: 0.058, pts: [] };
   for (let i = 0; i < SC_N; i++) scarf.pts.push({ x: START_X - i * 0.06, y: BASE + 0.86, z: 0, px: START_X - i * 0.06, py: BASE + 0.86, pz: 0 });

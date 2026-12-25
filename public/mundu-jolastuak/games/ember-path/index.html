@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Txingarraren bidea · Euskaraz Games</title>
-<meta name="description" content="Ember Path: a little girl carries an ember that redraws a burnt forest in color. A WebGL (Three.js) game with every asset generated on fal.">
+<meta name="description" content="Ember Path: a little girl carries an ember that redraws a burnt forest in color. A WebGL (Three.js) game.">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -755,7 +755,7 @@ function buildBrambles() {
   }
 }
 
-// The girl's Meshy texture is a flat ink-black / dress-red / skin-white atlas, packed edge to edge: sampled as a
+// The girl's texture is a flat ink-black / dress-red / skin-white atlas, packed edge to edge: sampled as a
 // texture it bleeds across UV seams (dark lines on her legs, light streaks in her hair, brown mud when small).
 // So we bake it once into flat per-triangle colours: each triangle takes the palette class of its interior texels,
 // tiny same-class patches (seam slivers) are merged into their surroundings using the mesh's own connectivity,
@@ -844,9 +844,9 @@ function buildGirl(gltf) {
     if (o.isMesh) {
       o.frustumCulled = false;
       const src = o.material;
-      // flat palette colours baked from the Meshy texture (see flatGirlColors), shaded almost flat
+      // flat palette colours baked from her texture (see flatGirlColors), shaded almost flat
       const flat = src.map ? flatGirlColors(o, src.map) : false;
-      // keep the GLB's double-sidedness (some Meshy triangles are flipped)
+      // keep the GLB's double-sidedness (some triangles are flipped)
       const m = new THREE.MeshLambertMaterial(flat ? { vertexColors: true, side: src.side ?? THREE.DoubleSide } : { map: src.map || null, side: src.side ?? THREE.DoubleSide });
       m.onBeforeCompile = (sh) => {
         sh.uniforms.uRimCol = girlRim;
