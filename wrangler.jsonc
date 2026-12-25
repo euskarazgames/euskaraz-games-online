@@ -3,6 +3,8 @@
   "name": "euskaraz-games-online",
   "main": "src/worker.js",
   "compatibility_date": "2026-08-22",
+  // Sin direcciones de prueba: la web solo se ve en su propia dirección.
+  "preview_urls": false,
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
