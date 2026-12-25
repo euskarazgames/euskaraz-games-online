@@ -14,6 +14,8 @@
       "/klasiko",
       "/klasiko/*",
       "/health",
+      "/media/gau-beltza-azala.mp4",
+      "/media/gau-beltza-azala-txikia.mp4",
       "/ataria/api/*",
       "/garena/api/*",
       "/",

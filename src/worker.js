@@ -18,9 +18,33 @@ function sendJson(ws, obj) {
   try { if (ws.readyState === 1) ws.send(JSON.stringify(obj)); } catch {}
 }
 
+// An iPhone only plays a video that is handed out in pieces, and the files of the web go out whole: the one on the cover is cut here.
+async function sendInPieces(request, env) {
+  const ask = new Headers(request.headers);
+  ask.delete("Range"); ask.delete("If-Range");
+  const whole = await env.ASSETS.fetch(new Request(request.url, { method: request.method, headers: ask }));
+  const headers = new Headers(whole.headers);
+  headers.set("Accept-Ranges", "bytes");
+
+  const want = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get("Range") || "");
+  const known = request.headers.get("If-Range");
+  if (request.method !== "GET" || whole.status !== 200 || !want || !(want[1] || want[2]) || (known && known !== whole.headers.get("ETag"))) {
+    return new Response(whole.body, { status: whole.status, headers });
+  }
+
+  const body = await whole.arrayBuffer(), size = body.byteLength;
+  const from = want[1] ? +want[1] : Math.max(0, size - +want[2]);
+  const to = want[1] && want[2] ? Math.min(+want[2], size - 1) : size - 1;
+  if (from > to) return new Response(null, { status: 416, headers: { "Accept-Ranges": "bytes", "Content-Range": `bytes */${size}` } });
+  headers.set("Content-Range", `bytes ${from}-${to}/${size}`);
+  headers.set("Content-Length", String(to - from + 1));
+  return new Response(body.slice(from, to + 1), { status: 206, headers });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (/^\/media\/gau-beltza-azala(-txikia)?\.mp4$/.test(url.pathname)) return sendInPieces(request, env);
     if (url.pathname === "/klasiko" || url.pathname.startsWith("/klasiko/")) {
       const response = await env.ASSETS.fetch(request);
       if (!response.ok || !/text\/html/i.test(response.headers.get("content-type") || "")) return response;
