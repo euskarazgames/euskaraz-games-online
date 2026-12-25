@@ -45,8 +45,8 @@ function render(){
  const current=game.index,all=challenges;
  const options=[
   {text:game[prompt.field],correct:true},
-  {text:all[(current+13)%all.length][prompt.field],correct:false},
-  {text:all[(current+25)%all.length][prompt.field],correct:false}
+  {text:all[(current+3)%all.length][prompt.field],correct:false},
+  {text:all[(current+1)%all.length][prompt.field],correct:false}
  ];
  // Deterministic rotation avoids placing the correct answer first every time.
  const order=question===0?[1,0,2]:question===1?[2,1,0]:[0,2,1];

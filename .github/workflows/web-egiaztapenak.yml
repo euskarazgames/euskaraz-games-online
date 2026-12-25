@@ -1,0 +1,52 @@
+name: Webaren egiaztapenak
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: true
+on:
+  push:
+    paths:
+      - 'public/index.html'
+      - 'public/eg-erronkak.js'
+      - 'public/klasiko/**'
+      - 'scripts/smoke_euskaraz_hub.mjs'
+      - '.github/workflows/web-egiaztapenak.yml'
+      - 'wrangler.jsonc'
+      - 'src/worker.js'
+  pull_request:
+    paths:
+      - 'public/index.html'
+      - 'public/klasiko/**'
+      - 'scripts/smoke_euskaraz_hub.mjs'
+      - 'wrangler.jsonc'
+      - 'src/worker.js'
+jobs:
+  http-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check public/eg-erronkak.js
+      - run: npm install --no-audit --no-fund
+      - name: Cloudflare Worker abiarazi probetarako
+        run: |
+          npx wrangler dev --local --ip 127.0.0.1 --port 8787 > /tmp/web-worker.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8787/health >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/web-worker.log
+          exit 1
+      - name: Chromium eta Playwright instalatu
+        run: |
+          npm install --no-save --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+      - name: Portadaren eta joko klasikoen proba
+        run: node scripts/smoke_euskaraz_hub.mjs
+      - name: Erroreak ikusgai utzi
+        if: failure()
+        run: cat /tmp/web-worker.log || true

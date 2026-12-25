@@ -1,4 +1,3 @@
-import { handleMunduProxy, handleLocalGame, addMunduLink } from "./mundu-jolastuak.js";
 import { handleAtariaApi, handleNewsApi } from "./ataria.js";
 import { DurableObject } from "cloudflare:workers";
 
@@ -52,8 +51,8 @@ export default {
         element(el) { el.append('<script defer src="/klasiko/bridge.js"></script>', {html:true}); }
       }).transform(response);
     }
-    if (url.pathname.startsWith("/mundu-jolastuak/games/")) return handleLocalGame(request,env);
-    if (url.pathname.startsWith("/mundu-jolastuak/original/")) return handleMunduProxy(request);
+    // Those games are no longer here: whoever comes with an old address lands on the cover.
+    if (/^\/mundu-jolastuak(\/|$)/.test(url.pathname)) return Response.redirect(url.origin + "/", 302);
     if (url.pathname === "/" || url.pathname === "/index.html") return env.ASSETS.fetch(request);
     if(url.pathname==="/garena/api/news")return handleNewsApi(request);
 if (url.pathname === "/ataria/api/catalog" || url.pathname === "/garena/api/catalog") {
