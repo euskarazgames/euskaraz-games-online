@@ -3,6 +3,10 @@
   "name": "euskaraz-games-online",
   "main": "src/worker.js",
   "compatibility_date": "2026-08-22",
+  // Esta rama guarda una copia vieja de la web: la web se publica desde main.
+  "build": {
+    "command": "echo 'La web se publica desde main' && exit 1"
+  },
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",

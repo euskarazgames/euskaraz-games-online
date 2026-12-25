@@ -2,6 +2,14 @@
   "name": "eusstudio",
   "main": "worker.js",
   "compatibility_date": "2026-08-22",
+  // Sin dirección pública: solo trabaja por su horario.
+  "workers_dev": false,
+  "preview_urls": false,
+  // El proyecto de la web también se pone en marcha con esta rama, y nunca debe
+  // recibir este programa: aquí solo se publica «eusstudio».
+  "build": {
+    "command": "test \"$WRANGLER_CI_OVERRIDE_NAME\" = eusstudio"
+  },
   "ai": {
     "binding": "AI"
   },
